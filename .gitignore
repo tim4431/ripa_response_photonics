@@ -11,6 +11,7 @@
 *.blg
 *.bbl
 *-eps-converted-to.pdf
+/ripa_response_Nature_photonics/response_draft.pdf
 __pycache__/
 *.pyc
 
