@@ -181,7 +181,8 @@
 
     \changes{\review{Here, spatial light modulation denotes programmable control of a two-dimensional distribution of optical spots. In the RIPA-SLM, each addressed position is associated with an optical frequency, enabling independent temporal control of non-outer-product patterns. The relevant tradeoffs include the number of resolvable sites, per-site bandwidth, optical throughput, crosstalk, and the frequency and phase relationship between sites.}}
 
-    \clearpage
+    % [[define for reuse]]
+    \gdef\tableComparison{
     \textbf{Table R1. Comparison of local optical addressing approaches.}
     Representative devices and demonstrations are identified below. The spatial counts and temporal metrics are defined explicitly; projected RIPA values are separated from the present measurements.
 
@@ -213,6 +214,10 @@
     $^{c}$Digital payload in bit/s and RF/optical span in Hz quantify different control resources. The LCoS estimate is $1024^2\times8~\mathrm{bit}\times1436.1~\mathrm{s}^{-1}=12.0$~Gbit/s; it is not an optical modulation bandwidth. The proposed 6.8~GHz RIPA target applies to the 1~MHz/site design, not automatically to the separate lens-free layout.
 
     $^{d}$Efficiencies refer to the stated optical subsystems, and crosstalk values use the cited authors' spatial definitions and separations. They are not measurements under matched conditions. The AOD specification is not a measured many-tone array efficiency.\par}
+    }
+
+    \clearpage
+    \tableComparison
 
     % Internal navigation only: 3.2. What the speed measurement demonstrates
 
@@ -542,11 +547,14 @@
 
     \beginreferee \point{Please Consider adding a brief comparison table in the main text summarizing RIPA-SLM vs. AODs vs. LCoS-SLMs vs. DMDs across key metrics (speed, pixel count, efficiency, crosstalk).}
 
-    \reply{We thank the referee for this constructive suggestion. Table R1 above compares representative LCoS-SLM/DMD and crossed-AOD implementations with the present RIPA-SLM and its proposed scaling design. It includes spatial scale, temporal response, encoding, pattern geometry, control bandwidth, efficiency, crosstalk, and phase control. We identify the reference device and operating conditions for each numerical benchmark, distinguish native pixels from resolved spots and interfering beamlets, and state the measurement boundaries for efficiency and crosstalk. We propose to include this comparison in the main text to make the practical tradeoffs clearer.}
+    \reply{We thank the referee for this constructive suggestion. Table R1, reproduced below, compares representative LCoS-SLM/DMD and crossed-AOD implementations with the present RIPA-SLM and its proposed scaling design. It includes spatial scale, temporal response, encoding, pattern geometry, control bandwidth, efficiency, crosstalk, and phase control. We identify the reference device and operating conditions for each numerical benchmark, distinguish native pixels from resolved spots and interfering beamlets, and state the measurement boundaries for efficiency and crosstalk. We propose to include this comparison in the main text to make the practical tradeoffs clearer.}
 
     % **Drafting note — NEW:** Table R1 follows the author's comparison slide, with quantitative examples checked against primary papers and manufacturer specifications. Detailed provenance and metric definitions are in review_materials/comparison_sources.md. The main manuscript has not been edited.
 
     \textcolor{purple}{For internal reference (later delete). Newly drafted response.}
+
+    \clearpage
+    \tableComparison
 
 \newpage
 \bibliographystyle{naturemag}
