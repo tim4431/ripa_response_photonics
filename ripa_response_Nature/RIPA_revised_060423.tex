@@ -1,0 +1,635 @@
+
+\documentclass[11pt,nofootinbib]{StanfordLetterhead}
+\usepackage{etoolbox}
+\usepackage{color,soul}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{bm}
+\usepackage{amssymb,amsmath}
+\usepackage{graphicx}
+\usepackage{lipsum}
+\usepackage[top=1.0in, bottom=1.0in,left=0.7in,right=0.7in]{geometry}
+\usepackage{physics}
+\usepackage{nicefrac}
+\usepackage{float}
+\usepackage{caption}
+\DeclareCaptionType{figure} % the letter env does not have figure environment
+\usepackage{braket}
+\usepackage{array}
+\usepackage[hypertexnames=false]{hyperref}
+\definecolor{green_cust}{RGB}{0,154,85}
+\definecolor{red_cust}{RGB}{173,49,54}
+\definecolor{blue_cust}{RGB}{0,103,148}
+\hypersetup{colorlinks=true, linkcolor=red_cust, citecolor=green_cust, filecolor=blue_cust, urlcolor=blue_cust}
+\usepackage{enumitem}
+\setlist{parsep=\parskip}
+
+\usepackage{soul}
+
+\def\ripa{Re-Imaging Phased Array}
+% \newcommand{\changes}[1]{\begin{quote}{\color{orange} #1}\end{quote}}
+\newcommand{\changes}[1]{\begin{quote}{\color{darkgray} #1}\end{quote}}
+% \newcommand{\review}[1]{{\color{orange} #1}}
+\definecolor{reviewcolor}{HTML}{9381FF}
+\newcommand{\review}[1]{\textcolor{reviewcolor}{#1}}
+% \newcommand{\review}[1]{{\color{RoyalBlue} #1}}
+% 
+% \definecolor{SIcolor}{HTML}{5b5d4a}
+% \newcommand{\SI}[1]{\textcolor{SIcolor}{#1}}
+\newcommand{\SI}[1]{\begin{quote}{\color{black} #1}\end{quote}}
+% 
+\newcommand{\beginreferee}{{\vspace{\baselineskip} \emph{Reviewer:}  }}
+% 
+% \newcommand{\point}[1]{{\color{purple} {#1}}}
+\newcommand{\point}[1]{{\textbf{#1}}}
+\setul{0.3ex}{0.4pt} 
+\newcommand{\notdone}[1]{{\setulcolor{purple}\textcolor{purple}{\ul{#1}}}}
+\definecolor{replycolor}{HTML}{8C6868}
+\newcommand{\reply}[1]{{\color{RoyalBlue}#1}}
+% \newcommand{\reply}[1]{{\color{SeaGreen}#1}}
+% \newcommand{\reply}[1]{{\color{ForestGreen}#1}}
+\newcommand{\referencehint}{{\color{purple}{For internal reference (later delete). This paragraph is a copy from our reply to the previous referee}\\}}
+
+% Xin: letter.cls does not define thebibliography; borrow the article.cls definition
+\makeatletter
+\providecommand{\refname}{References}
+\newenvironment{thebibliography}[1]
+     {\par\vspace{1em}\noindent{\large\bfseries\refname}\par\vspace{0.5em}%
+      \list{\@biblabel{\@arabic\c@enumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin\labelwidth
+            \advance\leftmargin\labelsep
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+      \sloppy\clubpenalty4000\widowpenalty4000%
+      \sfcode`\.\@m}
+     {\def\@noitemerr{\@latex@warning{Empty `thebibliography' environment}}%
+      \endlist}
+\providecommand{\newblock}{\hskip .11em\@plus.33em\@minus.07em}
+\makeatother
+
+
+
+
+
+\begin{document}
+\begin{letter}{
+% 
+% \vspace{-.3in}\\
+% Dr. Jonathan Lang\\
+% \emph{Review of Scientific Instruments}\\
+% AIP Publishing\\
+% 1305 Walt Whitman Road\\
+% Suite 110\\
+% Melville, NY 11747-4300, USA
+% }
+% 
+\vspace{-.3in}\\
+Dr. Michela Picardi\\
+\emph{Nature}\\
+4 Crinan Street\\
+London N1 9XW\\
+% \changes{She's in Germany?}
+}
+
+\date{\vspace*{0.0in}Palo Alto, \today}
+
+\opening{\vspace*{-0.1in}Dear Dr. Michela Picardi}
+
+Thank you for the opportunity to submit a revised draft of our manuscript ``A 10 Megahertz Spatial Light Modulator'' for publication in \emph{Nature}. We appreciate the effort that you and the reviewers dedicated to providing feedback on our manuscript and are grateful for the careful reading and valuable suggestions that have helped improve our paper.
+
+We have incorporated the changes suggested by the reviewers into the revised manuscript. We find it to be much improved, and hope that you agree. The author response file contains our responses to each of the reviewers' individual comments. We have also attached a colored version of the manuscript and supporting files, with changes tracked in \review{purple} font.
+
+The headline changes include:
+\begin{itemize}
+\item A substantially rewritten \emph{``Principle of operation''} section to make the central Fourier-transform and phased-array concepts accessible to a broad readership. We have also redesigned Fig.~1 and updated several other figures to enhance clarity and readability.
+
+\item A new Methods section entitled \emph{``Building a neutral atom processor around the RIPA-SLM''}, together with a new Extended Data Fig.~6, which details how the device can interface efficiently with atoms for transport, local addressing, and neutral-atom quantum-processing applications.
+
+\item A detailed quantitative analysis of the RIPA-SLM power handling, optical loss budget, and scalability. This includes a concrete scaling path to an $80\times80$ array, supported by optical-design considerations and ray-tracing results, as well as a compact lens-free design that further reduces the system footprint.
+\end{itemize}
+
+Thank you for your consideration of our revised manuscript.
+
+Sincerely,
+
+\vspace*{0.1in}
+% 
+% \vspace*{0.1in}
+% \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l}
+% \includegraphics[scale=.15]{assets/JonSig.png} & \\
+% \texttt{Jon Simon} & \\
+% \end{tabular*}
+% 
+\vspace*{0.1in}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}  m{0.4\textwidth}   m{0.4\textwidth}m{0.1\textwidth}}
+\includegraphics[scale=.15]{assets/xin_signature.jpg} & \includegraphics[scale=.15]{assets/JonSig.png} \\ 
+% \texttt{David I. Schuster} & \texttt{Jon Simon}  (Corresponding Authors)\\ 
+\texttt{Xin Wei} & \texttt{Jon Simon}  (Corresponding Authors)\\ 
+\end{tabular*}
+
+
+
+\clearpage
+\textbf{\large Manuscript 2026-01-01535\\
+{\large Author Response}}\\
+
+Please find below our point-by-point responses (\reply{in blue}) to the reviewers’ feedback (\point{in bold}), along with the corresponding changes incorporated in the manuscript (\review{in purple}). All line numbers refer to the revised manuscript file.
+
+\textbf{Reviewer 1}:
+
+This paper describes a prototype device that acts as a high resolution spectrometer, directing a beam of light within a two-dimensional image plane at the output of the device, with the position varying rapidly with the frequency of the optical beam. The spectrometer achieves its high resolution by directing light along a long beam path, supported by multiple passes through an optical setup, and making use of a lens array to control beam diffraction. Such an instrument can have many applications. The central application considered in this work is as a spatial light modulator, parlaying the ability to modulate a light beam over a broad frequency range to the ability to steer such a light beam across many resolved spots. And among several applications of such a spatial light modulator, the considerations in the paper are guided by the application of addressing arrays of neutral atoms for the purpose of quantum computation.
+
+I cannot vouch fully for the originality of this work as I am not a broad expert in the full history of optics and, particularly, of optical spectrometers. I can state that the authors have presented a very fresh approach to the problems faced in the neutral-atom-based approach to quantum computing. There, the instrumentation for performing computations is deeply limited by the available optical technologies for spatial light modulation. As discussed in the paper, known solutions such as liquid-crystal or digital-mirror-based modulators are slow, with very limited refresh rates. Solutions such as acousto-optical deflectors are somewhat faster, but are limited by limited addressability (the x-y pattern is a product of the x and y patterns) and by enhanced lensing effects when modulated rapidly. Compared to these, the present paper presents a very powerful solution, allowing for very rapid spatial modulation and full two-dimensional control.
+
+Given that the application most discussed is that of neutral-atom quantum computing, one might ask whether the paper would be stronger if it was demonstrated that one could indeed address or move neutral atoms faster with this type of spatial light modulator.
+
+\beginreferee The instrument described here does has some limitations, some of which the authors discuss. One is the \point{very large size of the instrument} (square-meter scale). There may some approaches to reducing the physical footprint by folding the optical path further through lower-loss optics.
+
+% 
+\reply{
+We were initially also very concerned about this, but made a fascinating realization as we planned to scale up: when keeping the per-site modulation bandwidth fixed, which corresponds to a fixed rise-time $c/(NL_{rt,2})$, the $L_{rt,2}$ term, which dominates the footprint, actually \emph{goes down} as $1/N$ as the array size ($N\times N$) increases. 
+Increasing the pixel count at fixed frame rate of course, necessitates increasing the aggregate EOM bandwidth. In principle, we can obtain $\sim 10~\text{GHz}$ bandwidth from a single EOM module to support a $100\times100\times 1~\text{MHz}$ display. Aggregate bandwidth could be further increased using ultra-wideband modulators~\cite{eospace_uwb} or stacked EOM modules, including integrated implementations.
+
+We have revised the \emph{outlook} section (and Methods) to clarify this aspect \review{(line 395)}:}
+
+\changes{By minimizing round-trip power loss and adopting custom micro-fabricated optics, scaling the current system to an \review{$80\times80$} array and beyond \review{can be achieved without increasing the total footprint (see Methods). Specifically, at fixed per-site modulation bandwidth, the optical path length that dominates the footprint scales \emph{down} approximately as $1/N_{x,y}$.}}
+
+\gdef\paraLensFree{
+we came up with a way to further fold the optical path within the second (``long'') RIPA, in a \textbf{lens-free} manner, which would \textbf{further shrink the footprint to about $\mathbf{10}~\text{cm}\times \mathbf{10}~\text{cm}$}, as shown in the figure below. We mentioned this design in Methods, and explain it further in the Supplementary Information \textbf{``Scaling RIPA to 80 × 80''}.
+
+\begin{center}
+    \includegraphics[width=100mm]{figs/lensfree_demo.png}
+    \begin{minipage}{160mm}
+        \raggedright
+        \textbf{Supp. Fig.~13: Lens-free design}. Now the 2D RIPA becomes the one with the shorter roundtrip length $L_{\mathrm{rt,2}}=c/(6.8~\mathrm{GHz})$, and the 1D RIPA has a $16\times$ longer roundtrip length $L_{\mathrm{rt,1}}=16 L_{\mathrm{rt,2}}$ by folding the path length in a 2D geometry. The resulting $80\times 80$ array has no aberration, and it operates over a total bandwidth of $80/16=5\times\mathrm{FSR_2}$ to address the full FOV.
+    \end{minipage}
+\end{center}
+
+}
+
+\reply{
+Very excitingly, as the referee also suggested,\paraLensFree The $80\times 80$ array size here is a design choice that enables both gate operations and transport experiments (see later sections) to be demonstrated on the same device, rather than a fundamental limit.
+}
+
+\beginreferee Another limitation is that the optical frequency is fixed at every resolved spot on, and \point{varies across, the 2D image plane}. \textcolor{lightgray}{(Replied later) There are applications in the area of neutral-atom quantum devices (e.g. magic wavelength trapping) and probably others in different domains where such frequency restrictions will be problematic.} For example, \point{to drive quantum gates} addressibly across an array, would one want to specify also the exact optical frequency with which each atom in the array is driven?
+
+
+% [[define for reuse]]
+\gdef\paraFreqVar{We thank the referee for pointing this out. We would like to take this opportunity to address the impacts (positive \emph{and} negative) of \emph{frequency variation} across the image plane, as exemplified by three representative application families of the RIPA-SLM. We flag this topic in the main text \review{(line 254)}:
+
+\changes{
+\review{In fact, this frequency-domain encoding suppresses low-frequency interference that would otherwise compromise the fidelity of the target pattern (see Methods).}
+}
+
+A summary of the three application families discussed in Methods \textbf{``Building a neutral atom processor around the RIPA''} (and \textbf{Ext. Data Fig.~6}) follows:
+
+The first is \textbf{atom movement}, where the frequency difference can be a great \emph{feature} rather than a \emph{problem}:
+For example, intermodulation in AODs produces time-dependent interference between tweezers, at frequencies close to the motional resonances of the trapped atoms, inducing additional atom loss or heating~\cite{bluvstein2022quantum,bluvstein2026fault}. 
+Our frequency-encoding scheme avoids this failure mode by providing a frequency difference of at least 16~MHz (the RIPA spectral resolution) between adjacent traps, well above the atomic motional response.
+
+The second is \textbf{local atom addressing} for single-qubit gates, where we propose to use the RIPA-SLM to address atoms through operations that are only weakly dependent on the single-photon detuning, including dispersive light shifts ($R_z(\theta)$) and Raman transitions ($R_x(\theta)$).
+In these schemes, the single-photon detuning is typically from 200~GHz to a few THz, so the GHz-scale frequency span across the image plane produces only a $10^{-3}$ change in the single-photon detuning.
+The residual site-to-site variation can be mitigated by site-resolved calibration, or by robust control protocols such as composite pulses and pulse shaping. 
+
+The third is \textbf{single photon \emph{resonant} gates}, where the frequency detuning is a critical challenge. The solution we envision here is to generate the tones with a pair of RIPA-SLMs, and to combine them by per-site sum-frequency generation (SFG), potentially with the help of a cavity array to boost the efficiency.
+Moreover, the RIPA-SLM can also be used to \emph{shield} a subset of the atoms by shifting them out of resonance, thereby enabling resonant operations on the remaining atoms.
+}
+
+\reply{
+\paraFreqVar
+}
+
+\beginreferee \textcolor{lightgray}{Another limitation is that the optical frequency is fixed at every resolved spot on, and varies across, the 2D image plane}. There are applications in the area of neutral-atom quantum devices (e.g. \point{magic wavelength trapping}) and probably others in different domains where such frequency restrictions will be problematic. \textcolor{lightgray}{For example, to drive quantum gates addressibly across an array, would one want to specify also the exact optical frequency with which each atom in the array is driven?}
+
+\reply{
+We thank the referee for raising this question. The multi-GHz bandwidth spanned by the tweezers is almost certainly too large to maintain maximum coherence on long-lived optical transitions. We now highlight this in Methods \textbf{``Building a neutral atom processor around the RIPA-SLM'' \review{(line 1266)}}.
+}
+
+
+\beginreferee Other spatial light modulators allow liberty to \point{vary the optical frequency independent of the position of a focused beam}, e.g. by tuning the optical frequency at the input of the modulator accordingly.
+
+\reply{
+We thank the reviewer for pointing this out. We have added a paragraph into Methods \textbf{``Stabilization of RIPA''} \review{(line 759)}:
+
+\review{... In the RIPA-SLM, relative frequency differences determine the relative positions of the addressing spots. However, the \emph{absolute} mapping is set by the RIPA round-trip phase ($\varphi_x,\varphi_y$). One can bias these phases by shifting the path-length on the order of one wavelength, experimentally achieved by changing the piezo lock point. Thus, a common shift of all optical frequencies can be compensated without moving the addressing pattern.
+}
+
+In this sense, the RIPA-SLM also allows a global optical-frequency shift without changing the beam position, analogous to changing the input frequency of a conventional SLM.
+}
+
+
+\beginreferee The paper is well written. The instrument is characterized well, providing nearly all of the information that I, as a reader, would have liked to know. I appreciated that the authors discussed imperfections of their device and how to mitigate them; I thought the liquid-crystal-modulator-based phase shifter for ``dc'' calibration was nifty.
+
+\reply{Thanks for your encouraging comments :)}
+
+Let me provide a few additional questions/critiques below:
+
+\begin{enumerate}
+    \item[1.] \emph{Reviewer:} One negative aspect of the paper is that it is \point{focused on what is perhaps a short-term technical issue} in neutral atom quantum computing. There is a justification for the work presented in the first two paragraphs, suggesting a wider applicability. But this gives way quickly to the specific quantum computing technical limitation. It is not clear to me, and to others in the quantum computing field, that the present day conundrums about how to translate atoms within an atom tweezer array -- which this instrument largely addresses -- are true long-term challenges. There are already new architectures for atom-based quantum computers being discussed with \point{``flying" atoms} being rapidly transported across ``stationary" atoms in a way that no longer requires the reconfigurations that are utilized in some of the older industrial approaches to quantum computing. So it's not clear to me that the authors are addressing a very long-standing problem.
+    
+        \reply{
+        We agree with the referee that recent progress in ``flying-qubit'' architectures~\cite{lib2026velocity,xue2026factoring2048bitrsa,dudinets2025all} may relax the need for controlled atom movement. In light of this, we have added a section \textbf{``Compatibility with ``flying-qubit'' architecture''} to the Supplementary Information (see the figure below), detailing a practical flying-qubit architecture that leverages the RIPA-SLM.
+
+        \begin{center}
+        \includegraphics[width=120mm]{figs/flying_qubits.pdf}
+            \begin{minipage}{160mm}
+                \raggedright
+                \textbf{Supp. Fig.~15: RIPA-controlled flying qubits}.
+                \textbf{a}, A CNOT gate between two data qubits (the control and target) can be realized in a flying-qubit (ancilla) architecture.
+                \textbf{b}, The flying ancilla is transported through the array to interact only with the selected control and target qubits, while other data qubits are bypassed. The RIPA-SLM provides independent 2D control, enabling fast and programmable interaction sites across the 2D array.
+            \end{minipage}
+        \end{center}
+        }
+    
+
+        \reply{
+        We have also modified the paragraph in \emph{introduction} discussing neutral atom quantum computing, to emphasize the importance of local control for quantum computing, with an additional sentence discussing both atom movement and flying-qubit architectures \review{(line 17)}:
+        }
+
+        \changes{Increasing the speed of these operations while ensuring they remain independently actuated has the potential to accelerate numerous computing primitives, from faster \review{\textit{in-situ} gate operations}~\cite{graham2022multi,radnaev2025universal}, to independent atom movement~\cite{manetsch2025tweezer,endres2016atom,lam2021demonstration} 
+        which enables continuous atom reloading~\cite{chiu2025continuous,li2025fastcontinuouscoherentatom,Chow2024}, \review{velocity-selective addressing}~\cite{lib2026velocity} \review{and other flying-qubit architectures}~\cite{xue2026factoring2048bitrsa,dudinets2025all}, \review{plus} more efficient execution of quantum algorithms by relaxing the transversal-block-gate \review{co-design}~\cite{eastin2009restrictions,bluvstein2024logical,pogorelov2025experimental,guo2025towards,bravyi2024high} necessary for high-rate computation.
+        }
+        
+        \reply{
+        More broadly, our intention was to emphasize the broader significance of fast, spatially resolved optical \emph{interactions with the physical world}, extending far beyond quantum computing---if this message did not come through clearly, we would greatly appreciate any feedback on how to strengthen this aspect of the manuscript. 
+        }
+        
+    \item [2,3.] \beginreferee  In the Figure 3e caption, it is not clear to me what is meant by $10^{-4}$ crosstalk at moderate separations. The authors could use clearer language.
+    
+    In defining ``crosstalk'' the authors should state that the crosstalk and its measures are conducted at the image plane where the optical spots are formed, and that the distances considered are transverse in that plane.
+    
+        \reply{We thank the reviewer for pointing this out. This was indeed a bit unclear. We have revised the relevant changes in the Fig.~3e caption:}
+        
+        \changes{
+        ... Scaling to a \review{$80\times 80$} array (red curve) predicts crosstalk levels below $10^{-4}$ at \review{a separation of 13 waists}.
+        }
+        
+        \reply{We also made changes to the main text, which now clarifies that the crosstalk is measured in the image plane where the optical spots are formed, and that the distance $d$ refers to the transverse distance in that plane \review{(line 279)}:
+        }
+        
+        \changes{
+        In Fig.3\textbf{e}, we characterize system crosstalk \review{in the image plane where the spots are formed}, by measuring the weighted optical power located at a \review{transverse} distance $d$ from a generated spot (see Methods). Under the choice of different imaging systems, the \review{transverse} distance $d$ simultaneously scales with the spot waist $w_0^\prime$ ($1/e^2$ intensity radius), thus the crosstalk naturally depends on the normalized \review{transverse} distance $d/w_0^\prime$. 
+        }
+        
+        
+        
+    \item [4.] \beginreferee  Also, \point{why is ``crosstalk" a concern?} It's not clear why this specific measure of the quality of the instrument is chosen. Maybe the authors can identify some situations where such ``crosstalk" would be a concern, e.g. illustrating how their instrument would be used for translating trapped atoms or for addressing individual atoms for quantum logic operations.
+    
+        \reply{We thank the referee for pointing out this ambiguity. Optical crosstalk is an important figure of merit because it quantifies the unwanted optical exposure experienced by non-targeted (spectator) qubits, which directly contributes to both idling errors and atom heating in neutral-atom processors.
+        % As illustrated in the figure below, during local addressing, the residual intensity at neighboring sites can drive unintended rotations of spectator qubits; during atom transport, crosstalk perturbs spectator atoms in static traps as a transported atom passes nearby, leading to possible atom loss and AC Stark shifts of spectator qubits.
+        The figure below illustrates how crosstalk during local addressing and atom transport can drive unintended spectator-qubit rotations, induce AC Stark shifts, and cause atom loss.
+    
+        \begin{center}
+        \includegraphics[width=156mm]{figs/crosstalk_demo.pdf}
+            \begin{minipage}{160mm}
+                \raggedright
+                \textbf{Supp. Fig.~6:} Crosstalk and its impact on non-targeted (spectator) qubits.
+                \textbf{a}, Residual light during local addressing can unintentionally rotate spectator qubits, producing Pauli errors. 
+                \textbf{b}, During RIPA transport, crosstalk can cause heating, atom loss, and additional AC Stark shifts to spectator qubits. 
+            \end{minipage}
+        \end{center}
+        
+        In fact, the referee's question inspired us to perform a Monte Carlo simulations of atom dynamics, which confirmed that for separations $d\ge1.5~w$, a transiting RIPA trap induces negligible heating to atoms in static traps.
+        We have included the above discussion and the Monte Carlo simulation results in the Supplementary Information section \textbf{``Optical crosstalk''}. 
+        }
+        
+        
+    \item [5.] \beginreferee  I get that the right-hand panels in figure 3 characterize nonidealities of the instrument. But the \point{panels are hard to read and interpret}. A little more guidance on the figure itself would be useful.
+    
+        \reply{
+        We thank the referee for pointing this out. We have revised the right-hand panels of Fig.~3 to make them easier to read (changes highlighted in yellow):
+
+        \begin{center}
+        \includegraphics[width=80mm]{figs/fig3e_change.pdf}
+            \begin{minipage}{160mm}
+                \raggedright
+                \textbf{Updates to the right-hand panels of Fig.~3} : the horizontal and vertical axes are now labeled as $d_x$ and $d_y$ in units of sites, respectively; the measured quantity is labeled directly within each panel (“intensity,” “waist x,” and “waist y”); the color scheme has been made consistent across the panels; and the normalized quantities next to the color bars have been rotated/repositioned for improved legibility.
+            \end{minipage}
+        \end{center}
+        }
+        
+    \item [6.] \beginreferee With the beam splitting example, it seems that when the spots are just being separated there will indeed be \point{temporal frequency beating} between the tones. Is this correct? Perhaps they can explain better why this might not occur. I wonder also whether instrument can be operated at \point{several well-separated tones, e.g. separated by the total free spectral range} of the first-stage RIPA, to allow overlay of two beams without any low-frequency beating.
+    
+        \reply{
+        This is an important point, and we have now clarified it: the upshot is that \textbf{these beatnotes \emph{do} exist}, but they lie at the very edge of our detection bandwidth, and are too fast for the atoms to respond to ($\sim 16~$MHz), as a bonus of our frequency-encoding scheme.
+        We have added a Supplementary Figure, shown below, with the color scale chosen to emphasize the beats:
+
+        \begin{center}
+            \includegraphics[width=156mm]{figs/fig4_beatnote.pdf}
+            \begin{minipage}{160mm}
+                \raggedright
+                \textbf{Supp. Fig.~8: Transient beating dynamics}.
+                Panel \textbf{a} is replotted from Fig.~4\textbf{b} of the main text. When the RIPA is driven by two tones separated by $0.4~\mathrm{FSR_2}=52~\text{MHz}$, we observed a beatnote with a period of approximately 20~ns.
+                Panels \textbf{b}-\textbf{c} are replotted from Fig.~4\textbf{e} of the main text. The two-tone separation is chirped rather than fixed. The beating is further suppressed by reduced crosstalk at larger splittings. 
+            \end{minipage}
+        \end{center}
+
+        We made the following changes to the main text to emphasize that the beat \emph{does} exist \review{(line 373)}:
+        }
+        
+        \changes{
+        Stacked line-cuts along the beam splitting direction with 4~ns spacing reveal no substantial interference, \review{as the beat frequency rapidly increases beyond the detection bandwidth and is further suppressed by reduced spatial overlap at large separations.}
+        }
+
+        \reply{
+        We also appreciate that the referee asked about multiple-FSR operation, and the answer is \textbf{\emph{yes}}---the instrument operating across several multiples of its total free-spectral range ($\text{FSR}_1=3.19~\text{GHz}$ here) naturally enables higher-bandwidth operation and eliminating low-frequency beating.
+        We have added a brief discussion of an idea we have been exploring to further increase the space-time bandwidth of the modulator by using separately modulated tones injected on multiple FSR's of the crossed RIPA.
+        
+        We highlight this briefly in the main text \emph{outlook} section \review{(line 401)}:
+        }
+        
+        \changes{\review{Megapixel-scale resolution can be achieved by combining multiple individually modulated wavelengths, each addressing a distinct free-spectral range of the RIPA (see Supplementary Information)}.}
+
+        \reply{
+        As an experimental validation, during the early alignment and testing stages, we scanned the laser frequency by $\sim 10~\text{GHz}\approx 3~\text{FSR}_1$ and observed a uniform and translationally invariant diffraction pattern across this frequency span. As an extreme demonstration of multi-FSR operation, we have also obtained high-quality interference patterns using our $\lambda=785~\text{nm}$ path-length locking laser after removing the dichroic filter.
+
+        We have included the above discussion in Supplementary Information \textbf{``Multiple-FSR operation''} section.
+        }
+
+
+        
+    \item [7.] \beginreferee I would have liked to hear about the \point{polarization degree of freedom} in this instrument.
+
+        % [[define for reuse]]
+        % [polarization of the instrument]
+        \gdef\paraPolarizationDegFreedom{
+        The polarization axis (H/V) is aligned with the plane of reflection (x/y) of the RIPAs to maintain the polarization state over roundtrips. These RIPA output beamlets, which have identical linear polarization and identical spatial profiles, interfere to produce a spot with the \emph{same} linear polarization in the paraxial limit.
+        }
+        \gdef\paraPolarizationHighNA{
+        % (in/In)
+        a high numerical aperture (NA) tweezer beam, the objective generates longitudinal polarization components near the focus~\cite{thompson2013coherence}. This is \emph{not} a RIPA-specific challenge. The following figure illustrates intuitively that the RIPA output will have a similar fraction of vectorial polarization to that of a Gaussian beam focusing with the same NA, and more generally, similar to the general pattern generated by AODs, DMDs, and LCoS-SLMs.
+        
+        \begin{center}
+            \includegraphics[width=80mm]{figs/polarization_demo.png}
+            
+            \begin{minipage}{160mm}
+                \raggedright
+                \textbf{Supp. Fig.~9: High-NA focusing}. \textbf{top}, A linearly polarized ($E_x$) Gaussian beam focused by a high-NA objective develops longitudinal field components (arrows) near the focus.
+                \textbf{bottom}, A RIPA output with beamlets sharing the same $E_x$ polarization acquires a comparable high-NA vectorial polarization components.
+            \end{minipage}
+        \end{center}
+        }
+        
+        % [how to control polarization]
+        \gdef\paraPolarizationDegFreedomcontrol{
+        \textbf{Moreover, we can \emph{control} and \emph{multiplex} the polarization in the image plane.}
+        First, one can globally control polarization by inserting waveplates at the RIPA output. 
+        Second, one can implement polarization multiplexing by injecting both H- and V- polarized light at the RIPA input, resulting in an output phased array containing both polarizations. Due to the pratical imperfections in optics and coatings, we may use a PBS to split the phased array into H and V channels and apply separate phase-correction masks, as shown in the following schematic.
+        
+        \begin{center}
+            \includegraphics[width=90mm]{figs/polarization_control_demo.pdf}
+            
+            \begin{minipage}{160mm}
+                \raggedright
+                \textbf{Supp. Fig.~11: Independent phase correction for both polarizations}. The RIPA output generates a phased array containing both H and V polarization, and a PBS separate them into two channels, apply individual phase correction, and then combine them with another PBS.
+            \end{minipage}
+        \end{center}
+        }
+        % [[end of define]]
+        
+        \reply{
+        We thank the referee for pointing this out. This is, indeed, an exciting opportunity that we failed to discuss. A \emph{summary} of the material added to the Supplementary Information \textbf{``Polarization in the image plane''} follows:
+        
+        \textbf{We operate the current device with a linearly polarized input beam} \review{(added to the Fig.~2 caption in the main text).}\paraPolarizationDegFreedom
+
+        \paraPolarizationDegFreedomcontrol
+
+        \textbf{Finally, we can \emph{locally control} the polarization} at each individually addressed spot, by tuning the relative H/V amplitudes and phases to synthesize arbitrary polarization states, independently for each frequency tone.
+
+        As a bonus, in\paraPolarizationHighNA
+        }
+        
+    \item [8.] \beginreferee I would rather the authors not use the acronym SLM for a liquid crystal spatial light modulator. I regard the ``spatial light modulator'' as being any instrument that modulates the spatial pattern of an optical field, whether that modulator is based on a liquid crystal array, a mirror array, a RIPA, acousto-optical deflectors, etc. If they want to use lcSLM or LCM that would be more sensible.
+    
+        \reply{
+        We thank the referee for pointing out this ambiguity in our terminology. We have revised the manuscript to use \textbf{LCoS-SLM} when specifically referring to liquid-crystal-on-silicon spatial light modulators, consistent with the terminology used by the relevant commercial products, and reserve \textbf{SLM} for the broader class of devices that modulate the spatial profile of an optical field (such as our RIPA\textbf{-SLM} system). 
+        }
+        
+    \item [9.] \beginreferee  Every time the authors specify a wavelength, they should mention that it is a wavelength. For example, ``a 780 nm laser" (supplemental materials) could be understood as a very tiny laser. But ``phase modulating a light beam at 780 nm wavelength" is more clearly stated. It may seem pedantic, but the authors are presumably targeting a wide audience that is not familiar with jargon in a specific sub field.
+    
+        \reply{We thank the referee for pointing out the ambiguity, and have changed our texts to \review{(line 727, 860)}:}
+        
+        \changes{... The experiment operates \review{at a wavelength of} 780~nm (red paths, \review{including its sidebands}), while an auxiliary \review{$\lambda=785~\mathrm{nm}$} laser (pink paths) provides active path-length stabilization.}
+
+        \changes{... We image the RIPA SLM focal plane using a Basler camera (a2A5060-15umBAS), which blocks the \review{$\lambda=785~\text{nm}$} locking-path light by a \review{$\lambda_c=780~\text{nm}$} MaxLine filter (Semrock, LL01-780).}
+
+        
+    \item [10.] \beginreferee I could not understand what the authors are discussing at the top of page 16. Many terms are in parentheses, implying an analogous approximate understanding of the optical system. But this analogy was not clear to me.
+    
+        \reply{We thank the referee for pointing out that this description was unclear. In the revised manuscript, we have substantially rewritten this discussion, replacing the previous analogy-based language with an explicit description of how optical imperfections couple the injected eigen-mode of the unperturbed lens-guide to higher-order transverse modes of the lens-guide. 
+        
+        \emph{Intuitively}, aberrations from successive round trips add in the complex field amplitude. The Gouy phase introduced by the lens guide rotates these contributions relative to one another, causing slowly varying perturbations to \emph{cancel} over a few round trips rather than accumulate coherently.
+        
+        We believe this revision makes the physical mechanism and the role of the Gouy phase more transparent, the revised Methods section reads \review{(line 954)}:}
+        
+        \changes{\review{... The microlenses in the beam path form a lens-guide that re-images the beam onto itself provided that the input beam is mode-matched to the eigenmode of the lens-guide.
+        Optical imperfections perturb the wavefront and couple this mode to higher-order transverse eigenmodes, as described by a unitary transformation $\hat{U}_\mathrm{perturb}$ of the form $\hat{U}_\mathrm{perturb}=e^{-i\epsilon\hat{h}}\sim\mathbb{I}-i\epsilon\hat{h}$, where $\hat{h}=h_{ij}\ket{i}\bra{j}$ is the coupling matrix with no diagonal terms, and $\{\ket{i}\}$ are the transverse modes, with indices sorted by the transverse mode order (the first one being the $\text{TEM}_{00}$ mode). 
+        Because these imperfections typically vary slowly on the scale of the MLA pitch, consecutive round trips impose nearly identical perturbations. The MLA, however, imparts an extra Gouy phase $\theta_\mathrm{gouy}$ to the higher-order eigenmodes, corresponding to another unitary transformation between round trips, $\hat{U}_\mathrm{gouy}=\mathrm{diag}(1,e^{i k\theta_\mathrm{gouy}},\cdots)$, where $k\in\mathbb{Z}^+$ denotes the transverse mode order. 
+        After $N$ round trips, the total evolution is thus $\hat{U}_\mathrm{tot}=(\hat{U}_\mathrm{perturb}\hat{U}_\mathrm{gouy})^N$.
+        Consequently, mode amplitudes generated by slowly varying perturbations acquire different phases on successive round trips and therefore interfere destructively rather than constructively: 
+        \[\hat{U}_\mathrm{tot}\sim(\mathbb{I}-i\epsilon\underbrace{\sum_{n=0}^{N-1}(\hat{U}_\mathrm{gouy})^{n}\hat{h}(\hat{U}_\mathrm{gouy}^\dagger)^{n}}_{\to0})(\hat{U}_\mathrm{gouy})^N+\mathcal{O}(\epsilon^2),\]
+        where the first-order term cancels because each matrix element contains a geometric sum of the form $\sum_{n=0}^{N-1}h_{ij} e^{i\theta_\mathrm{gouy}n\alpha}$, which vanishes for a uniform or slowly varying $\hat{h}$.}
+        }
+        
+\end{enumerate}
+
+
+
+
+
+\newpage
+\textbf{Reviewer 2}:
+
+In the manuscript “A 10 Megahertz Spatial Light Modulator” Wei, Li, et al. develop and demonstrate a novel concept for a high-speed beam steering and beam shaping device. At its core, the concept relies on the generation of 1D and, in a second step, 2D beam arrays in which the beams have controllable relative phases. By sending the array of phase-controlled beams through a focusing lens – which acts as a Fourier transform of the input beam array – the phase information of each beam is converted into a focused beam at a specific location in the image plane of the lens. The relative phases between the beams, and, consequently, the beam positions in the image plane, are controlled by modulating sidebands on the input laser beam with an EOM. The fast controllability of the EOM gives the device its high-speed capabilities.
+
+There is great interest in advances for precise and fast beam control across science and engineering, especially in the area of neutral atom quantum computing. Rapidly changing optical beam systems are important for single atom addressing and control, atom rearrangement, the realization of controlled gate operations for quantum error correction, and many other aspects. I believe the connection to neutral atom platforms is the main impact point of this work and evidently it is very timely given the enormous dynamics in the space of neutral-atom based quantum technologies. The optics setup that is developed within this work is novel and very impressive.
+
+\beginreferee My questions about the manuscript revolve around the topic of \point{practical utility}. I believe this aspect would deserve a more extended discussion. In order to be useful for optical tweezer arrays, an obvious question relates to optical power handling capabilities. In the presented setup all light needs to pass through an initial fiber \point{EOM which sets a rather stringent power handling limit}. 
+
+\reply{
+We thank the referee for pointing this out. In fact, the RIPA-SLM really shines on this axis:
+while the EOM itself has a finite power-handling limit, we can place an optical amplifier afterwards to boost the optical power to the watt level, before sending it into the RIPA-SLM.
+In our current setup, we \textbf{indeed used} a tapered amplifier (TA). The dynamics data in Fig.~4 were obtained with the TA, directly validating its compatibility with high-bandwidth modulation owing to its intrinsic high optical bandwidth. 
+
+This was not clear previously and we have now added a description and updated Fig.~1 and Ext. Data Fig.~1. Without loss of generality, we labeled it as an \emph{optical amplifier}, as other types of amplifiers would also work as long as they have sufficient bandwidth and exhibit no nonlinearity within the required band.
+
+\begin{center}
+    \includegraphics[width=160mm]{figs/opamp_highlight.pdf}
+    \begin{minipage}{160mm}
+        \raggedright
+        The updated \textbf{Fig.~1a} (left) and \textbf{Ext. Data Fig.~1} (right) now have an "Optical amplifier" component (highlighted in yellow) in the schematic.
+    \end{minipage}
+\end{center}
+}
+
+
+\reply{
+Because we operate with a single-mode optical channel input, all amplitude- and frequency-domain shaping can be performed within a single spatial mode before the light is sent into the cascaded RIPAs. Power boosting with an optical amplifier is one example; another is wavelength conversion, where wavelengths that are currently not directly modulatable by an EOM could be generated via sum-frequency or difference-frequency generation in a nonlinear crystal. Because the total spectral bandwidth is on the order of $\sim \text{GHz}$, neither the gain profile of the optical amplifier nor the phase-matching bandwidth of the nonlinear crystal is expected to be a limiting factor.
+
+We have included the above information in the Methods and added the following sentence to the main text \review{(line 180)}:
+}
+
+\changes{\review{Despite the limited power handling of typical high-bandwidth EOMs, we can inject the spatially single-mode output of the modulator into a high-power optical amplifier, providing essentially unlimited power-handling capabilities for the RIPA-SLM (see Methods).}}
+
+
+\beginreferee Given such – and potentially other constraints, e.g. further downstream the \point{power handling of the microlens arrays} - what is a \point{realistic number of tweezer spots that can be realized}? In how far are other functions in relation to neutral atom arrays limited by this constraint? 
+
+\reply{
+The power handling limit of the microlens array comes from (1) the AR coating with a CW damage threshold of $\sim 10~\text{kW/cm}$, and (2) the substrate absorption, which is negligible in fused silica. In our current geometry, this corresponds to a power handling capability of \textbf{30 W}, which can be significantly increased with a better coating. Moreover, we also provide a calculation of the power-handling capability for the remaining optics and find they are not a limiting factor.
+% \textcolor{red}{We have added the following sentence to the main text, following the answer to the previous question (included here, for clarity):}
+
+This power handling corresponds to $\sim5~\text{W}$ output power from RIPA. This can support $80\times80=\mathbf{6400}$ addressable sites, as detailed below: 
+Assuming a trap at $\lambda=785~\text{nm}$ ($w=1~\mu\text{m}$, $1.3~\text{mK}$ trap depth), we can illuminate all $80\times80$ traps with $\sim4.5~\text{W}$ optical power. For a more conservative estimation using a $\lambda=830~\text{nm}$ laser, $\sim 1600$ traps can be simultaneously turned on, which already surpasses the capability of most of the existing devices for moving atoms~\cite{manetsch2025tweezer,chiu2025continuous}. 
+
+We have included the above discussion in the added Methods section \textbf{``Scaling up the RIPA: Power handling''}.
+
+We also note that RIPA is a highly capable \emph{dynamic} addressing device that can seamlessly work together with \emph{static} traps generated by an LCoS-SLM or metasurface. Therefore, it is not required to turn all pixels on simultaneously. Besides, RIPA shows its value not only for generating movable traps, but also for applying single-qubit rotations over an arbitrary set of qubits, as detailed in the Methods section \textbf{``Building a neutral atom processor around the RIPA-SLM''}. 
+
+
+}
+
+\beginreferee The outlook mentioned the realization of a \point{100x100 array but that seems highly challenging} for several reasons.
+
+\reply{
+Regarding the challenges in realizing a larger phased array, we believe that scaling the phased array size to $80\times 80$ \emph{and beyond} is feasible with customized optics and co-designed aspheric lenses. 
+The $80\times 80$ array size is a design choice that enables both gate operations and transport experiments to be demonstrated on the same device, rather than a fundamental limit.
+
+We have a concrete plan to reduce the impact of optical loss and lens aberration through an optimized optical design.
+We now include a detailed description of the proposed $80\times 80$ device, together with ray-tracing results, in the Supplementary Information \textbf{``Scaling RIPA to 80 × 80''}, providing supporting evidence for its practical feasibility. See the following schematic:
+
+\begin{center}
+    \includegraphics[width=160mm]{figs/scaling_up_ripa_demo.png}
+    \begin{minipage}{160mm}
+        \raggedright
+        \textbf{Supp. Fig.~12: Scaling up RIPA}. Several technical upgrades (\textbf{A-E}) to make the $80\times80$ phased array possible. 
+    \end{minipage}
+\end{center}
+
+In fact,\paraLensFree
+}
+
+\beginreferee  In a similar vein, the current implementation realizes individual beams with a \point{spot size of about 14 um}. In terms of spot area, that spot size is about two orders of magnitude bigger than what would be needed for single atom trapping (beams with micron scale waist). Which elements of the setup actually impose limitations of the spot size – is it just the properties of the final lens or is it related to the RIPA itself? How can such limitations be overcome? I feel it would be important to discuss aspects related to power handling, possible array size, and spot size in detail in the main text.
+
+\reply{
+We thank the reviewer for raising this important point. It is, indeed, just a property of the final lens in the imaging system. If we reduce the focal length of that lens, or re-image afterwards through a high-NA objective, we can achieve the appropriate demagnification for sub-$\mu$m tweezers. In the present work, given the camera resolution of 2.5~$\mu$m, we intentionally used a larger focused waist to enable direct camera-based characterization of the generated tweezer patterns. Similar camera-resolved characterization approaches are commonly used in tweezer-array experiments~\cite{zhang2024scaled,huang2023metasurface,holman2026trapping}.
+
+We have revised the main text to clarify this choice, which now reads \review{(line 213)}:
+}
+
+\changes{
+\review{... We choose the focal length to be $f=20$~cm here for camera-based characterization, so that the focused feature spans several camera pixels (see Methods)}.
+}
+
+\reply{
+Regarding the power handling, array size, and spot size, we hope that we have addressed those thoroughly in our responses to the prior questions, but we would be happy to provide additional details as desired.
+}
+
+
+\beginreferee Other potential technical concerns may be related to (1) the \point{variation of laser frequencies} across the tweezer array, (2) the \point{local light polarization} on individual tweezer spots, and (3) the \point{mechanical stability} of the system – especially the ~2 m roundtrip length in the second RIPA appears to be highly delicate.
+
+\reply{
+Here we answer these questions one-by-one:
+}
+
+\begin{enumerate}
+    \item [(1).] 
+        \reply{
+        \textbf{Variation of laser frequencies across the tweezer array}:\\
+        \paraFreqVar
+        }
+    \item [(2).] 
+        \reply{
+        \textbf{Local polarization of high NA tweezer spots}:\\
+        We operate the current device with a linearly polarized input beam \review{(added to the Fig.~2 caption in the main text)}.\paraPolarizationDegFreedom
+        
+        In\paraPolarizationHighNA
+        }
+    \item [(3).] 
+        \reply{
+        % As for other long-term drifts of the relative phase, after each phase calibration, the interference spot quality remains stable for at least weeks. 
+        \textbf{Mechanical Stability of the RIPA}:\\
+        Because the system is large, it is, indeed, susceptible to low-frequency mechanical vibration, which alters the round-trip length and thus \emph{translates} the RIPA-SLM output image.
+        We have mounted a piezo actuator on one of our round-trip steering mirrors to stabilize the round-trip path length. The RIPA is a relatively low ``finesse'' device, with the ``finesse'' set by the number of round-trips, so this stabilization task is relatively straightforward. In the current setup, the locking loop feeds back on the interference fringe phase, and it can be upgraded to feed back on the auxiliary standing-wave cavity resonance signal.
+        
+        To that end we have added the following sentence to the main text \review{(line 167)}:
+        }
+
+        \changes{
+        \review{The RIPA round-trip phase is sensitive to path-length drift, which we actively suppress using a single piezo-translated mirror (see Methods).}
+        }
+\end{enumerate}
+
+
+\beginreferee  The organization of the manuscript makes it rather challenging to understand the concept. I think in the current form it would be hard for a broader readership to follow the explanations. I believe the accessibility could be substantially improved by discussing Fig 2 a lot earlier in the text. The explanation of \point{how a phased array is turned into a pattern} after the lens i.e. how phase information is turned into spatial information via a \point{Fourier transform} is central to the understanding of the concept – I believe if it appears early, the remainder of the explanation would be more straightforward. This could be followed by the explanation how the phased beam array is produced via the RIPAs.
+
+\reply{
+We thank the referee for the very constructive suggestion. We agree that the explanation of the phased array appeared too late in the article.
+We have now substantially rewrote the section \textbf{``Principle of Operation''}, starting as follows \review{(line 84)}:
+}
+
+\changes{
+\review{At a high level, our \ripa - spatial light modulator (RIPA-SLM) operates in three steps, as shown in Fig.~1\textbf{a}.
+First, an electro-optic modulator (EOM) \textbf{encodes} the desired spatial pattern into a set of optical frequency tones via RF sideband modulation, with each optical tone carrying the field for one location in the spatial pattern.
+Second, two cascaded RIPA devices \textbf{decode} each optical tone into a coherent 2D \emph{phased array} with a frequency-dependent phase gradient.
+Third, a focusing lens performs a \textbf{Fourier transform} of this phased array, mapping each optical tone to its corresponding location in the image plane.}
+}
+
+\reply{
+We also refined \textbf{Fig.1a} to highlight these three steps (using distinct colors):  
+}
+
+\changes{
+\begin{center}
+    \includegraphics[width=140mm]{figs/fig1_fourierhighlight.png}
+\end{center}
+}
+
+
+\reply{
+Following this, our story unfolds from the intuitive concept of the \textbf{phased array}, which resembles a tilted planar wavefront; the intuition is that engineering a frequency-dependent phased array maps each frequency component to a different position in the focal plane \review{(line 96)}:
+}
+
+\changes{
+\review{A key concept underlying the operation of our spatial light modulator is the \emph{phased array}, which consists of an ensemble of coherent optical beams with ordered spatial positions and a well-defined phase relationship between them. If adjacent beams have phase differences $\varphi_{x}(\varphi_{y})$ in the $x$($y$) directions, then the combined field arising from the interference of these beams acquires propagation-direction tilts along $x$($y$) that are proportional to $\varphi_{x}(\varphi_y)$. This may be understood from the fact that a phased array with a constant phase difference between adjacent beams forms a discrete analogue of a tilted planar wavefront (see Fig.~2\textbf{a}).}
+}
+
+
+
+
+\beginreferee  I find the developed concept highly innovative; it is to my knowledge the only system that can generate and modulate light patterns at MHz speed. There are however practical concerns \point{whether the system can find widespread use in neutral atom quantum platforms}. In the current form, I feel the manuscript may be a better fit for a more specialized journal, such as Nature Photonics. A demonstration involving trapped atoms, showing clear utility of the system in a realistic setting could certainly change this assessment.
+
+\reply{
+We thank the referee for the positive assessment of the innovation of our approach; we anticipate that many researchers (including us!) will leverage this powerful new tool across biology, chemistry, and trapped-atoms platforms. In this manuscript, our focus is on properly introducing and demonstrating this new optical-control paradigm.
+
+As discussed above, we have now provided \emph{quantitative} estimates of the optical power budget and scaling behavior. These estimates show that, within experimentally standard parameters, the RIPA-SLM is readily scalable and can handle sufficient power for \emph{many} applications, including neutral-atom tweezers.
+Thus, although such demonstrations are valuable future milestones, we hope you will agree that the present data and analysis already show that the integration with neutral atoms is \emph{technically practical} rather than speculative.
+To this end, we have also added a Methods section entitled \textbf{``Building a neutral atom processor around the RIPA-SLM''}, which details how the device can interface efficiently with atoms.
+
+% We believe this device will have a transformative impact across AMO physics and beyond, by enabling capabilities unavailable with current optical addressing systems.
+% For neutral-atom quantum processors, it directly addresses key bottlenecks in \emph{continuous operation}, including mid-circuit atom replenishment~\cite{chiu2025continuous} and single-shot rearrangement into arbitrary geometries~\cite{manetsch2025tweezer}.
+% With its many independently controllable degrees of freedom, the RIPA-SLM further enables \emph{new architectures}, including velocity-selective addressing~\cite{lib2026velocity} and flying-qubit approaches~\cite{xue2026factoring2048bitrsa,dudinets2025all}.
+% More broadly, its capability to dynamically modulate light potentials may help reveal emergent new physics~\cite{tanlimco2026matter} and advance spectroscopy~\cite{sadiek2024airspaced} and biology~\cite{katona2012fast,yamaguchi2023multi}.
+
+Considering its potential impact and broad applicability, we feel that the manuscript is of broad interest beyond a specialized photonics audience. We therefore respectfully ask that it be reconsidered for publication in \emph{Nature}. 
+}
+
+
+
+\newpage
+
+\bibliographystyle{naturemag}
+\bibliography{references}
+
+\end{letter}
+
+\end{document}
+% Sincerely,\\
+% \vspace*{0.1in}
+% \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lm{0.3\textwidth}  lm{0.3\textwidth} lm{0.3\textwidth} }
+% \includegraphics[scale=.15]{assets/JonSig.png} & \includegraphics[scale=.15]{SchusterSig.png} & \includegraphics[scale=0.03]{shadmany_sig_up.jpeg} \\ 
+% \texttt{Jon Simon} & \texttt{David I. Schuster} \hspace{.5in}\& & \texttt{Lavanya Taneja} (Corresponding Authors)\\ 
+% \end{tabular*}
+% \end{letter}
+% \end{document}
+

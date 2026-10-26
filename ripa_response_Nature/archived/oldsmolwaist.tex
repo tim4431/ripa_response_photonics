@@ -1,0 +1,107 @@
+% SampleLetter.tex - an example latex file to illustrate UofCPSDLetter.cls
+%
+\documentclass[11pt]{StanfordLetterhead}
+\usepackage{etoolbox}
+\usepackage{color,soul}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage{ amssymb }
+\usepackage[bottom=2.0in,left=0.7in,right=0.7in]{geometry}
+
+\definecolor{mycolor1}{RGB}{0,0,255}
+\definecolor{mycolor2}{RGB}{255,0,0}
+\colorlet{ColorVariable1}{mycolor1}
+\colorlet{ColorVariable2}{mycolor2}
+
+\makeatletter
+  \def\@texttop{}
+\makeatother
+
+
+%\subject{My Letterhead} % optional subject line
+
+\begin{document}
+\begin{letter}{
+\vspace{-.3in}\\
+\emph{Science Advances}\\
+1200 New York Avenue NW\\
+Washington, DC 20005\\
+United States
+}
+
+\date{\vspace*{0.0in}Palo Alto, \today} % if no date specified, today's date is used 
+
+\opening{\vspace*{-0.1in}Dear Science Advances Editors,}
+
+We are pleased to submit the revised manuscript, titled ``Cavity QED in a High NA Resonator'' to be considered for publication as a research article in \emph{Science Advances}, with revisions and improvement to manuscript in response to peer-reviewed feedback.
+
+%``Single atom cavity QED in a macroscopic resonator with sub-micron waist''
+
+In it, we introduce a new class of optical resonator and benchmark its performance via fast detection of single atoms. This cavity is, to our knowledge, the first macroscopic resonator to achieve a wavelength-scale mode waist, making it an essential enabling technology for ion and neutral atom based quantum computers and quantum networks.
+
+We are grateful for the careful reading and feedback from the editors/reviewers, and are excited to share our updated manuscript.
+
+%, to our knowledge, the first to combine single-atom-scale spatial resolution with the macroscopic optical access required to integrate cavities with the current generation of ion and neutral atom based quantum computers, and for enabling practical quantum networks.
+
+%We expect that the fine resolution of this resonator, quantified by a sub-micron mode waist at the atom location, will turn it into an essential tool for quantum science. Not only does it pave the way for selective, fast detection of single atoms in a tightly spaced array, but it also realizes a new paradigm of cavity quantum electrodynamics (QED) where cooperativities greater than one are achieved at unprecedented low finesse. 
+
+\textbf{\textit{Summary}}
+
+In cavity quantum electrodynamics (cQED) there are two potential routes to strong light-matter coupling: (i) many round-trips of the optical field (high finesse) and (ii) high absorption probability per round trip (small mode waist). Lacking a practical route to wavelength-scale mode-waists, the cQED community has pursued high finesse almost exclusively, reaching upwards of 100,000 roundtrips ($F\sim 10^6$).
+
+While this has enabled a veritable cornucopia of interesting \emph{basic science} in cavity QED, it has meant that optical resonators remain a tool for specialists capable of the extreme stabilization that such high finesses require, and willing to tolerate the design constraints imposed by the large mode size. Indeed, even the smallest waists obtained in near-concentric and bow-tie resonators are far too large to individually address the atoms in an atom array.
+
+In this work we demonstrate a \emph{completely different} approach, employing, for the first time, intracavity aspheric optics to achieve waists below a micron. This allows us to achieve single-atom strong coupling at finesses below 50-- less than 10 round-trips -- and enables macroscopic cavity QED to be performed, for the first time, in a regime that obviates high-reflective optics coatings and is robust to the degradation of mirror surfaces. We demonstrate that this resonator can perform single atom detection faster than state-of-the-art atom-array quantum computers.
+
+%Decades-long research efforts spanning numerous areas of expertise undergird the result that we present here. In anti-reflection coatings, the development of better Bragg deposition has allowed for the proliferation of aspheric lenses with low losses. In fundamental QED, progress in our group and others establishing the persistence of Purcell enhancement off-resonance has pointed the way to fast, fluorescence measurements of single atoms using optical resonators. Finally, the study of cavity stability across resonator designs has yielded bow-tie cavities with  waists as small as 7 microns. 
+
+%together with the refinement of fluorescence measurement techniques have
+
+%We leverage and combine all the advances listed above to demonstrate enhanced detection of single atoms, as is important for neutral atom quantum technologies in particular. By inserting an aspheric lens inside the resonator, we realize a cavity with a waist of 930 nm, deterministically trap single atoms at this small waist, and demonstrate high-fidelity, high-survival readout of the single atoms in 130 micro-seconds, an improvement in readout speed of one to two orders of magnitude over the state of the art for neutral atoms trapped in tweezer arrays. 
+
+%This fast readout immediately opens up a new window for studying the properties of single atoms trapped in tweezers - using a g2 measurement, we employ this "cavity microscope" to characterize the trap frequencies, temperatures, and damping rates of the trapped atoms with relative ease and convenience, possible due to the high data rate of our platform.
+
+%The efficacy of this new tool can be appreciated with a relatively simple picture. The mode area at the atom location is up to four hundred times smaller in the resonator geometry presented in this work as compared to that in conventional two mirror concentric cavities. Consequently, the number of times photons need to interact with the atom to achieve the same performance is four-hundred times lower with our new geometry, enabling macroscopic cavity QED to be performed, for the first time, in a regime that obviates high-reflective optics coatings and is robust to the degradation of mirror surfaces. 
+
+%In the present work, we enter this regime and demonstrate its use as a quantum technology.
+%say something about frequency domain?
+
+% logical flow
+% how does it fit in with our recent works (add citations)
+% this approach applies to other platforms
+% low density measurements, clean signal
+% close with: the kind of technique that will get broadly adopted because it just really works well -- low dimensional (single qubit) measurement in the frequency domain (even cats like it)
+%https://www.overleaf.com/project/64c993a4a42e1e46a707af84
+
+\textbf{\textit{Data Availability}}
+
+The data will be deposited to Zenodo.
+
+The manuscript main text includes 4 figures; the supplement (contained in the auxiliary files) includes 8 figures.
+
+None of the material presented here has been published or is under consideration for publication elsewhere.  
+
+Thank you for your time and consideration.
+
+%When we think about studying matter we typically view preparing and measuring it as separate tasks. This perspective has historical motivation: preparing a macroscopic (large) sample is onerous, time consuming, and requires specialized apparatus; the sample, once prepared, is measured with different apparatus. With the advent of synthetic materials made of laser cooled atoms, ions or photons, it is now possible to use one set of tools to prepare \emph{and} probe quantum matter, and do so before it interacts with the environment \& decoheres. Nonetheless, to date we still largely rely upon a paradigm that separates preparation and measurement.
+
+
+%In this work we blur the preparation/measurement boundary by controlling what quantum material we build with a quantum bit. This creates a Schr\"odinger cat state of quantum matter, in two distinct many-particle states simultaneously, and by looking at how it evolves in time, we are able to learn about differences between the two states that comprise this cat. This work can be understood as applying ``Ramsey interferometry,'' which is typically used to make a clock out of a single quantum bit, to the study of quantum matter.
+
+%\emph{One might say we are probing quantum matter with Schr\"odinger cats.}
+
+
+%State preparation and measurement are usually thought of as separate processes. However, entangling the two operations can lead to more efficient and robust characterization \& sensing schemes. Exploring this paradigm using ancilla-conditioned preparation is a natural extension to the one-to-one adiabatic mapping between computational/localized states and manybody/delocalized states that we recently demonstrated [Nature \textbf{612}, 435-441 (2022)]. Here we adiabatically prepare ancilla-controlled superpositions of strongly interacting fluids, evolve them to acquire a phase difference, and relocalize the interference phase into the ancilla for efficient measurement. Using this approach we measure the coherence between pairs of manybody states, vary adiabatic ramp speed to characterize how information spreads across the system, and extract thermodynamic observables such as chemical potential and pressure.
+
+%That we can extract global manybody properties with simple single-qubit measurements presents a compelling example of how, when leveraging quantum-enhanced sensing techniques, control and measurement overhead need not to scale with system size. This procedure \emph{literally} entangles state preparation and measurement, enabling low density, high signal-to-noise probes of complex manybody systems. The techniques demonstrated in this work apply equally well to other platforms with single-site control and adiabatic preparation capabilities such as cold atoms and ions.
+%\vspace{1in}
+
+Sincerely,\\ \\
+\vspace*{0.1in}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lm{0.3\textwidth}  lm{0.3\textwidth} lm{0.3\textwidth} }
+\includegraphics[scale=.15]{JonSig.png} & \includegraphics[scale=.15]{SchusterSig.png} & \includegraphics[scale=0.03]{shadmany_sig_up.jpeg} \\ 
+\texttt{Jon Simon} & \texttt{David I. Schuster} \hspace{.5in}\& & \texttt{Danial Shadmany} (Corresponding Authors)\\ 
+\end{tabular*}
+\end{letter}
+\end{document}
+

@@ -1,0 +1,509 @@
+\documentclass{article}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{amsmath,hyperref,graphicx,enumitem,amssymb}
+\usepackage{xcolor}
+
+
+\title{Supplement of \textbf{A 10 Megahertz Spatial Light Modulator}}
+% \author{Xin Wei}
+% \date{\today}
+\renewcommand\thesection{\Alph{section}}
+\begin{document}
+\maketitle
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\figurename}{Supp. Fig.}
+\renewcommand{\figurename}{Supp. Fig.}
+\renewcommand{\tablename}{Supp. Table}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+% \numberwithin{equation}{section}
+
+\section{Alignment of RIPA}
+
+\subsection*{Alignment toolbox}
+We developed a suite of calibration tools to align the RIPA, including a \textit{waist finder} for longitudinal focal plane localization, a \textit{4f retroreflector} for inter-lens spacing calibration, and a \textit{Basler profiler} for real-time beam characterization and statistical analysis.
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=93mm]{figs_supplement/figs0.pdf}
+	\caption{
+    	\textbf{Alignment toolbox}.
+        \textbf{a}, \textit{Waist finder}. A 4f system images the beam waist onto a camera. A glass diffuser is translated through the focal point; the position yielding maximum speckle contrast on the sensor identifies the physical location of the beam waist.
+        \textbf{b-c}, \textit{4f retroreflector}. \textbf{b}, Schematic for calibrating the inter-lens spacing $d$ using parallel probe beams A and B. Optimal spacing and coaxial alignment are achieved by maximizing the back-reflection power monitored at the photodiode (PD).
+        \textbf{c}, Reference configuration. Initial setup used to align mirrors $\text{M}_0$ and $\text{M}_1$, ensuring probe beams A and B are parallel and normal to the reference mirror prior to lens insertion.}
+	\label{sfig:figs0}
+\end{figure*}
+
+
+\textit{Waist finder ---}
+To determine the physical location of the beam waist, we utilize a 4f imaging system to map the beam profile onto a camera (Basler, a2A4504-5gmBAS) mounted on a motorized translation stage (Thorlabs, DDS100). The camera is positioned at the conjugate plane of the nominal beam waist.
+To locate the exact waist position physically, we place a ground glass diffuser (Thorlabs, DG10-220) in the beam path and translate it along the optical axis. The diffuser acts as a patterned scatterer due to the finite numerical aperture (NA) of the imaging system. When the diffuser reaches the position where the speckle pattern exhibits maximum contrast, it is perfectly conjugate to the sensor.
+Consequently, this identifies the exact physical plane of the beam waist within the setup.
+
+
+\textit{4f retroreflector ---}
+We calibrate the inter-lens spacing $d$ using a retroreflector configuration (Supp. Fig.~\ref{sfig:figs0}b-c) to ensure collimation through the 4f lens systems,
+The setup utilizes a reference mirror, $\text{M}_1$, to verify that a pair of parallel input beams remains parallel after traversing the 4f system.
+The alignment criterion is the back-reflection power collected by a fiber (mode field diameter $\text{MFD}=5.3\mu \text{m}$) through a collimator (focal length $F_c = 15.3 \text{mm}$), which yields an angular tolerance of $\Delta \theta = \frac{\text{MFD}}{2 F_c}=1.7\times 10^{-4} \text{rad}$.
+For a 4f system with a longitudinal spacing deviation $\delta$ from the ideal distance (i.e., $d=f_1+f_2+\delta$), two parallel probe beams separated by a distance $D$ will exit with a divergence angle $\theta\approx -\frac{2\delta D}{F_1^2}$ (assuming the  $\text{L}_1$ to $\text{M}_1$ distance is negligible relative to $F_1$).
+This yields a longitudinal tolerance of $\Delta \delta = \frac{\text{MFD} F_1^2}{4 F_c D} = 2.8\text{mm}$ for $F_1 = 0.4\text{m}$ and $D=5\text{mm}$.
+By further splitting the line, we achieve a final deviation tolerance of $\Delta \delta = 0.5\text{mm} \approx 10^{-3} F_1$.
+We perform the 4f alignment as follows:
+
+\begin{enumerate}
+    \item \textbf{Reference parallelism calibration}: We initially configure the beamsplitter $\text{BS}_0$, mirror $\text{M}_0$, and the reference mirror $\text{M}_1$ as shown in Supp. Fig.~\ref{sfig:figs0}c. The beam directly reflected by $\text{BS}_0$ (beam A) and the beam reflected by $\text{M}_0$ (beam B) serve as parallel probes. We adjust the tilt of $\text{M}_1$ to maximize the back-reflection coupling of beam A into the fiber, and similarly tuning the angle of $\text{M}_0$ to maximize the back-reflection of beam B. This procedure ensures both beams are normal to $\text{M}_1$ and, consequently, parallel to each other.
+    \item \textbf{Coaxial alignment}: We introduce lenses $\text{L}_0$ and $\text{L}_1$ into the path, aligning them coaxially with beam A. With beam B temporarily blocked, we translate $\text{L}_1$ transversely (perpendicular to the optical axis) until the back-reflection of beam A is maximized. This step ensures that the chief ray is centered on the optical axes of both lenses.
+    \item \textbf{Inter-lens spacing tuning}: To finalize the 4f spacing, we block beam A and unblock beam B. We then translate $\text{L}_1$ longitudinally (along the optical axis) while monitoring the back-reflected power of beam B via the photodiode (PD). Because the input beams are parallel, the 4f system acts as a retroreflector only when the distance between $\text{L}_0$ and $\text{L}_1$ is exactly $f_0 + f_1$. The longitudinal position of $\text{L}_1$ yielding the maximum reflected power identifies the optimal inter-lens spacing $d$ of the 4f lens pair.
+\end{enumerate}
+
+
+\textit{Basler profiler --- }
+To analyze beam array data, we developed custom software~\cite{Tim_basler} capable of identifying and fitting an arbitrary number of spots in real time.
+The software extracts statistics from both 1D and 2D beam arrays, calculating metrics such as the mean separation (DX,DY), the standard deviation of these separations ($\sigma_x, \sigma_y$), and the standard deviation of the spot sizes ($\sigma_w$).
+
+
+
+
+\subsection*{Alignment procedure}
+
+\begin{figure*}[!htbp]
+	\centering
+ 	\includegraphics[width=117mm]{figs_supplement/figs1.pdf}
+    \caption{\textbf{Alignment of the RIPA}
+    Schematic layout of the experimental setup for the alignment of the RIPA.
+    Focused beams V1F (V2F) and collimated beams V1C (V2C) are coaligned.
+    The first RIPA utilizes $90^\circ$-angled mirror pairs on translation stages to control adjacent beam separation ($\text{dX}$) and round-trip path length ($\text{dZ}$).
+    A 4f relay system incorporating a Dove prism maps the beam array between the first and second RIPAs.
+    In the second RIPA, mirror pairs ($\text{M}_2, \text{M}_3$) on independent translation stages ($\text{dZ}_2,\text{dZ}_3$) enable common-mode ($\text{dZ}$) control of the round-trip length and differential-mode ($\text{dX}$) tuning of the adjacent beam separation.}
+	\label{sfig:figs1}
+\end{figure*} 
+
+The alignment procedure for the RIPA is illustrated in Supp. Fig.~\ref{sfig:figs1}.
+A local Cartesian coordinate system ($xyz$) is used to describe the movement of the translation stages relative to the beams: $z$ is along the beam propagation direction, $y$ is oriented upwards in the lab frame (perpendicular to the optical table), and $x$ is perpendicular to the beam propagation direction within the horizontal plane.
+
+We used multiple translation stages to align the MLA with the round trips. The main idea in the alignment procedure is to \textbf{1.} match the beam separation between adjacent round trips to the MLA pitch $p$, and \textbf{2.} match the round-trip path length to the lens-guide mode length.
+One way to achieve this is to mount mirrors pairs at $90^\circ$ to each other on translation stages to decouple the degrees of freedom, as shown in Supp. Fig.~\ref{sfig:figs1} for rightmost mirrors in the first RIPA. The horizontal translation in the figure adjusts the round-trip path length, while vertical translation tunes the beam separation.
+Similarly, the bottom two mirrors in the second RIPA are mounted on two separate 1D translation stages (Thorlabs M30X). The common-mode and differential-mode of the vertical movement of these two stages control the round-trip path length and beam separation in the second RIPA, respectively.
+
+
+\subsubsection*{Alignment of the first RIPA}
+
+\begin{enumerate}[label=1\alph*.]
+    \item Set up a focused beam (V1F) with a waist of $w_0 \approx 108~\mu \text{m}$ and a collimated beam (V1C) co-aligned with V1F.
+    \item Use the \textit{Waist finder} to locate the waist position of V1F, and adjust its position to be at the center of the first RIPA.
+    \item Adjust the angle of $\text{M}_2$ to tune the out-coupling ratio (exploiting the mirror's incident-angle dependent reflectivity). Then, adjust $\text{M}_1$ to ensure that the V1C beam undergoes multiple round trips.
+    \item Monitor the V1C beam array on camera $\text{C}_1$ and adjust $\text{M}_1$ to achieve uniform spacing in both $x$ and $y$ directions; this ensures the round trip without the MLA changes the beam direction by exactly $2\pi$.
+    \item Insert the MLA into the first RIPA. First, adjust the MLA tilt angle to align the rows of the MLA horizontally. Then, adjust dX to set the spacing of spots in the $x$ direction to be approximately $p=1$~mm.
+    \item Use the \textit{Basler profiler} to analyze the spot statistics on camera $\text{C}_1$. Iteratively adjust the round-trip spacing dX and the MLA position $\mathrm{dX}_{\mathrm{MLA}}$ to make the spots evenly spaced in the $x$ direction (minimizing $\sigma_x$).
+    \item Iteratively adjust the input beam $y$-tilt $t_y$ and input beam height $y$ to make the spots evenly spaced in the $y$ direction (minimizing $\sigma_y$).
+    \item Iteratively adjust the round-trip length dZ and input waist position to achieve uniform spot size (minimizing $\sigma_w$).
+    \item Repeat steps (1f)-(1h) until the alignment is optimized.
+\end{enumerate}
+
+\subsubsection*{Alignment of the second RIPA round trip without 4f telescopes and without MLA}
+\begin{enumerate}[label=2\alph*.]
+    \item Set up a focused beam (V2F) with a waist of $w_0 \approx 108~\mu \text{m}$ and a collimated beam (V2C) co-aligned with V2F.
+    \item Use the \textit{Waist finder} to determine the waist position of the input beam, then position the waist near the knife-edge prism $\text{M}_0$.
+    \item Coarsely adjust $\text{M}_1$, $\text{M}_2$, and $\text{M}_3$ to align the V2C beam to the references $\text{R}_1$ to $\text{R}_4$ (Thorlabs, SM1A7).
+    \item Monitor spot statistics on camera $\text{C}_2$ via the \textit{Basler profiler}. Fine-tune $\text{M}_0$ to ensure that beams from successive round trips are evenly spaced on camera in both $x$ and $y$ directions. (minimizing $\sigma_x$ and $\sigma_y$).
+\end{enumerate}
+
+\subsubsection*{Alignment of the second RIPA round trip with 4f telescopes and without MLA}
+\begin{enumerate}[label=3\alph*.]
+    \item Insert two sets of 4f telescopes into the round trip and align them to the V2C reference beam.
+    \item Calibrate the distance between individual 4f lens pairs using the \textit{4f retroreflector}.
+    \item Use the \textit{Basler profiler} to analyze the spot statistics on camera $\text{C}_2$. Adjust the common-mode (dZ) displacement of the two translation stages to minimize $\sigma_w$.
+    \item Scan $\text{C}_2$ from $z=z_0$ to $z=z_1>z_0$. If the spots spacing varies in $x$ or $y$ direction, the beams from successive round trips are not parallel. Adjust $\text{M}_0$ and $\text{M}_3$ until: 1. the spot spacing remains invariant under camera translation; 2. The $y$ spacing of spots is zero (uniform beam height).
+    \item Adjust the differential-mode (dX) displacement of the two translation stages to set the spot spacing in the $x$ direction to approximately $p=1$~mm.
+\end{enumerate}
+
+\subsubsection*{Alignment of the 4f relay between the first and the second RIPA}
+\begin{enumerate}[label=4\alph*.]
+    \item Set up a reference beam (VPR) connecting the first and the second RIPA, then coarsely align the prism axis to this reference beam.
+    \item Align the reference beam to the prism axis such that when rotating the Dove prism, the outgoing beam does not change its angle or position.
+    \item Align the 1D beam array from the first RIPA to the reference beam.
+    \item Install the 4f relay and align it to the reference beam. Use the \textit{4f retroreflector} to precisely set the distance between the 4f lens pairs.
+\end{enumerate}
+
+\subsubsection*{Alignment of the first RIPA beams into the second RIPA round trip}
+\begin{enumerate}[label=5\alph*.]
+    \item The 1D beam array (V1F) enters the second RIPA round trip after the elevator mirror. Use the \textit{Waist finder} to locate its waist position, then translate the first RIPA breadboard to position the relayed waist at the knife-edge prism's ($\text{M}_0$) edge.
+    \item Rotate the Dove prism so that the relayed 1D beam array is simultaneously clipped by the knife-edge prism. Since the knife-edge prism defines the horizontal plane of the second RIPA round trip, this orient the first RIPA beam array axis perpendicular to this horizontal plane.
+    \item Align the 1D beam array to the second RIPA reference V2F by scanning camera $\text{C}_2$ back and forth, ensuring that the beam position at each endpoint matches for the V1F beam array and the V2F reference beam.
+\end{enumerate}
+
+\subsubsection*{Alignment of the second RIPA}
+\begin{enumerate}[label=6\alph*.]
+    \item Allow only one beam from the 1D beam array (V1F) to enter the second RIPA.
+    \item Insert the MLA into the second RIPA round trip, and coarsely align it to generate an array of spots (1D) on camera $\text{C}_2$. Analyze the spot statistics using the \textit{Basler profiler}.
+    \item To minimize $\sigma_y$, iteratively adjust the MLA $y$ position and the $y$ knob of $\text{M}_3$. If $\sigma_y$ cannot be further minimized, adjust the MLA tilt. Repeat this step until convergence.
+    \item To minimize $\sigma_x$, iteratively adjust the MLA $x$ position and the differential-mode (dX) displacement of the two translation stages. Repeat this step until convergence.
+    \item To minimize $\sigma_w$, iteratively adjust the MLA $z$ position and the common-mode (dZ) displacement of the two translation stages. Repeat this step until convergence.
+    \item Repeat steps (6c)-(6e) until the alignment is optimized.
+\end{enumerate}
+
+
+\section{Local Gaussian Approximation of the Multi-beam Interference Pattern}
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=91mm]{figs_supplement/figs2.pdf}
+	\caption{
+    	\textbf{Multi-beam interference pattern and its local Gaussian approximation}.
+        (Orange) Analytical \textit{grating function} $I(y)=\frac{\sin^2(N\pi y)}{\sin^2(\pi y)}$ ($N=9$), which features a first side-peak intensity of $\left(\frac{2}{3\pi}\right)^2$ relative to the main peak.
+        (Green) Local 1D Gaussian approximation of the grating function near $y=0$.
+        (Blue) Simulated intensity linecut parameterized by experimental values agrees (except for the modulation from the envelope) with the analytical grating function (orange), showing that the interference structure is robust to intensity decay.
+	}
+	\label{sfig:figs2}
+\end{figure*}
+
+The transverse field distribution exhibits a multi-beam interference pattern that is locally well-approximated by a Gaussian profile.
+As shown in Supp. Fig. ~\ref{sfig:figs2}, the analytical \textit{grating function} (orange curve) arsing from N-beam interference is given by $I(y)=\frac{\sin^2(N\pi y)}{\sin^2(\pi y)}$. This function exhibits long tails and a characteristic first side-peak intensity of $\left(\frac{2}{3\pi}\right)^2\approx 0.045$ relative to the main peak, a value that is independent of the number of beams $N$.
+These long tails dominate the crosstalk values reported in the main text and exhibit a power-law scaling.
+
+In the vicinity of $y=0$, the profile is locally approximated by a 1D Gaussian function (green curve), which only deviates significantly from the grating response function far from the central peak.
+The simulated intensity linecut (blue curve) accounts for the intensity decay within the beam array resulting from round-trip losses and out-coupling.
+The simulation results, incorporating experimental parameters, agree well with the \textit{grating function} (apart from the broad Gaussian amplitude envelope mentioned in the main text), indicating that the intensity decay across the beam array does not affect the interference peak linewidth.
+
+
+
+\section{Calibration of the RF-EOM-Filter response}
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=140mm]{figs_supplement/figs3.pdf}
+	\caption{
+    	\textbf{Calibration of the RF-EOM-Filter system.}
+        \textbf{a}, Spectral response of the RF-EOM-Filter system before (blue) and after (orange) calibration. The uncalibrated curve reveals the combined frequency dependence of the RF circuitry, an EOM, and optical filters.
+        \textbf{b}, Amplitude response of the RF-EOM-Filter system, showing the relationship between +1 sideband intensity and RF driving power (AWG sinusoidal waveform amplitude). The deviation from linearity at higher powers is characteristic of the Bessel-function-dependent sideband generation.}
+	\label{sfig:figs3}
+\end{figure*}
+
+To homogenize the synthesized image, we first calibrate the response of the RF-EOM-Filter system, which comprises a two-stage amplifier, an RF filter, an EOM, and a second-order optical filter.
+We stabilize the filter at the +1 sideband of the EOM and measure the optical power at the filter output, thereby characterizing the optical power in the +1 sideband.
+We sweep the RF driving frequency $\nu^{(\mathrm{mod})}$ from 9 to 13.5~GHz and measure the resultant power $I(\nu^{(\mathrm{mod})})$, as shown by the blue curve in Supp. Fig.~\ref{sfig:figs3}a. 
+The overall spectral profile, peaking at $\sim 11~\mathrm{GHz}$, primarily corresponds to the response of the second-order optical filter with a $\sim 4~\mathrm{GHz}$ bandwidth, while the small-scale oscillations are mainly due to resonances within the RF circuitry (verified by repeatedly reconnecting the SMA connectors).
+The observed asymmetry is attributed to the decline in EOM efficiency at higher frequencies.
+
+We then generate a lookup table to calibrate this response: for each frequency $\nu^{(\mathrm{mod})}_k$, instead of driving with the nominal amplitude $A_k$, we drive with $A_k^{(\mathrm{cal})}=A_k \sqrt{I_0/I(\nu^{(\mathrm{mod})}_k)}$.
+We then measure $I(\nu^{(\mathrm{mod})})$ after applying this calibration as the after-calibration data, as shown by the orange curve in Supp. Fig.~\ref{sfig:figs3}a.
+The measured optical power still exhibits a residual variation with a standard deviation of $5.2\%$, arising from the nonlinear optical-to-RF power response, intensity fluctuations, and the finite digitization accuracy of the RF amplitude (8-bit AWG).
+
+We further calibrate the amplitude response of the system. The RF amplifier is operated well below its P1dB point to minimize nonlinear effects.
+Therefore, the nonlinearity primarily arises from the intrinsic EOM driving nature: the +1 sideband intensity follows $A(\beta^2) \propto J_1(\beta)^2$ where the RF power is proportional to $\beta^2$, $\beta=\pi\frac{V_0}{V_\pi}$, $V_0$ is the driving amplitude, and $V_\pi$ is the half-wave voltage of the EOM.
+The linear approximation $A(\beta^2)\approx\frac{\beta^2}{4}$ holds approximately when $\beta^2\sim 0$, and begins to deviate significantly at higher powers. 
+The measured $A(\beta^2)$ is shown in Supp. Fig.~\ref{sfig:figs3}b. The non-zero y-intercept at $\beta^2=0$ is attributed to carrier leakage through the second-order filter (estimated suppression factor $\sim 50$).
+
+
+\section{Optical crosstalk}
+
+\subsection*{Anisotropic crosstalk scaling}
+
+While the azimuthally averaged crosstalk reported in the main text characterizes averaged performance of the RIPA-SLM, the intensity distribution governed by the 2D grating function induces anisotropic scaling of crosstalk.
+The decay is slowest along the fast-moving axis in the raster scan (x-axis, $\sim d^{-2}$) and maximal along the diagonal (45$^\circ$ to the x- and y-axes, $\sim d^{-4}$).
+Supp. Fig.~\ref{sfig:figs4} compares simulated and measured crosstalk along radial (azimuthally averaged), diagonal, and x-axis directions. The results show excellent agreement with theoretical predictions, except for diagonal components at large distances where carrier leakage limits the noise floor ($10^{-3}$).
+
+The $\sim d^{-2}$ scaling is governed by the grating function $g(x)\equiv\frac{\sin^2\left(N\pi x/L\right)}{\sin^2\left(\pi x/L\right)}$, whose envelope $e(x)=1/{\sin^2\left(\pi x/L\right)}\approx \left(\frac{L}{\pi x}\right)^2\propto x^{-2}$ near $x=0$. Because the 2D intensity distribution is a 
+product of orthogonal grating functions $I(x,y)\propto g(x)g(y)$, the diagonal scaling exhibits a $\sim d^{-4}$ dependence.
+
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=89mm]{figs_supplement/figs4.pdf}
+	\caption{
+    	\textbf{Anisotropic scaling of crosstalk along different spatial directions.} 
+         Crosstalk as a function of normalized distance $d/w_0^\prime$ for $8 \times 9$ (blue) and $100 \times 100$ (red) phased arrays.
+         Markers representing experimental data for the $8 \times 9$ device agrees with theory (solid and dashed curves).
+         The scaling is highly anisotropic: the x-axis exhibits the slowest decay ($\sim d^{-1.9}$), while the diagonal direction shows the steepest decay ($\sim d^{-3.8}$); the azimuthal average (radial) yields an intermediate scaling of $\sim d^{-3.0}$. The deviation of experimental diagonal data at large distances is attributed to the system noise floor ($10^{-3}$) stemming from carrier leakage.}
+	\label{sfig:figs4}
+\end{figure*}
+
+
+\subsection*{Effect of optical crosstalk on atomic qubits}
+Optical crosstalk is an important figure of merit because it quantifies the unwanted optical exposure experienced by non-targeted (spectator) qubits, which directly contributes to idling errors and atom heating in neutral-atom processors.
+As illustrated in the Supp. Fig.~\ref{sfig:crosstalk_demo}\textbf{a}, during a single-qubit gate, the crosstalk, i.e., the residual intensity at neighboring sites, can induce unintended rotations of spectator qubits. For transporting trapped atoms, as shown in Supp. Fig.~\ref{sfig:crosstalk_demo}\textbf{b}, crosstalk perturbs spectator atoms in static traps as a transported atom passes nearby, leading to possible atom loss and AC Stark shifts of spectator qubits.
+Classical Monte Carlo simulations~\cite{Tim_atom_classical_mc} of atom dynamics further confirm that, although transport trajectories passing close to static traps can induce appreciable heating, this effect decreases rapidly with increasing transverse separation and becomes negligible once the separation exceeds approximately $1.5w$, where $w$ is the fitted Gaussian waist of the moving trap, as illustrated in Supp. Fig.~\ref{sfig:crosstalk_demo}\textbf{c-d}.
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=160mm]{figs_supplement/crosstalk_demo_2.pdf}
+	\caption{
+    	\textbf{Crosstalk from RIPA and its impact on non-targeted (spectator) qubits.} 
+         \textbf{a}, Local optical addressing of selected atomic qubits inevitably exposes spectator qubits to residual light, which can drive unintended rotations and thereby introduce Pauli errors. 
+         \textbf{b}, During RIPA transport passing static SLM traps, crosstalk can cause heating and atom loss, as well as additional AC Stark shifts, for atoms in the static trap.
+         \textbf{c-d}, Classical Monte Carlo simulations of the transport geometry in \textbf{b} show the average heating versus transverse separation $d/w$, where w is the fitted Gaussian waist of the passing trap. Both AOD traps (\textbf{c}) and RIPA traps (\textbf{d}) simulation results reveal that the heating decreases rapidly with increasing separation and becomes negligible beyond a threshold distance (about $1.5~w$). The static SLM trap depth is $500~\mu\text{K}$, data are averaged over a wide range of trap-moving speeds, and error bars denote $\pm 1\sigma$.
+         }
+	\label{sfig:crosstalk_demo}
+\end{figure*}
+
+
+\section{Generating square lattice}
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=122mm]{figs_supplement/figs5.pdf}
+	\caption{
+    	\textbf{Lattice configurations under various frequency tone inputs}.
+        \textbf{a}, Quasi-square lattice utilized in the main text, with $\delta\nu=\frac{1}{N}\mathrm{FSR_2}$.
+        \textbf{b}, Orthogonal square lattice achieving optimal frequency-to-spatial mapping, with $R=N$ and $\delta\nu=\frac{1}{N}\frac{1}{1+1/N^2}\mathrm{FSR_2}$.
+        \textbf{c}, Rhombic (centered rectangular) lattice designed for crosstalk suppression, with $R=2N-1$ and $\delta\nu=\frac{2}{2N-1}\frac{1}{1+1/(2N-1)^2}\mathrm{FSR_2}$.}
+	\label{sfig:figs5}
+\end{figure*}
+
+The dispersion relationship of the RIPS SLM 2D spectrometer enables the injection of frequency tones $\nu_{ij}=(Ni+j)\delta\nu$ to generate a grid of spots. A careful choice of $\delta\nu$ will arrange these spots into an orthogonal lattice, ensuring compatibility with other devices that only have orthogonal-geometry such as crossed-AODs.
+
+For an $N\times N$ phased beam array generating $N\times N$ diffraction-limited spots in the image plane, the lattice is defined by two non-degenerate unit vectors $\mathbf{a}_1,\mathbf{a}_2$ (Supp. Fig~\ref{sfig:figs5}a), which can be expressed as (setting $d\equiv\delta\nu/\mathrm{FSR_2}$):
+\begin{align}
+    \mathbf{a}_1=d\mathbf{e_i}+\frac{d}{R}\mathbf{e_j},\ \ \mathbf{a}_2=(Nd-1)\mathbf{e_i}+\frac{Nd}{R}\mathbf{e_j}
+\end{align}
+where $\mathbf{e_i},\mathbf{e_j}$ are the Cartesian coordinate basis in the image plane, and $R=\mathrm{L_{rt,2}}/\mathrm{L_{rt,1}}$ is path-length ratio defined in the main text.
+Lattice orthogonality requires:
+\begin{align}
+    \mathbf{a}_1\cdot\mathbf{a}_2=0 \Rightarrow d=\frac{1}{N}\frac{1}{1+1/R^2} \label{equ:square_grid_spacing}
+\end{align}
+If $R$ is adjustable (e.g., via focal length selection in the 4f lens-pair), an orthogonal \textit{square} lattice is formed by setting:
+\begin{align}
+    ||\mathbf{a}_1||=||\mathbf{a}_2|| \Rightarrow R=N
+\end{align}
+Consequently, by setting $\delta\nu$ to the value in Equation.~\ref{equ:square_grid_spacing} and injecting a frequency comb with $\nu_{ij}=(Ni+j)\delta\nu$, the RIPA SLM generates an orthogonal square lattice, as shown in Supp. Fig~\ref{sfig:figs5}b. This corresponds to the optimal frequency-to-spatial mapping of RIPA-SLM, in the sense that the frequency channel spacing is approximately equal to the per-pixel modulation bandwidth.
+
+The anisotropic crosstalk scaling discussed in the previous section suggests that we should arrange the lattice points with wider spacing in the x- and y- directions, where crosstalk scales as $d^{-2}$, and densely pack in the diagonal direction, where crosstalk scale as $d^{-4}$.
+Supp. Fig~\ref{sfig:figs5}c shows the rhombic (centered rectangular) lattice that can have lower crosstalk relative to the orthogonal square lattice (Supp. Fig~\ref{sfig:figs5}b), while maintaining an orthogonal square geometry in a rotated coordinate. This is achieved when:
+\begin{align}
+    \begin{split}
+    &||\mathbf{a}_1-\mathbf{a}_2||=||\mathbf{a}_2|| \Rightarrow d=\frac{2}{2N-1}\frac{1}{1+1/R^2}\\
+    &(\mathbf{a}_1-\mathbf{a}_2)\cdot\mathbf{a}_2=0 \Rightarrow R=2N-1 \label{equ:rhombic_grid_spacing}
+    \end{split}
+\end{align}
+In the $N\gg1, R\gg 1$ limit, suppose we set the lattice size $l$ (in units of waist $w_0^\prime$) to be equal in both the orthogonal square lattice and the rhombic lattice. The orthogonal square lattice exhibits $\sim\frac{1}{l^2}$ crosstalk from nearest neighbors and $\sim\frac{1}{(\sqrt{2}l)^4}$ crosstalk from next-nearest neighbors; while the rhombic lattice exhibits $\sim\frac{1}{(\sqrt{2}l)^2}$ from nearest neighbors and  $\sim\frac{1}{l^4}$ from next-nearest neighbors. Therefore the rhombic lattice yields a approximately twofold suppression of crosstalk.
+
+
+\section{Lensing Effect}
+In this section, we examine the lensing effect~\cite{zhang2025leveragingerasureerrorslogical} induced by frequency chirping in the RIPA SLM.
+We model optical beam addressing tools, such as AODs and RIPAs, within a unified framework where the output surface $S$ is parameterized by Cartesian $x$ and $y$ coordinates, with the $z$ axis normal to this surface.
+The $x$-axis aligns with the AOD deflection direction and the RIPA fast-scanning direction. 
+The local wavefront in the vicinity of $x$ tilts by $\theta_x$ due to the local phase gradient.
+Under a constant driving frequency, $\theta_x=C$ is uniform across the output surface; thus, a lens with focal length $f$ focuses the wavefront to $(f\tan\theta _x,0,f)$.
+For a time-varying driving frequency, the longitudinal focal shift is $\delta z=f^2 \frac{\partial\theta}{\partial x}$.
+
+We want to compare the AOD and RIPA on a fair basis, in the sense that \textbf{1.} the imaged waists for both devices are identical, and \textbf{2.} the scanning speeds of the addressing spot on the focal plane are also the same.
+For an AOD with a Gaussian input waist $w_0$, the imaged waist is $w^\prime_0=\frac{\lambda f_0}{\pi w_0}$.
+For a RIPA comprising an $N\times N$ beam array with pitch $p$ and individual beam waists $w_1$, the imaged waist is $w^\prime_1=\frac{\lambda f_1}{\pi p}\sqrt{\frac{6}{N^2-1}}$.
+Setting $f_0=f_1$ and $w_0^\prime=w_1^\prime$ yields $p=w_0\frac{\sqrt{6}}{N}$, assuming $N\gg 1$.
+With $f_0=f_1$, equal scanning speeds at the focal plane further imply $\frac{\partial \theta_0}{\partial t}=\frac{\partial \theta_1}{\partial t}$.
+
+For RF-driven phonons propagating at sound velocity $v_s$ within an AOD crystal, the wavefront is $A(t,x)=g\left(t-\frac{x}{v_s}\right)$, where $g$ is an arbitrary function corresponding to the driving pulse sequence.
+Consequently, the phonon-induced deflection follows $\theta(t,x)=h\left(t-\frac{x}{v_s}\right)$, yielding $\frac{\partial\theta_0}{\partial x}=\left(-\frac{1}{v_s}\right)\frac{\partial\theta_0}{\partial t}$.
+For the RIPA, the interference peak angle is $\theta_1=\frac{\lambda}{p}\frac{\nu}{\mathrm{FSR}}$, giving $\frac{\partial \theta_1}{\partial t}=\frac{\lambda}{p}\frac{\frac{\partial \nu}{\partial t}}{\mathrm{FSR}}$, where $\nu$ is the optical frequency.
+Since each round trip takes $\Delta t=\frac{L_{rt}}{c}$ for the light to travel, the adjacent-beam frequency difference is $\Delta\nu=\frac{\partial \nu}{\partial t}\Delta t$.
+Thus, $\frac{\partial \theta_1}{\partial x}=\frac{\lambda}{p}\frac{\Delta \nu /p}{\mathrm{FSR}}=\frac{L_{rt}}{cp}\frac{\partial \theta_1}{\partial t}$.
+
+Summarizing, we obtain the ratio between the focal shifts of the RIPA ($\delta z_1$) and AOD ($\delta z_0$) as:
+\begin{align}
+    \left|\frac{\delta z_1}{\delta z_0}\right|=\frac{v_s}{c}\frac{NL_{rt}}{\sqrt{6}w_0}=\frac{1}{\sqrt{6}}\frac{\tau_{\mathrm{RIPA}}}{\tau_{\mathrm{AOD}}}\label{equ:lensing}
+\end{align}
+where $\tau_{\mathrm{RIPA}}=\frac{NL_{rt}}{c}$ and $\tau_{\mathrm{AOD}}=\frac{w_0}{v_s}$ represent the beam propagation times in the RIPA and AOD, respectively.
+
+Equation \ref{equ:lensing} indicates that the lensing effects in the RIPA and AOD are comparable if they operate with the same rise time.
+In practice, the RIPA presented in the main text, with $\tau_{\mathrm{RIPA}}=66~\mathrm{ns}$, exhibits a significantly smaller (0.027$\times$) lensing effect compared to an AOD with $\tau_{\mathrm{AOD}}\sim 1~\mu\mathrm{s}$ in terms of focal shift distance.
+
+
+
+
+\section{Transient beating dynamics}
+
+Interference between trap potentials can drive unwanted atomic motion, leading to heating and atom loss. Our system intrinsically suppresses this effect, as traps at different locations are encoded at distinct frequencies. Any residual beating therefore occurs at frequencies far above the atomic motional response. This separation of energy scales protects the atoms from interferometric modulation.
+
+We examine the beating dynamics using the scanning PD method. As shown in Supp.Fig.~\ref{sfig:fig4_beatnote_demo}, we replot the data from Fig.~4 in the main text with a slightly modified presentation to emphasize the beat dynamics. Panel \textbf{a} uses the same data as Fig.~4\textbf{b} of the main text, in which the RIPA is driven either by a single tone or by two tones separated by $0.4~\mathrm{FSR_1}$. In the dual-drive stages, a beat note with a period of approximately 20~ns is observed, consistent with the designed $0.4~\mathrm{FSR_1}=52~\mathrm{MHz}$ frequency separation. 
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=183mm]{figs_supplement/fig4_beatnote.pdf}
+	\caption{
+        \textbf{Transient beating dynamics}.
+        Panel \textbf{a} is replotted from Fig.~4\textbf{b} of the main text. When the RIPA is driven by two tones separated by $0.4~\mathrm{FSR_2}=52~\text{MHz}$, we observed a beatnote with a period of approximately 20~ns.
+        Panels \textbf{b}-\textbf{c} are replotted from Fig.~4\textbf{e} of the main text. The two-tone separation is chirped rather than fixed. The beating is further suppressed by reduced crosstalk at larger splittings. 
+    }
+	\label{sfig:fig4_beatnote_demo}
+\end{figure*}
+
+In Panels \textbf{b}-\textbf{c}, we replot the splitting dynamics shown in Fig.~4\textbf{e} of the main text. The frequencies are ramped from the onset of splitting. The first visible beat note appears at a revival time of around 40~ns; this timescale is three orders of magnitude shorter than the atomic motional response time. Because the two-tone separation is chirped rather than fixed, the resulting beating is not periodic, and subsequent revivals occur with progressively shorter time separations as the beat frequency increases. At larger splittings, the increasing beat frequency approaches the photodetector bandwidth of 50 MHz, limiting our ability to resolve the corresponding temporal dynamics. The beating is further suppressed by reduced crosstalk at larger splittings. 
+
+
+
+\section{Polarization in the image plane}
+We operate the current device with a linearly polarized input beam (from the PM fiber). The polarization axis is aligned with the mirror axis in the device to maintain the polarization state over each roundtrip, so that all beamlets have the same linear polarization for a clean interference. If the polarization varies during propagation, one could purify the polarization state at the RIPA output, at the cost of modifying the amplitude for each individual beamlet, which would not significantly broaden the interference feature.
+
+These RIPA output beamlets, which have identical linear polarization and identical spatial profiles, interfere to produce a spot with the same linear polarization in the paraxial limit. In a high numerical aperture (NA) tweezer beam, the objective generates longitudinal polarization components near the focus, resulting in an overall elliptic polarization~\cite{thompson2013coherence}. This is \emph{not} a RIPA-specific problem. Supp. Fig.~\ref{sfig:polarization_demo} illustrates intuitively that the RIPA output will have a similar fraction of elliptical polarization to that of a Gaussian beam focusing with the same NA.
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=89mm]{figs_supplement/polarization_demo.pdf}
+	\caption{
+        \textbf{High-NA focusing}. \textbf{a}, A linearly polarized ($E_x$) Gaussian beam focused by a high-NA objective develops longitudinal field components (arrows) near the focus.
+        \textbf{b}, A RIPA output with beamlets sharing the same $E_x$ polarization acquires a comparable high-NA vectorial polarization components.}
+	\label{sfig:polarization_demo}
+\end{figure*}
+
+We also did a fully-vectorized light-field propagation simulation with the home-built package~\cite{Tim_vipa_focus_simulation} and validated our conclusion, see Supp.Fig.~\ref{sfig:high_na_focus}.
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=183mm]{figs_supplement/high_na_focus.pdf}
+	\caption{
+        \textbf{Numerical simulation of polarization components in the image plane for high-NA focusing.} The focal intensity distributions are compared for \textbf{a}, an x-linearly polarized Gaussian beam and \textbf{b}, an x-linearly polarized RIPA phased array, using the same focal length but different input dimensions chosen to give the same interference-feature width, therefore same effective NA. For each panel, the upper row uses a linear color scale, whereas the lower row uses a logarithmic color scale.
+    }
+	\label{sfig:high_na_focus}
+\end{figure*}
+
+% [how to control polarization]
+Moreover, one has the ability to \emph{control} the polarization in the image plane.
+
+First, one can globally control the polarization by inserting waveplates at the RIPA output. 
+
+Second, since the two orthogonal directions H and V are aligned with the mirror axis, one can implement polarization multiplexing by injecting H- and V- linearly polarized light at the RIPA input, resulting in an output phased array containing both polarizations. Due to the pratical imperfections in optics and coatings, we may use a PBS to separate the phased array to H and V channels and apply different phase correction masks to the two channels, respectively, as shown in Supp.Fig.~\ref{sfig:polarization_control_demo}.
+
+Finally, we now have the ability to locally control the polarization at each individual addressing spot: we control the relative amplitudes and phases of the H and V polarization states to synthesize an arbitrary polarization state, independently for each frequency tone.
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=89mm]{figs_supplement/polarization_control_demo.pdf}
+	\caption{
+        \textbf{Independent phase correction for both polarizations}. The RIPA output generates a phased array containing both H and V polarization, and a PBS separate them into two channels, apply individual phase correction, and then combine them with another PBS.}
+	\label{sfig:polarization_control_demo}
+\end{figure*}
+
+\section{Multiple-FSR operation}
+As mentioned in the main text \emph{outlook} section, the instrument operating across several multiples of its total free-spectral range ($\text{FSR}_1=3.19~\text{GHz}$ here) naturally enables higher-bandwidth operation and eliminating low-frequency beating.
+We can combine multiple individually modulated wavelengths (potentially from multiple individual EOMs), each addressing a distinct free-spectral range of the RIPA, to further increase the space-time bandwidth of the modulator.
+
+As an experimental validation, during the early alignment and testing stages, we scanned the laser frequency by $\sim 10~\text{GHz}\approx 3~\text{FSR}_1$ and observed a uniform and translationally invariant diffraction pattern across this frequency span. As an extreme demonstration of multi-FSR operation, we have also obtained high-quality interference patterns using our $785~\text{nm}$ path-length locking laser after removing the dichroic filter. 
+
+
+\section{Scaling RIPA to $80\times 80$}
+We believe that scaling the phased array size to $80\times 80$ is feasible with customized optics and co-designed aspheric lenses, and we have a concrete plan to reduce the impact of lens aberration through an optimized optical design. For example, we interchange the order of the two RIPAs so that the first one, which creates a 1D array, has a longer round-trip length and incorporates lens pairs within the round trip. Several technical upgrades compared to the design described in the main text are:
+\begin{itemize}
+    \item[\textbf{A},] We use the 4f lens pair in a retro-reflecting configuration to replace the 8f lens pair, to eliminate the potential imbalanced magnification ($M\neq 1$), which is detrimental to alignment.
+    \item[\textbf{B},] The 1D beam array now propagates through lenses and has a longer round-trip length. The co-designed aspheric lens pair and micromirror array (MMA) eliminate aberrations, producing a perfect 1D phased array at its output.
+    \item[\textbf{C},] We use an MMA + high-reflective (HR) coating to reduce loss per round trip.
+    \item[\textbf{D},] We get rid of the path-length locking out-coupler, and use an auxiliary standing-wave cavity to stabilize the round-trip path length.
+    \item[\textbf{E},] The scaled-up design does not require a larger footprint.
+\end{itemize}
+
+See Supp.Fig.~\ref{sfig:scaling_up_ripa_demo} for a schematic and ray-tracing demo.
+
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=160mm]{figs_supplement/scaling_up_ripa_demo.pdf}
+	\caption{
+        \textbf{Scaling up RIPA}. Several technical upgrades (\textbf{A-E}) to make the $80\times80$ phased array possible.
+    }
+	\label{sfig:scaling_up_ripa_demo}
+\end{figure*}
+
+
+Moreover, we came up with a way to fold the optical path further in a \emph{lens-free} manner, which would shrink the footprint to about $10~\text{cm}\times 10~\text{cm}$. 
+As shown in Supp.Fig.~\ref{sfig:lens_free_demo}, we propose to fold the long round-trip length in an auxiliary dimension (1D RIPA, blue). It has 15 sites in the plane of the paper and 80 sites perpendicular to the paper, and generates a $1\times 80$ phased array at its output. The output is then immediately sent into the 2D RIPA (green), with its roundtrip sandwiched between an $80\times 80$ MMA and a knife-edged prism. 
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=100mm]{figs_supplement/lensfree_demo.pdf}
+	\caption{
+        \textbf{Lens-free design}. Now the 2D RIPA becomes the one with the shorter roundtrip length $L_{\mathrm{rt,2}}=c/(6.8~\mathrm{GHz})$, and the 1D RIPA has a $16\times$ longer roundtrip length $L_{\mathrm{rt,1}}=16 L_{\mathrm{rt,2}}$ by folding the path length in a 2D geometry. The resulting $80\times 80$ array has no aberration, and it operates over a total bandwidth of $80/16=5\times\mathrm{FSR_2}$ to address the full FOV.
+        }
+	\label{sfig:lens_free_demo}
+\end{figure*}
+
+
+The lens-free design does not use the 8f lens pair to extend the path length; instead, it uses purely micromirror array guides to do so. It is therefore not subject to lens aberrations as the system scales up, and the input can be systematically aligned. It is worth noting that this design requires more reflections on the micro-mirror array (MMA); however, the coating performance indicates that at the $80\times80$ scale, the loss in this form is lower than that of the transmitted optics approach using a MLA. The above discussion is also available in the Supplementary Information. 
+
+To conclude, we have a concrete plan to further scale the resolution of this device up to $80\times 80$, which is sufficient for most neutral atom array applications. We have also proposed a lens-free design that will further reduce its footprint and, in principle, eliminate the aberration-dominated scaling limit.
+
+
+
+\section{RIPA-enabled transport}
+As illustrated in the Methods, RIPA-SLM can perform arbitrary atom routing without being limited to a grid geometry, unlike crossed AODs. With RIPA-SLM, we can asynchronously transport multiple atoms to greatly reduce the transport time overhead. Assuming the same maximum acceleration for both RIPA and AOD tweezers, we compared the representative transport patterns and their execution times for RIPA and AODs, see ~\cite{Tim_aod_vs_ripa} for the codes.
+Here we list several common operations in neutral atom processors, which could potentially benefit from RIPA-enabled transportation:
+
+\noindent\textbf{Defect-free array assembly}\\
+Routing identical atoms, for example, in the case of assembling a defect-free array, provides a good example for comparing the two tools.
+In Supp. Fig.~\ref{sfig:ripa_enabled_transportation}\textbf{a}, we compare a heuristic RIPA movement with the conventional Tetris~\cite{wang2023accelerating} algorithm compiled for AOD movement. RIPA exhibits more than a $4\times$ speedup compared to AODs.
+
+\noindent\textbf{Patch rotation}\\
+A logical Hadamard gate for a surface code includes a transversal Hadamard gate applied to each atom, followed by a patch rotation that exchanges the rough and smooth boundaries. The patch rotation can be implemented with an extra set of AODs~\cite{chen2026transversal}, diagonally aligned, together with a horizontally aligned set, to implement the patch rotation.
+With RIPA-native movements, we can implement the patch rotation by literally rotating the code in the 2D plane, on a much faster time scale. 
+We compare the corresponding transport patterns in Supp. Fig.~\ref{sfig:ripa_enabled_transportation}\textbf{b}, which reveals more than a $8\times$ speedup compared to AODs.
+
+\noindent\textbf{Magic state cultivation}\\
+Modern magic state factories benefit from efficient code cultivation schemes~\cite{sahay2025fold}, which requires circuits with complicated atom movement patterns. In Supp. Fig.~\ref{sfig:ripa_enabled_transportation}\textbf{c}, we demonstrate the atom movements required to initialize a Rot(3) surface code and then grow it into a Reg(3) surface code. The RIPA movement helps to reduce the movement cost by $2\times$.
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=130mm]{figs_supplement/ripa_enabled_move.pdf}
+	\caption{
+        \textbf{RIPA-enabled atom transport.} The arbitrary routing patterns enabled by RIPA-SLM provide atom-transport primitives that accelerate a range of operations in neutral-atom processors. Across these representative tasks, RIPA-based transport achieves a 2×--8× speedup over AOD-based transport.
+        \textbf{a}, Defect-free array assembly and rearrangement.
+        \textbf{b}, Patch rotation/code deformation; the example shows a patch rotation for a surface-code Hadamard operation. 
+        \textbf{c}, Magic-state cultivation; the example shows the sequence from initializing a Rot(3) surface code to growing it into a Reg(3) surface code.
+    }
+	\label{sfig:ripa_enabled_transportation}
+\end{figure*}
+
+
+
+\section{Compatibility with ``flying-qubit'' architecture}
+Within neutral-atom quantum computing, future architectures may not rely on the current rearrangement primitives. Recent proposals use continuously moving atoms (``flying qubits'') to perform remote entanglement, velocity-selective control, and syndrome extraction; to our knowledge, the most closely related are~\cite{lib2026velocity,xue2026factoring2048bitrsa,dudinets2025all}. 
+
+The RIPA-SLM offers many independently controllable degrees of freedom, which are desirable for neutral-atom computers of any kind, \emph{including} the flying-qubit approach. For example, the RIPA-SLM can impart controlled, atom-dependent velocities with arbitrary patterns, enabling velocity-selective addressing~\cite{lib2026velocity}. The RIPA-SLM can also generate programmable entanglement using fly-by ancillas, as illustrated in Supp. Fig.~\ref{sfig:flying_qubit_arch} :
+
+\begin{figure*}[ht!]
+	\centering
+ 	\includegraphics[width=120mm]{figs_supplement/flying_qubits.pdf}
+	\caption{
+        \textbf{Figure: RIPA-controlled flying qubits}.
+        \textbf{a}, A CNOT gate between two data qubits (the control and target) can be realized in a flying-qubit (ancilla) architecture.
+        \textbf{b}, The flying ancilla is transported through the array to interact only with the selected control and target qubits, while other data qubits are bypassed. The RIPA-SLM provides independent 2D control, enabling fast and programmable interaction sites across the 2D array.
+    }
+	\label{sfig:flying_qubit_arch}
+\end{figure*}
+
+% We thank the referee for raising this point. We agree that the manuscript should not be read as addressing only the present-day atom-rearrangement bottleneck in neutral-atom quantum computing. Our central contribution is a \emph{general capability} for MHz-rate, spatially-resolved optical addressing with arbitrarily reconfigurable patterns. Neutral-atom quantum computing is emphasized because it provides a \emph{concrete}, demanding application where these capabilities can be benchmarked, but, as highlighted in the abstract and introduction, this is far from the only application.
+
+% In addition, all of the flying atom schemes rely on consuming Bell pairs to perform gate-teleportation. Without re-arrangement, either the moving qubit interacts with a fixed set of qubits as in~\cite{xue2026factoring2048bitrsa}, which limits the connectivity; or the moving qubit interacts with many qubits as in~\cite{dudinets2025all}, which significantly increases the in geometric complexity. 
+% However, these approaches still require fast, localized Rydberg excitation, and independently controllable loading tweezers. Therefore, the RIPA architecture is still a strong candidate to realize these tasks.
+
+        
+
+% \section{Shifts when used for magical trapping}
+% It is worth noting that there is one particular type of traps that is frequency sensitive: magic wavelength trap, which is essential for ensuring that the transition frequency between the ground and clock states remains independent of trap intensity. We wish to highlight two primary applications for magic-wavelength optical tweezer systems. 
+
+% Regarding the \textbf{magic wavelength trap} point raised by the referee, indeed, the magic wavelength is essential for ensuring that the transition frequency between the ground and clock states remains independent of trap intensity.
+%We wish to highlight two primary applications for magic-wavelength optical tweezer systems:
+%\begin{itemize}
+    %\item \textbf{Metrological optical-clock applications.} For optical clocks, where interrogation times extend over several seconds, differential lattice shifts are indeed a central concern. The present RIPA configuration is not optimized for this specific use case. However, the effect can be mitigated by increasing frequency resolution (e.g., reducing the frequency spacing between neighboring sites), so that the entire array can fit within a $100~\text{MHz}$ bandwidth.
+    % For Strontium and Ytterbium, the differential lattice shift is both about $20~\mu\text{Hz}/(E_r \cdot \text{MHz})$, where $E_r$ is the recoil energy of an atom. Thus, for a typical tweezer depth at $200 E_r$---and often weaker in clock applications---a $100~\text{MHz}$ frequency span would produce only a sub-Hz differential shift across the array.
+    % While this may not be sufficient for ultimate long-term clock stability, it is compatible with many tweezer-clock applications where the goal is to increase atom number and interrogation bandwidth.
+    
+    %\item \textbf{Quantum-information applications.} For alkaline-earth or alkaline-earth-like tweezers designed for quantum information processing, such sub-Hz shifts across the array is not only predictable and thus amenable to echo techniques for information storage, but also negligible compared with typical kHz-MHz operation rates. 
+%\end{itemize}
+
+% \section{Optimal beam size}
+% We consider the optical beam size that minimize the total required aperture, which constraints the dimensions of optical elements. 
+% For a small $w_0$ ($\sim 100~\mu\mathrm{m}$), the most demanding position (where the beam has expanded the most) occurs at the Fourier lens, located a distance $f$ from the waist plane. In the regime $f\gg z_R=\pi w_0^2/\lambda$, the spot has essentially diverged into Fourier space by the time it reaches the lens, where the beam size will be $\lambda f/(\pi w_0)$.
+% To minimize clipping, beams are spaced by at least $C_0w_0$ away ($C_0\gtrsim 2$ is a constant). The total aperture size is thus $W\equiv N(C_0w_0)+\lambda f/(\pi w_0)$. Minimizing $W$ with respect to $w_0$ yields $w_0=\sqrt{\lambda f/(C_0\pi N)}$, corresponding to a minimum optic size of $W_m=2\sqrt{C_0 N\lambda f/\pi}$. Applying the approximation $L_{\mathrm{rt,2}}=8f+L_{\mathrm{rt,1}}\approx 8f$ gives $W_m=\sqrt{C_0N\lambda L_{\mathrm{rt,2}}/2\pi}$.
+% The required aperture scales with the spectral resolution $f_{\mathrm{res}}=c/(NL_{\mathrm{rt,2}})$ as $W=\sqrt{cC_0\lambda/(2\pi f_{\mathrm{res}})}$.
+
+% To ensure efficient interference in a VIPA, the total optical path length must not exceed the Rayleigh range, requiring $z_R^\mathrm{VIPA}\equiv\pi w_\mathrm{VIPA}^2/\lambda\ge NL_\mathrm{rt,2}=c/f_\mathrm{res}$. Consequently, the total aperture size is $W_\mathrm{VIPA} = C_0N\sqrt{\lambda c/(\pi f_\mathrm{res})}$, which scales as $\mathcal{O}(N)$ and is significantly larger than the RIPA.
+
+% \section{Mode matching correction}
+
+% Once the input mode matches exactly the stable mode of the RIPA, the residual imperfect alignment will cause higher-order LG modes to appear. This can be corrected at the outcome by two SLMs plus one MLA. At the output's Fourier plane (where the beams are at their waist), the first SLM can correct the phase to make them parallel. Then, by the added MLA, these parallel beams will be focused on the same spot relative to the center of the corresponding microlens, and the second SLM can fix the angle of individual spots.
+
+% This method only works if the input mode is correct, i.e., there will be no additional beam waist position or size difference between different round trips.
+
+\bibliographystyle{naturemag}
+\bibliography{references}
+
+
+\end{document}

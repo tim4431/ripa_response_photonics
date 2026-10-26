@@ -1,0 +1,28 @@
+# LaTeX and Python build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.blg
+*.bbl
+*-eps-converted-to.pdf
+__pycache__/
+*.pyc
+
+# Rendered checks and temporary build copies
+review_materials/tmp_pdf/
+tmp/
+
+# The original email PDF contains a private manuscript-submission access link.
+# Its redacted structured transcription is versioned in review_materials/.
+/ripa_photonic_editor.pdf
+
+# Local machine settings
+.DS_Store
+Thumbs.db
+.env
