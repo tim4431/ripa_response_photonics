@@ -8,7 +8,7 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 3.1
 
-**Drafting note — ADAPTED + NEW:** The first paragraph closely follows the previous response to Reviewer 1, point 8 (old response lines 403–406). The device-specific comparison and Table R1 are newly drafted from the manuscript. The phase distinction is developed in response 3.8.
+**Drafting note — ADAPTED + NEW:** The first paragraph closely follows the previous response to Reviewer 1, point 8 (old response lines 403–406). Table R1 is newly assembled from the supplied comparison slide, the manuscript and primary device references; see [comparison sources](comparison_sources.md). The phase distinction is developed in response 3.8.
 
 ## 3.2
 
@@ -68,4 +68,4 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 4.6
 
-**Drafting note — NEW:** Table R1 is ready for discussion as a qualitative table. Numerical LCoS/DMD/AOD entries require matched device references and should not be populated from generic speed or pixel-count ranges.
+**Drafting note — NEW:** Table R1 follows the author's comparison slide, with quantitative examples checked against primary papers and manufacturer specifications. Detailed provenance and metric definitions are in [comparison sources](comparison_sources.md). The main manuscript has not been edited.

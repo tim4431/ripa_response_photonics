@@ -15,7 +15,7 @@ The copied cover retains the previous letter's headline-change list and submissi
 5. **Scaling consistency (R3.3, R3.6, R4.5):** the main text's proposed 1 MHz/site design uses a 6.8 GHz aggregate span. The lens-free caption sets $\mathrm{FSR}_2=6.8$ GHz and uses $5\mathrm{FSR}_2$ across the full FOV, implying 34 GHz. These should not be presented as one design with the same bandwidth. Clarify which values apply to each layout.
 6. **Code repair (R4.1):** repair the missing demo reference, document dependencies and run from a clean checkout. No repair or execution was performed as part of drafting this response. Cite a verified release/commit after completion.
 7. **Phase control / Benton (R3.8):** no independent output-phase-fidelity or holographic-reconstruction dataset was supplied. The phase-control explanation is based on the RF/optical architecture. The 1989 Benton paper is a relevant historical example; the referee did not specify a unique paper.
-8. **Comparison table (R3.1, R4.6):** Table R1 is qualitative and separates the four technologies. Populate quantitative competitor cells only for named, cited configurations using compatible definitions of speed, optical sites, throughput and crosstalk. Avoid a hardware-pixel versus focused-site comparison without explanation.
+8. **Comparison table (R3.1, R4.6):** Table R1 now follows the supplied slide and includes numerical benchmarks for named, cited configurations. The [source notes](comparison_sources.md) document the references and definitions. Native pixels, resolved positions and beamlets are labeled separately; digital frame payload and RF/optical spans use different units. Efficiency and crosstalk values state their measurement boundaries and conditions. The proposed main-text table remains pending, and the RIPA efficiency reference planes still require the check in item 4.
 
 ## Source inconsistencies worth correcting in the next manuscript revision
 
@@ -39,7 +39,7 @@ Line numbers refer to the supplied TeX sources, not manuscript page/line numberi
 | Response | Reused or adapted source | Newly drafted content |
 | --- | --- | --- |
 | Cover / R1 | Previous Nature letter opening, lines 99–103 | Journal/editor, current scope, acknowledgment |
-| R3.1 | [Old response](../ripa_response_Nature/RIPA_revised_060423.tex), lines 403–406 | Scope, task comparison, qualitative Table R1 |
+| R3.1 | [Old response](../ripa_response_Nature/RIPA_revised_060423.tex), lines 403–406 | Scope and Table R1 adapted from the supplied slide, with cited numerical comparisons |
 | R3.2 | [Main](../vipa_paper/main.tex), lines 354–379, 677–696 | Separating response, update interval and full-frame benchmark; title option |
 | R3.3 | Old response lines 495–515, 550–559; main lines 301, 338, 653–673, 784 | Beamlet/spot distinctions, bandwidth allocation, derived stability tolerance |
 | R3.4 | Old response lines 270–294, 312–324; [supplement](../vipa_paper/supplement.tex), lines 196–218, 313–330 | SNR requirements, background categories, multi-spot sum model |

@@ -9,12 +9,13 @@ Manuscript **NPHOT-2026-07-01753**, decision dated **26 October 2026**.
 - [Structured Reviewer 4 attachment](reviewer_4_report_structured.md): the full attached report.
 - [Author notes and revision plan](author_notes_and_revision_plan.md): provenance, unresolved data needs, consistency checks, and proposed section-by-section changes.
 - [Detailed drafting annotations](draft_annotations.md): full notes moved out of the typeset letter and retained in TeX comments.
+- [Comparison-table sources](comparison_sources.md): primary references, numerical benchmarks and metric definitions for the table adapted from the supplied slide.
 
 **No manuscript changes were applied.** `ADAPTED` identifies reused material; `NEW` identifies newly drafted arguments or synthesis. Four figures reuse existing assets, and one newly drawn schematic explains fast control versus static correction. No new experimental data or SNR values were generated.
 
 The main open items are numerical image SNR, the precise interpretation/evidence for a 10 MHz full-pattern claim, efficiency measurement boundaries, scaling-design bandwidth consistency, and the missing demo-file repair. The author notes give concrete next steps.
 
-To rebuild the current letter, run `pdflatex -interaction=nonstopmode -halt-on-error response_draft.tex` twice from `ripa_response_Nature_photonics/`. The template class, signature/letterhead assets and vector figure files are included there. The conversion scripts under `working/` record how this version was produced; do not rerun them after editing the TeX.
+To rebuild the current letter, run `pdflatex -interaction=nonstopmode -halt-on-error response_draft.tex`, then `bibtex response_draft`, then `pdflatex` twice more from `ripa_response_Nature_photonics/`. The template class, signature/letterhead assets, bibliography and vector figure files are included there; the bibliography uses `naturemag.bst`. The conversion scripts under `working/` record how the initial version was produced; do not rerun them after editing the TeX.
 
 The cover-letter wording and original headline-change list are copied from the previous response as requested, with the editor, journal and manuscript identifier updated. The statements about completed revisions and attached files remain template wording to finalize for this review round. No new manuscript edits or attachments are claimed by this drafting task.
 
