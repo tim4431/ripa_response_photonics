@@ -10,7 +10,7 @@ The copied cover retains the previous letter's headline-change list and submissi
 
 1. **Image SNR (R3.4):** obtain raw Fig. 3b frames, dark/background frames, Fig. 4b traces and repeated acquisitions. Report statistical SNR and optical signal-to-background separately, with ROI, integration, bandwidth, power normalization and uncertainty. The figure PDFs cannot supply these statistics. The supplied files have crosstalk and uniformity results, not the requested SNR values.
 2. **10 MHz interpretation (R3.2):** decide whether the claim concerns local optical response or a full-field pattern-update benchmark. Existing evidence: 44(1) ns 10%–90% pulse edges, a 200 ns addressing sequence, and a nominal 16 MHz spectral-resolution scale. If claiming arbitrary full patterns every 100 ns, provide the corresponding measurement and settling/crosstalk criterion. Do not infer frame rate from the inverse rise time or apply a single-pole bandwidth formula to the multipath response without justification.
-3. **Array size and stability (R3.3):** distinguish $8\times9$ beamlets, eleven simultaneous spots, and the sequential $11\times11$ uniformity scan. Resolution is approximately a 14 μm $1/e^2$ radius across a 156 μm field per axis with the 20 cm Fourier lens. The draft newly derives the order-of-magnitude tolerance $|\delta L_{\mathrm{rt}}|\ll\lambda/N$; this is not a measured stability specification. A numerical maximum stable site count needs residual lock/frequency-noise data and a spatial-crosstalk criterion.
+3. **Array size and stability (R3.3):** the revised answer emphasizes that field of view divided by interference width scales as $N_x\times N_y$. The author requested removal of the sampled-grid and demagnification paragraphs. The underlying source still distinguishes $8\times9$ beamlets, eleven simultaneous spots, and the sequential uniformity scan. The draft derives the order-of-magnitude tolerance $|\delta L_{\mathrm{rt}}|\ll\lambda/N$; this is not a measured stability specification. A numerical maximum stable site count needs residual lock/frequency-noise data and a spatial-crosstalk criterion.
 4. **Efficiency reference planes (R3.7, R4.3):** confirm exactly where 3.7(1)% was measured, which diffraction orders were collected, and whether the first Brillouin-zone useful power is included. The table has no explicit EOM/filter efficiency term. Preserve “single stage” for the >80% calculation. The displayed stage values multiply to 3.72%; independent propagation of their listed uncertainties gives about 0.23 percentage points, rather than 0.1. The total may have been independently measured or errors may be correlated; clarify rather than silently changing the published uncertainty.
 5. **Scaling consistency (R3.3, R3.6, R4.5):** the main text's proposed 1 MHz/site design uses a 6.8 GHz aggregate span. The lens-free caption sets $\mathrm{FSR}_2=6.8$ GHz and uses $5\mathrm{FSR}_2$ across the full FOV, implying 34 GHz. These should not be presented as one design with the same bandwidth. Clarify which values apply to each layout.
 6. **Code repair (R4.1):** repair the missing demo reference, document dependencies and run from a clean checkout. No repair or execution was performed as part of drafting this response. Cite a verified release/commit after completion.
@@ -18,6 +18,8 @@ The copied cover retains the previous letter's headline-change list and submissi
 8. **Comparison table (R3.1, R4.6):** Table R1 now follows the supplied slide and includes numerical benchmarks for named, cited configurations. The [source notes](comparison_sources.md) document the references and definitions. Native pixels, resolved positions and beamlets are labeled separately; digital frame payload and RF/optical spans use different units. Efficiency and crosstalk values state their measurement boundaries and conditions. The proposed main-text table remains pending, and the RIPA efficiency reference planes still require the check in item 4.
 
 9. **Carrier rejection (R4.4):** the supplied O/E Land OEFBG-UNL-100 datasheet is now cited; its >30 dB isolation is a manufacturer specification. The spectrum is near 1531.6 nm. A filter for this experiment needs a 780 nm implementation preserving the approximately 4 GHz desired-sideband band. The reply combines spatial avoidance with improved filtering and treats the gate-fidelity benefit as an expectation. See the [source annotation](draft_annotations.md#44).
+
+10. **Author's annotated-PDF update:** all 19 annotations are recorded in the [annotation revision log](annotation_revision_log.md). The author reports no observed digitization-related problem with the 8-bit correction SLM, states that the prototype prioritized exploration and alignment over power efficiency, and reports that most of the scaling design is finalized and testing of custom optics from PowerPhotonic and Asphera is beginning. These statements are incorporated as author-supplied context; no new measured performance or delivery date is inferred.
 
 ## Source inconsistencies worth correcting in the next manuscript revision
 
@@ -58,17 +60,17 @@ Line numbers refer to the supplied TeX sources, not manuscript page/line numberi
 | Manuscript location | Proposed change | Response point |
 | --- | --- | --- |
 | Title / Abstract | Decide wording consistent with local response versus demonstrated full-pattern updates | R3.2 |
-| Introduction | Define frequency-encoded spatial control and add matched capability comparison | R3.1; R4.6 |
-| Principle of Operation / Cascaded-RIPA section | Give spot radius and FOV; separate beamlets, active spots and sampled grid | R3.3 |
-| First LCoS mention | State that its phase mask is fixed during fast operation; distinguish piezo loop | R3.5 |
+| Introduction | Explain intensity-pattern synthesis through frequency-resolved phased arrays and add a capability comparison | R3.1; R4.6 |
+| Principle of Operation / Cascaded-RIPA section | Explain how beamlet-array size sets approximate spatial resolution | R3.3 |
+| First LCoS mention | Explain a static square phase patch per beamlet, 8-bit operation, and the narrow 3 GHz band over which the same correction applies | R3.5 |
 | Dynamic Operation / Fig. 4 caption | Identify 44 ns edges, 200 ns programmed interval, and repeated scanning-PD acquisition | R3.2 |
-| Fig. 3 / Methods characterization | Define SNR and supply data; identify sidelobes, leakage, and directional crosstalk | R3.4 |
+| Fig. 3 / Methods characterization | Explain the sum of single-tone backgrounds and carrier rejection; define statistical SNR and supply its data separately | R3.4 |
 | Cascaded-RIPA characterization / Fig. 3e discussion | Explain spatial avoidance and stronger filtering, citing the commercial >30 dB isolation specification with its applicability conditions | R4.4 |
 | Fig. 4 / Supplement beatnote discussion | Identify deterministic inter-tone beating in displayed signals | R3.4 |
 | Main performance summary / loss budget | State 3.7(1)% prominently, define boundaries and distinguish stage projection | R3.7; R4.3 |
 | Dynamic Operation / phase discussion | Explain RF-controlled tone phase and limits of monochromatic holography | R3.8 |
 | Introduction or discussion references | Add relevant historical electronic holography citation after author check | R3.8 |
-| Outlook / scaling supplement | Label projections, distinguish design bandwidths, list fabrication/validation steps | R3.3; R3.6; R4.5 |
+| Outlook / scaling supplement | Label projections, distinguish design bandwidths, and state that most design is finalized and component testing is beginning | R3.3; R3.6; R4.5 |
 | Crosstalk / atom-processor Methods | Separate optical leakage from an application-specific gate-error estimate | R4.4 |
 | Code Availability / public code package | Correct missing demo reference, document and test a clean release | R4.1 |
 | Resubmission cover note | Add actual change log, format changes, counts and figure/table sizes | Editor; R4.2 |
@@ -77,10 +79,13 @@ Line numbers refer to the supplied TeX sources, not manuscript page/line numberi
 
 | Draft figure | Origin | Status |
 | --- | --- | --- |
-| R1, dynamic operation | `vipa_paper/figs/fig4.pdf` | Existing figure, unchanged data; new explanatory caption |
-| R2, spatial characterization | `vipa_paper/figs/fig3.pdf` | Existing figure, unchanged data; new explanatory caption |
-| R3, scaling design | `vipa_paper/figs_supplement/scaling_up_ripa_demo.pdf` | Existing proposal, reused from prior response |
-| R4, lens-free geometry | `vipa_paper/figs_supplement/lensfree_demo.pdf` | Existing proposal, reused from prior response |
+| R1, intensity-pattern concept | `working/draw_intensity_pattern_concept.py` | Newly drafted schematic requested by the author; not measured or simulated data |
+| R2, dynamic operation | `vipa_paper/figs/fig4.pdf` | Existing figure, unchanged data; new explanatory caption |
+| R3, spatial characterization | `vipa_paper/figs/fig3.pdf` | Existing figure, unchanged data; new explanatory caption |
+| R4, static phase calibration | `vipa_paper/figs/fige2.pdf` | Existing figure, unchanged data; added at the author's request |
+| R5, scaling design | `vipa_paper/figs_supplement/scaling_up_ripa_demo.pdf` | Existing proposal, reused from prior response |
+| R6, lens-free geometry | `vipa_paper/figs_supplement/lensfree_demo.pdf` | Existing proposal, reused from prior response |
+| R7, efficiency–linewidth tradeoff | `vipa_paper/figs/fige5.pdf` | Existing calculated curves, unchanged; added at the author's request |
 
 The PNGs of existing figures are rendered previews of the source PDFs. The LaTeX/PDF draft uses the original vector PDFs. SNR-versus-active-site-count and phase-fidelity figures are suggested analyses, **not** fabricated plots. The existing beatnote replot can also be included from `vipa_paper/figs_supplement/fig4_beatnote.pdf` if more detail is desired.
 

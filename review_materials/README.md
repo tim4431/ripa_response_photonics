@@ -9,9 +9,10 @@ Manuscript **NPHOT-2026-07-01753**, decision dated **26 October 2026**.
 - [Structured Reviewer 4 attachment](reviewer_4_report_structured.md): the full attached report.
 - [Author notes and revision plan](author_notes_and_revision_plan.md): provenance, unresolved data needs, consistency checks, and proposed section-by-section changes.
 - [Detailed drafting annotations](draft_annotations.md): full notes moved out of the typeset letter and retained in TeX comments.
+- [Annotated-PDF revision log](annotation_revision_log.md): all 19 author annotations and the corresponding response-letter changes.
 - [Comparison-table sources](comparison_sources.md): primary references, numerical benchmarks and metric definitions for the table adapted from the supplied slide.
 
-**No manuscript changes were applied.** `ADAPTED` identifies reused material; `NEW` identifies newly drafted arguments or synthesis. The four figures reuse existing assets. The explanatory control schematic was removed from the letter at the author's request. No new experimental data or SNR values were generated.
+**No manuscript changes were applied.** `ADAPTED` identifies reused material; `NEW` identifies newly drafted arguments or synthesis. The letter contains six reused figures and one new conceptual intensity-pattern schematic requested in the annotated PDF. The earlier control/stabilization schematic remains excluded. No new experimental data or SNR values were generated.
 
 The main open items are numerical image SNR, the precise interpretation/evidence for a 10 MHz full-pattern claim, efficiency measurement boundaries, scaling-design bandwidth consistency, and the missing demo-file repair. The author notes give concrete next steps.
 

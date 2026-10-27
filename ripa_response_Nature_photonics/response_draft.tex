@@ -165,13 +165,13 @@
 
     \beginreferee \point{This is an interesting paper, based on a complex system that modulates light both spatially and temporally. There is perhaps from confusion in the title with the term 'spatial light modulator', which implies a 2D image, but is also a term used to describe a much wider system of spatial light modulation. The system the propose does indeed modulate the light, but only in a very limited way.}
 
-    \reply{We thank the referee for pointing out this ambiguity in our terminology. We use \textbf{LCoS-SLM} when specifically referring to liquid-crystal-on-silicon spatial light modulators, and reserve \textbf{SLM} for the broader class of devices that modulate the spatial profile of an optical field, including liquid-crystal arrays, mirror arrays, acousto-optic deflectors, and our RIPA-SLM system.}
+    \reply{We thank the referee for pointing out that the connection to spatial light modulation needs to be clearer. For the applications considered here, the purpose of an SLM is to produce a programmable two-dimensional intensity pattern. A conventional SLM does this by engineering a spatial phase and/or amplitude distribution, which imaging or Fourier optics converts into the desired pattern. The RIPA-SLM achieves the same intensity-pattern control by \textbf{superposing phased arrays in different optical frequency bins}. At each frequency, the beamlets have a particular phase gradient and interfere to form a spot at a corresponding image-plane position. Programming the amplitudes and frequencies of the optical tones therefore controls the brightness and position of the spots, as illustrated below.}
 
-    \reply{The RIPA-SLM generates a two-dimensional distribution of optical spots by encoding the desired pattern into optical frequency tones. Each tone is mapped to a particular position, and the tones can be modulated independently. Fig. 3c demonstrates an eleven-spot ``S'' pattern, while Fig. 4 demonstrates independent pulsing, motion, splitting, and recombination. The resulting patterns need not be the outer product of two one-dimensional patterns, as in a conventional crossed-AOD arrangement. This independent, rapidly reconfigurable control is the capability that motivates the comparison.}
+    \reply{This approach is particularly suited to applications that use light intensity to address or manipulate matter: creating and moving trapping potentials and locally addressing neutral atoms, or delivering spatially selective illumination for microscopy and neurobiological imaging. Fig. 3c demonstrates an eleven-spot ``S'' pattern, while Fig. 4 demonstrates independent pulsing, motion, splitting, and recombination. The resulting patterns need not be the outer product of two one-dimensional patterns, as in a conventional crossed-AOD arrangement.}
 
     \reply{We agree that these devices offer different combinations of capabilities. In particular, a RIPA addressing site carries a different optical frequency from neighboring sites, whereas a conventional LCoS phase hologram controls the spatial phase of a common optical carrier. The present RIPA prototype also has a much smaller spatial capacity and lower throughput than would be suggested by comparing only its switching speed with that of a high-pixel-count display. We therefore propose to make these distinctions explicit and to include a comparison organized by the optical task, as outlined in Table R1 below.}
 
-    % **Drafting note — ADAPTED + NEW:** The first paragraph closely follows the previous response to Reviewer 1, point 8 (old response lines 403–406). Table R1 is newly assembled from the supplied comparison slide, the manuscript and primary device references; see review_materials/comparison_sources.md. The phase distinction is developed in response 3.8.
+    % **Drafting note — NEW + ADAPTED:** Rewritten following PDF annotation P3.1, using main.tex's Introduction, frequency multiplexing explanation and Outlook. Figure R1 is a newly drafted conceptual schematic, not data. Table R1 is assembled from the supplied comparison slide and primary references; see review_materials/comparison_sources.md. The phase distinction is developed in response 3.8.
 
     \textcolor{purple}{For internal reference (later delete). Adapted from our previous response, with newly drafted material.}
 
@@ -179,7 +179,14 @@
 
     \reply{Proposed main-text addition --- Introduction, after the comparison of existing modulators:}
 
-    \changes{\review{Here, spatial light modulation denotes programmable control of a two-dimensional distribution of optical spots. In the RIPA-SLM, each addressed position is associated with an optical frequency, enabling independent temporal control of non-outer-product patterns. The relevant tradeoffs include the number of resolvable sites, per-site bandwidth, optical throughput, crosstalk, and the frequency and phase relationship between sites.}}
+    \changes{\review{For optical trapping, local atom addressing, and spatially selective microscopy, spatial light modulation provides programmable intensity patterns. Conventional SLMs generate these patterns by shaping a spatial phase and/or amplitude distribution. The RIPA-SLM instead superposes phased arrays at distinct optical frequencies: each frequency sets a phase gradient across the beamlet array and hence a focused spot position, while the tone amplitude controls its brightness. This frequency encoding enables independent, rapid control of the constituent spots.}}
+
+    \begin{center}
+        \begin{minipage}{160mm}\centering
+            \includegraphics[width=160mm]{figs/intensity_pattern_concept.pdf}
+            \par\raggedright \textbf{Figure R1. Two approaches to programmable intensity patterns.} \textbf{a,} A conventional SLM shapes the phase and/or amplitude of an optical field to produce a target intensity pattern. \textbf{b,} In the RIPA-SLM, different optical frequencies share the same beamlet aperture but acquire different phase gradients. Each frequency forms a spot at its mapped position; their time-averaged intensities add to produce the pattern. Tile colors represent phase, and spot colors distinguish frequency bins schematically. This newly drafted schematic illustrates the encoding principle, not measured patterns or independently programmable beamlet phases.
+        \end{minipage}
+    \end{center}
 
     % [[define for reuse]]
     \gdef\tableComparison{
@@ -244,7 +251,7 @@
     \begin{center}
         \begin{minipage}{160mm}\centering
             \includegraphics[width=160mm,height=.40\textheight,keepaspectratio]{figs/existing_dynamic_operation.pdf}
-            \par\raggedright \textbf{Figure R1. Existing measurements of the temporal response and independently controlled spots.} Reproduced without data changes from manuscript Fig. 4. \textbf{a,} Frequency-bin encoding of static, modulated, and swept tones. \textbf{b,} Four-site random-access addressing with 200 ns switching. \textbf{c,} Response to a $1~\mu\mathrm{s}$ pulse, with 44(1) ns 10\%--90\% edges. \textbf{d--e,} Independent motion and splitting/recombination. The time-dependent images use repeated scanning-photodetector acquisition. This figure is reused evidence, not a new full-frame-rate measurement.
+            \par\raggedright \textbf{Figure R2. Existing measurements of the temporal response and independently controlled spots.} Reproduced without data changes from manuscript Fig. 4. \textbf{a,} Frequency-bin encoding of static, modulated, and swept tones. \textbf{b,} Four-site random-access addressing with 200 ns switching. \textbf{c,} Response to a $1~\mu\mathrm{s}$ pulse, with 44(1) ns 10\%--90\% edges. \textbf{d--e,} Independent motion and splitting/recombination. The time-dependent images use repeated scanning-photodetector acquisition. This figure is reused evidence, not a new full-frame-rate measurement.
         \end{minipage}
     \end{center}
 
@@ -254,9 +261,7 @@
 
     \beginreferee \point{An important parameter of an SLM is its spatial resolution. This does not appear to be mentioned clearly in the paper, with the experiments showing images with quite limited numbers of pixels. What would the limit be? How does the instability in the complex combination of temporal and frequency modulation that are used in the RIPA system limit the overall 2D array of pixels possible}
 
-    \reply{We thank the referee for raising this important point. The present device generates an $8\times9$ phased array of interfering beamlets. These beamlets form the aperture from which the final image is produced; they should be distinguished from the spots in that image. We demonstrate eleven simultaneously illuminated spots in Fig. 3c. The $11\times11$ grid used for the uniformity measurement in Figs. 3f--h is sampled sequentially with a single tone and is not a demonstration of 121 simultaneously resolved independent spots.}
-
-    \reply{The size of the image-plane features is set by the phased-array aperture and the final imaging system. With the $f=20~\mathrm{cm}$ Fourier lens used here, the first Brillouin zone spans $156~\mu\mathrm{m}$ along each axis and the characteristic $1/e^2$ intensity radius is approximately $14~\mu\mathrm{m}$. If we reduce the focal length of the final lens, or re-image afterwards through a high-NA objective, we can achieve the appropriate demagnification for sub-$\mu\mathrm{m}$ tweezers. In the present work, given the camera resolution of $2.5~\mu\mathrm{m}$, we intentionally used a larger focused waist to enable direct camera-based characterization of the generated tweezer patterns. Demagnification reduces both the spot size and the field of view; it does not increase the number of independent spatial modes.}
+    \reply{We thank the referee for raising this important point. The present device generates an \textbf{$\bm{8\times9}$} phased array of interfering beamlets. \textbf{The phased-array size approximately determines the spatial resolution of the SLM.} For an $N_x\times N_y$ array with beamlet pitch $p$, the field of view within one diffraction order is $f\lambda/p$ along each axis, while the interference-feature widths scale as $f\lambda/(N_xp)$ and $f\lambda/(N_yp)$. Thus, the number of resolvable positions scales approximately as $N_x\times N_y$, with the usable site count set by the required separation and crosstalk. We demonstrate eleven simultaneously illuminated spots in Fig. 3c.}
 
     \reply{Regarding the challenges in realizing a larger phased array, we believe that scaling the phased array size to $80\times80$ and beyond is feasible with customized optics and co-designed aspheric lenses. The $80\times80$ array size is a design choice rather than a fundamental limit. The proposed optical design and ray-tracing results are described in the Supplementary Information section ``Scaling RIPA to 80 \(\times\) 80.'' This is a scaling proposal, not a demonstrated array. The number of usable addressing sites additionally depends on the required spacing and crosstalk: the projected $10^{-4}$ crosstalk at 13.5 waists does not imply that all 6400 sites fit at that separation within one field of view.}
 
@@ -264,7 +269,7 @@
 
     \reply{Because the system is large, it is, indeed, susceptible to low-frequency mechanical vibration, which alters the round-trip length and thus translates the RIPA-SLM output image. We have mounted a piezo actuator on one of our round-trip steering mirrors to stabilize the round-trip path length. In the current setup, the locking loop feeds back on the interference fringe phase. A separate, static LCoS correction compensates the residual phase errors of the individual beamlets, as explained in our reply below about the LCoS correction. A round-trip length fluctuation produces a phase-step error $\delta\varphi=2\pi\delta L_{\mathrm{rt}}/\lambda$, while the interference-feature phase width scales as $1/N$. Maintaining motion well below one resolution element therefore requires $|\delta L_{\mathrm{rt}}|\ll\lambda/N$, up to the chosen resolution criterion: larger apertures tighten the path-length stability tolerance. A quantitative stability-limited maximum pixel count would require the residual noise spectrum and a specified crosstalk criterion.}
 
-    % **Drafting note — ADAPTED + NEW:** The spot-size paragraph reuses old response line 515; the scaling paragraph reuses lines 495–499; the mechanical-stability paragraph reuses lines 550–552. Definitions of pixel count and bandwidth allocation are new. The stability tolerance is a new scaling argument derived from the phase-step relation, not a measured residual. The supplied files contain no quantitative residual-lock noise spectrum from which to infer a maximum array size.
+    % **Drafting note — ADAPTED + NEW:** Following PDF annotations P6.1--P6.4, the opening now explains the array-size/resolution relation from the manuscript's Fourier model; the sampled-grid and demagnification passages were removed. The scaling paragraph reuses old response lines 495--499; the mechanical-stability paragraph reuses lines 550--552. The stability tolerance is a scaling argument, not a measured residual. No residual-lock noise spectrum was supplied.
 
     \textcolor{purple}{For internal reference (later delete). Adapted from our previous response, with newly drafted material.}
 
@@ -272,7 +277,7 @@
 
     \reply{Proposed main-text addition --- following the first description of the 2D array:}
 
-    \changes{\review{The prototype contains $8\times9$ interfering beamlets and demonstrates eleven simultaneous image-plane spots. Spatial capacity is determined by the field of view relative to the interference-feature width, together with the separation needed to meet the chosen crosstalk requirement. The $11\times11$ uniformity map samples a single spot sequentially. The $80\times80$ array discussed below is a proposed larger aperture whose usable site count, temporal bandwidth, and optical efficiency depend on the chosen operating conditions.}}
+    \changes{\review{The prototype contains $8\times9$ interfering beamlets and demonstrates eleven simultaneous image-plane spots. For an $N_x\times N_y$ beamlet array, the interference-feature width scales inversely with $N_x$ and $N_y$, whereas the field of view is set by the beamlet pitch. The phased-array size therefore approximately sets the number of resolvable positions, with the usable site count depending on the chosen crosstalk requirement. The proposed $80\times80$ array increases this spatial capacity.}}
 
     % Internal navigation only: 3.4. Image SNR, background, and scaling with the number of spots
 
@@ -280,27 +285,31 @@
 
     \beginreferee \point{What is the real capability of this system as an SLM? What is the SNR od images shown as in Fig 3b and 4b? There seems to be a lot of background noise and how does this scale with the number of pixels produced?}
 
-    \reply{We thank the referee for pointing out that the background and image quality need a more explicit characterization. In Fig. 3e, we characterize system crosstalk in the image plane where the optical spots are formed, by measuring the weighted optical power located at a transverse distance $d$ from a generated spot. Under the choice of different imaging systems, the transverse distance $d$ simultaneously scales with the spot waist $w_0'$ ($1/e^2$ intensity radius), thus the crosstalk naturally depends on the normalized transverse distance $d/w_0'$.}
+    \reply{We thank the referee for pointing out that the background and image quality need a clearer explanation. The measured azimuthally averaged crosstalk reaches $2.8\times10^{-3}$ at a separation of 6.1 beam waists. The background floor near $10^{-3}$ in the large-distance diagonal measurement is primarily limited by imperfect rejection of the optical carrier, as discussed in the Supplementary Information. We can suppress this contribution both spatially and spectrally:}
 
-    \reply{Optical crosstalk is an important figure of merit because it quantifies the unwanted optical exposure experienced by non-targeted (spectator) qubits, which contributes to both idling errors and atom heating in neutral-atom processors. The measured azimuthally averaged crosstalk reaches $2.8\times10^{-3}$ at $d/w_0'=6.1$. The Supplementary Information also identifies a carrier-leakage contribution that limits the large-distance diagonal measurement near $10^{-3}$. These measurements quantify unwanted spatial illumination. A statistical image SNR additionally requires the detector background and its fluctuations, which are not specified by the crosstalk curve.}
+    % [[define for reuse]] Shared with the carrier-leakage response to Reviewer 4.
+    \gdef\paraCarrierMitigation{
+    \reply{The residual carrier has a single optical frequency and therefore maps to a fixed position in the image plane, within the selected diffraction order. In an atom-array implementation, we can leave this position unoccupied and choose transport trajectories that keep atoms clear of the carrier spot and its surrounding intensity tails. This provides a direct way to reduce exposure to the residual carrier during both gate operations and atom transport.}
 
-    \reply{The optical background has several contributions. Finite-array diffraction produces deterministic sidelobes. Imperfect rejection of the carrier and unwanted modulation products produces additional illumination. Detector offset and readout fluctuations contribute to the displayed image background. The relative importance of these contributions can differ between the camera image in Fig. 3b and the scanning-photodetector reconstruction in Fig. 4b.}
-
-    \reply{As discussed in our previous response, these beatnotes do exist: when two spots are close together, their optical fields overlap, and we observe beating at the frequency difference between the two optical tones. The existing supplementary replot of Fig. 4b shows a beat period of approximately 20 ns for tones separated by 52 MHz. Thus, some temporal structure is deterministic beating, whose observed amplitude also depends on the 50 MHz detector response. This should be distinguished from random detector noise when analyzing the SNR.}
+    \reply{A second route is to improve the spectral filtering. The suppression factor of approximately 50 reported in the Supplementary Information characterizes the filter used in the present prototype, whose residual carrier contributes to the large-distance diagonal crosstalk floor near $10^{-3}$. Commercial fiber Bragg grating filters offer isolation exceeding 30~dB; for example, O/E Land specifies this performance for its OEFBG-UNL-100 filter and supplies a product spectrum~\cite{oeland2025unlfbg}. Applying this approach to our system requires a filter matched to the 780~nm operating wavelength, transmitting the desired sidebands over approximately 4~GHz while rejecting the carrier. Together with spatially avoiding the carrier spot, we anticipate that improved carrier rejection will prevent carrier leakage from becoming a limiting source of gate error.}
+    }
+    \paraCarrierMitigation
 
     \Needspace{10\baselineskip}
 
-    \reply{For several simultaneously illuminated spots, and for a detector or physical response that averages the inter-tone beat notes, the unwanted intensity is the sum of the individual spatial responses. Writing $h(\mathbf r;\nu_k)$ for the intensity response per unit power of tone $k$, the background at a target location $\mathbf r_j$ contains}
+    \reply{Because the addressed spots have different optical frequencies, \textbf{their time-averaged backgrounds add in intensity}. Writing $h(\mathbf r;\nu_k)$ for the measured single-tone intensity response per unit optical power, the time-averaged background at an addressed location $\mathbf r_j$ is}
 
     \reply{
     \[
-        I_{\mathrm{bg},j}=\sum_{k\ne j}P_k h(\mathbf r_j;\nu_k)+I_{\mathrm{leak},j}+I_{\mathrm{det},j}.
+        \overline{I}_{\mathrm{bg},j}=\sum_{k\ne j}P_k h(\mathbf r_j;\nu_k)+I_{\mathrm{carrier},j}+I_{\mathrm{det},j}.
     \]
     }
 
-    \reply{Thus, the scaling depends on the arrangement of the illuminated sites, their powers, and the detected bandwidth, as well as on their number. If the total useful optical power is fixed, adding equally bright sites reduces the power available per site. The measured single-spot crosstalk is therefore useful input to a multi-spot calculation, but does not by itself establish a universal SNR-versus-pixel-count law. Where the detector resolves inter-tone beating, the corresponding field cross terms must also be retained.}
+    \reply{Here, $P_k$ is the power in tone $k$; the carrier and detector backgrounds are written separately. Thus, \textbf{the single-tone spatial response characterized in the paper is sufficient to calculate the time-averaged optical background of a specified multi-spot pattern}, by summing the contributions at the chosen positions and powers. At fixed per-spot power, adding spots adds their individual tails; at fixed total power, the power is redistributed among the active tones.}
 
-    % **Drafting note — ADAPTED + NEW; NUMERICAL ANSWER PENDING:** The first two paragraphs substantially reuse old response lines 270–279 and existing crosstalk results. The SNR distinction and scaling model are newly drafted. Raw camera frames, dark frames and repeated detector traces were not supplied. Do not insert a numerical SNR inferred from the rendered images, $1/c$, the 2.6% spatial uniformity, or the 0.68% pulse-plateau variation.
+    \reply{The time-dependent beating between overlapping spots is characterized separately in the Supplementary Information. As discussed in our previous response, operating across several multiples of the total free spectral range ($\mathrm{FSR}_1=3.19~\mathrm{GHz}$ here) allows larger frequency differences between overlapping beams, significantly reducing the beat-induced modulation seen by a detector or an atomic motional response with finite bandwidth. A statistical image SNR also includes detector fluctuations; we propose to report it separately from the optical background.}
+
+    % **Drafting note — ADAPTED + NEW; NUMERICAL ANSWER PENDING:** Rewritten following PDF annotations P7.1--P8.3. Carrier mitigation is defined once and reused in R4.4. The single-tone response predicts time-averaged multi-spot optical background; instantaneous beat terms and statistical detector noise are distinct. The multi-FSR explanation adapts the previous response. Raw frames and repeated detector traces were not supplied; no numerical SNR is inferred from crosstalk or uniformity.
 
     \textcolor{purple}{For internal reference (later delete). Adapted from our previous response, with newly drafted material.}
 
@@ -312,12 +321,12 @@
 
     \reply{Proposed main-text addition --- Crosstalk paragraph / Fig. 3 caption:}
 
-    \changes{\review{We distinguish deterministic optical crosstalk from detector noise. The finite phased array produces sidelobes, while residual carrier transmission adds a localized contribution at the carrier's mapped position. Fig. 3e reports Gaussian-weighted off-site optical power, normalized to the addressed spot, rather than a statistical image signal-to-noise ratio. For multiple active sites, the off-site intensity depends on their geometry and relative powers.}}
+    \changes{\review{The large-distance diagonal background floor is primarily limited by residual carrier transmission, which produces a localized contribution at the carrier's mapped position and can be reduced by stronger spectral filtering. Because different addressed spots carry different optical frequencies, their time-averaged optical backgrounds add in intensity. The measured single-tone spatial response therefore determines the time-averaged background of a specified multi-spot pattern through a sum weighted by the individual tone powers. The time-dependent beating is characterized in the Supplementary Information and can be shifted to higher frequencies through multi-FSR operation.}}
 
     \begin{center}
         \begin{minipage}{160mm}\centering
             \includegraphics[width=160mm,height=.40\textheight,keepaspectratio]{figs/existing_crosstalk_uniformity.pdf}
-            \par\raggedright \textbf{Figure R2. Existing spatial-pattern and crosstalk measurements.} Reproduced from manuscript Fig. 3. \textbf{b,} A single spot. \textbf{c,} Eleven simultaneous spots. \textbf{e,} Measured and calculated crosstalk, with the larger-array curve representing a projection. \textbf{f--h,} Sequential single-tone measurements of intensity and waist uniformity. These maps do not supply the repeated-acquisition statistics needed for an image SNR.
+            \par\raggedright \textbf{Figure R3. Existing spatial-pattern and crosstalk measurements.} Reproduced from manuscript Fig. 3. \textbf{b,} A single spot. \textbf{c,} Eleven simultaneous spots. \textbf{e,} Measured and calculated crosstalk, with the larger-array curve representing a projection. \textbf{f--h,} Single-tone measurements of intensity and waist uniformity.
         \end{minipage}
     \end{center}
 
@@ -327,11 +336,11 @@
 
     \beginreferee \point{There is mention of using an LCoS SLM to remove phase errors and drift. Is this the limiting factor in the performance and response of the proposed SLM?}
 
-    \reply{We thank the referee for pointing out that the roles of phase correction and dynamical control were not sufficiently distinguished. The LCoS-SLM applies a \textbf{static} phase mask to compensate the residual phase errors across the output beamlets. Once calibrated, this mask works for all operating frequencies and remains fixed during operation of the RIPA-SLM. It is not refreshed to generate each optical addressing pattern.}
+    \reply{We thank the referee for pointing out that the role of the LCoS-SLM needs clarification. \textbf{We only require the SLM to provide the same static phase compensation across the approximately 3~GHz operating band.} At 780~nm, this corresponds to a wavelength span of only approximately 0.006~nm, far smaller than the hundreds-of-nanometres optical operating ranges of broadband LCoS devices~\cite{meadowlarkEseriesdatasheet}. Maintaining the calibrated correction across this narrow band is therefore straightforward, consistent with the measured spatial uniformity. Once calibrated, the mask remains fixed during operation. The rapid modulation is encoded in the RF waveform driving the EOM, so \textbf{the liquid-crystal switching time does not set the measured 44~ns optical response}.}
 
-    \reply{The rapid modulation is encoded in the RF waveform driving the EOM. Slow path-length drift in the second RIPA is suppressed by a separate feedback loop using the auxiliary laser, an interference signal, and a piezo-translated mirror. Consequently, the liquid-crystal switching time does not set the measured 44 ns optical response. The accuracy of the static correction and the residual path-length noise affect the spatial contrast and pointing stability, and therefore remain relevant to the practical performance of the device.}
+    \reply{We use an \textbf{8-bit Meadowlark E-Series SLM} and have not observed digitization-related degradation in the generated patterns. A useful feature of the RIPA geometry is that the beamlets are already spatially separated at the correction plane. We therefore need only \textbf{one constant phase per square patch}, as shown in Extended Data Fig.~2, reproduced below. Each patch covers $100\times100$ SLM pixels and corrects a single beamlet. This piecewise-constant correction is naturally matched to the pixelated SLM: it does not require a continuously varying phase profile within each illuminated patch. The phase steps between patches lie between beamlets, while the finite 8-bit phase resolution sets the precision of each calibrated offset.}
 
-    % **Drafting note — NEW synthesis of existing explanation:** The static-mask sentences closely follow main manuscript lines 622–625; the separate lock is described at lines 615–618 and in the old mechanical-stability response. This direct answer is newly drafted. The explanatory schematic was removed at the author's request. No correction-recalibration interval or feedback bandwidth is claimed.
+    % **Drafting note — NEW + ADAPTED:** PDF annotations P9.1--P9.5 supply the qualitative observation of no digitization-related problem. The device model and 100x100-pixel patches are in main.tex / Extended Data Fig. 2. The 0.006 nm span is calculated as lambda^2 Delta nu / c. The datasheet establishes broad optical operating ranges, not wavelength-independent phase over those full ranges. No new phase-error measurement is claimed. The previously removed control/feedback schematic remains excluded.
 
     \textcolor{purple}{For internal reference (later delete). Newly drafted response.}
 
@@ -339,7 +348,14 @@
 
     \reply{Proposed main-text addition --- immediately after the first mention of the LCoS-SLM:}
 
-    \changes{\review{The LCoS phase mask is held fixed during dynamic operation. Pattern updates are encoded by the EOM, while a separate piezo feedback loop suppresses slow round-trip path-length drift. The liquid-crystal response time therefore does not limit the pattern-update speed.}}
+    \changes{\review{The 8-bit LCoS-SLM supplies a static, piecewise-constant phase correction, with one square patch per beamlet (Extended Data Fig.~2). The same calibrated mask applies across the approximately 3~GHz operating band, corresponding to only 0.006~nm at 780~nm. Pattern updates are encoded by the EOM, so the liquid-crystal switching time does not limit the RIPA-SLM response.}}
+
+    \begin{center}
+        \begin{minipage}{160mm}\centering
+            \includegraphics[width=140mm,height=.30\textheight,keepaspectratio]{figs/existing_phase_calibration.pdf}
+            \par\raggedright \textbf{Figure R4. Static phase correction of individual beamlets.} Reproduced from Extended Data Fig.~2. \textbf{a,} During calibration, localized blazed gratings steer a selected beamlet and a reference beamlet to overlap in the focal plane. \textbf{b,} The resulting static correction mask consists of square patches, each containing $100\times100$ SLM pixels ($800\times800~\mu\mathrm{m}^2$) and applying one phase offset to one beamlet. \textbf{c,d,} A representative interference image and a fitted line cut used to extract the relative phase. The mask in \textbf{b} is held fixed during dynamic operation.
+        \end{minipage}
+    \end{center}
 
     % Internal navigation only: 3.6. Practicality, miniaturization, and robustness
 
@@ -368,26 +384,24 @@
     \begin{center}
         \begin{minipage}{160mm}\centering
             \includegraphics[width=160mm,height=.40\textheight,keepaspectratio]{figs/existing_scaling_design.pdf}
-            \par\raggedright \textbf{Figure R3. Proposed larger-array optical design, reused from the previous response and Supplementary Information.} The labeled changes address optical loss, aberration, and array geometry. This is an optical-design proposal supported by the analyses described in the paper, not a measured $80\times80$ implementation.
+            \par\raggedright \textbf{Figure R5. Proposed larger-array optical design, reused from the previous response and Supplementary Information.} The labeled changes address optical loss, aberration, and array geometry. This is an optical-design proposal supported by the analyses described in the paper, not a measured $80\times80$ implementation.
         \end{minipage}
     \end{center}
 
     \begin{center}
         \begin{minipage}{160mm}\centering
             \includegraphics[width=100mm,height=.40\textheight,keepaspectratio]{figs/existing_lensfree_design.pdf}
-            \par\raggedright \textbf{Figure R4. Proposed compact lens-free geometry, reused from the previous response and Supplementary Information.} The long path is folded in an auxiliary dimension to reduce the footprint of the RIPA optical subsystem. The drawing does not represent a complete packaged instrument. Its total frequency span and per-site bandwidth require the consistency check listed in the author notes.
+            \par\raggedright \textbf{Figure R6. Proposed compact lens-free geometry, reused from the previous response and Supplementary Information.} The long path is folded in an auxiliary dimension to reduce the footprint of the RIPA optical subsystem. The drawing does not represent a complete packaged instrument. Its total frequency span and per-site bandwidth require the consistency check listed in the author notes.
         \end{minipage}
     \end{center}
 
     % Internal navigation only: 3.7. Optical efficiency and overall loss
 
-    \Needspace{8\baselineskip}
+    \Needspace{16\baselineskip}
 
     \beginreferee \point{How efficient is the SLM? What is the overall loss of the system? Is this tenable for a non-lab based application?}
 
-    \Needspace{10\baselineskip}
-
-    \reply{We thank the referee for pointing out that the optical efficiency should be stated more prominently. The measured efficiency reported in Extended Data Table 1 is \textbf{3.7(1)\%}, corresponding to approximately \textbf{14.3 dB} attenuation. The reported budget comprises the first RIPA, the inter-stage relay, the second RIPA, and the LCoS correction and imaging optics:}
+    \reply{We thank the referee for pointing out that the optical efficiency should be stated more prominently. The measured efficiency reported in Extended Data Table 1 is \textbf{3.7(1)\%}. The reported budget comprises the first RIPA, the inter-stage relay, the second RIPA, and the LCoS correction and imaging optics:}
 
     \reply{
         \[
@@ -410,13 +424,20 @@
         \end{tabularx}
     \end{center}
 
-    \reply{The low efficiency is a practical limitation of the present prototype. The first and second RIPAs use low out-coupling fractions to retain many interfering beamlets. Internal optical losses, the finite number of passes, and the additional locking-path extraction in the second RIPA reduce the collected output power. The existing Methods section ``Tradeoff between power efficiency and linewidth'' quantifies the tradeoff: increasing out-coupling improves power recovery but reduces the effective interfering aperture and broadens the optical features.}
+    \reply{This first prototype was built to explore the new RIPA architecture and establish its alignment and calibration procedures; we did not optimize it for power efficiency. The first and second RIPAs use low out-coupling fractions to retain many interfering beamlets, while internal optical losses and the additional locking-path extraction in the second RIPA reduce the collected output power. These choices explain the low present throughput and motivate the next design.}
 
-    \begin{sloppypar}\reply{The proposed improvements include reducing internal loss, replacing transmissive microlens arrays with high-reflectivity micromirror arrays, and reducing the loss associated with the present locking geometry. The calculation in Extended Data Fig. 5 treats \textbf{a single stage} of the proposed larger device; the quoted efficiency above 80\% is therefore not a measured or projected end-to-end efficiency for the complete two-stage instrument. Its overall efficiency must include both stages and the intervening optics.}\end{sloppypar}
+    \reply{The efficiency--linewidth tradeoff is, however, remarkably favorable. As shown in Extended Data Fig.~5, reproduced below, with sufficiently low internal loss one can recover \textbf{more than 80\% of the optical power in a single RIPA stage with less than 20\% linewidth broadening}. Increasing the out-coupling fraction improves power recovery, at the cost of reducing the effective number of interfering beamlets. The calculation identifies an operating range where most of the light is recovered while the interference feature remains close to its diffraction-limited width.}
 
-    \reply{While the EOM itself has a finite power-handling limit, we can place an optical amplifier afterwards to boost the optical power before sending it into the RIPA-SLM. In our current setup, we indeed used a tapered amplifier, and the dynamics data in Fig. 4 were obtained with the TA. Amplification addresses the available optical power; the transmission efficiency and associated thermal and electrical requirements remain relevant to a non-laboratory implementation. Whether this efficiency is acceptable depends on the application's power requirement and the value of the high-speed independent addressing. We propose to state the measured efficiency and its limitations in the main text, alongside the route to improvement.}
+    \reply{The proposed design reduces internal loss through high-reflectivity micromirror arrays and a two-mirror geometry that removes the present locking-path extraction, together with an optimized out-coupling fraction. These changes provide a concrete route to a more efficient device for integration into larger applications. The efficiency of the complete two-stage instrument is the product of the stage efficiencies and the transmission of the relay, correction, and imaging optics. We propose to state both the measured prototype efficiency and this scaling pathway in the main text.}
 
-    % **Drafting note — NEW + ADAPTED:** The full efficiency answer is newly synthesized from main manuscript lines 851–917; the amplifier paragraph reuses old response lines 452–453. The 14.3 dB value is calculated from the reported 3.7%. The quoted uncertainties above are transcribed from the existing table and need the reconciliation below.
+    \begin{center}
+        \begin{minipage}{160mm}\centering
+            \includegraphics[width=160mm]{figs/existing_efficiency_tradeoff.pdf}
+            \par\raggedright \textbf{Figure R7. Power efficiency and linewidth versus out-coupling fraction.} Reproduced from Extended Data Fig.~5. Calculated single-stage efficiency $\eta$ (red, right axis) and linewidth broadening factor $R_w$ (blue, left axis) are plotted against the power out-coupling ratio $\kappa$ for the first RIPA (left), second RIPA (center), and a single stage of the proposed $80\times80$ device (right). Dashed lines and black crosses in the first two panels mark the current operating points. The right panel shows the favorable efficiency--linewidth tradeoff predicted for the proposed low-loss stage.
+        \end{minipage}
+    \end{center}
+
+    % **Drafting note — NEW + ADAPTED:** Rewritten following PDF annotations P11.1--P11.3. The prototype's emphasis on exploration/alignment rather than efficiency is supplied by the author. The efficiency--linewidth argument and unchanged figure are from main.tex, Methods / Extended Data Fig. 5. Power-handling discussion and the dB conversion were removed. The quoted uncertainties remain transcribed from the manuscript and require the check below.
 
     \textcolor{purple}{For internal reference (later delete). Adapted from our previous response, with newly drafted material.}
 
@@ -524,9 +545,8 @@
 
     \beginreferee \point{Discuss the carrier leakage--limited crosstalk floor (suppression factor \textasciitilde{}50) and its implications for quantum gate fidelity}
 
-    \reply{We thank the referee for raising this point. The residual carrier has a single optical frequency and therefore maps to a fixed position in the image plane, within the selected diffraction order. In an atom-array implementation, we can leave this position unoccupied and choose transport trajectories that keep atoms clear of the carrier spot and its surrounding intensity tails. This provides a direct way to reduce exposure to the residual carrier during both gate operations and atom transport.}
-
-    \reply{A second route is to improve the spectral filtering. The suppression factor of approximately 50 reported in the Supplementary Information characterizes the filter used in the present prototype, whose residual carrier contributes to the large-distance diagonal crosstalk floor near $10^{-3}$. Commercial fiber Bragg grating filters offer isolation exceeding 30~dB; for example, O/E Land specifies this performance for its OEFBG-UNL-100 filter and supplies a product spectrum~\cite{oeland2025unlfbg}. Applying this approach to our system requires a filter matched to the 780~nm operating wavelength, transmitting the desired sidebands over approximately 4~GHz while rejecting the carrier. Together with spatially avoiding the carrier spot, we anticipate that improved carrier rejection will prevent carrier leakage from becoming a limiting source of gate error.}
+    \reply{We thank the referee for raising this point. We can reduce the carrier contribution through spatial exclusion and stronger spectral filtering, as also discussed in our response to Reviewer 3:}
+    \paraCarrierMitigation
 
     \reply{For quantum gate fidelity, the relevant quantity is the residual carrier intensity at the occupied atomic sites, together with the detuning and gate duration. Spatial exclusion and stronger filtering both reduce unwanted light shifts and excitation at these sites. The finite-array diffraction tails of the addressed beams remain a separate contribution to the crosstalk budget. We propose to clarify this spatial interpretation and the two mitigation strategies immediately after the crosstalk discussion in the main text.}
 
@@ -534,7 +554,7 @@
 
     \textcolor{purple}{For internal reference (later delete). Newly drafted response following the author's guidance.}
 
-    \Needspace{8\baselineskip}
+    \Needspace{13\baselineskip}
     \reply{Proposed main-text addition --- after the Fig.~3e crosstalk discussion in ``Cascaded-RIPA Modulator Characterization,'' before the uniformity measurements:}
 
     \changes{\review{Residual carrier leakage produces a spot at a fixed image-plane position within the selected diffraction order. In an atom-array implementation, this position and its surrounding intensity tails can be excluded from occupied sites and transport trajectories. Stronger spectral filtering provides a second route: commercial fiber Bragg grating filters are specified with $>30$~dB isolation~\cite{oeland2025unlfbg}, motivating a filter matched to our operating wavelength and multi-tone passband. With these measures, we anticipate that carrier leakage will not limit quantum gate fidelity; the residual effect depends on the intensity at the atomic sites, the detuning, and the gate duration.}}
@@ -545,11 +565,13 @@
 
     \beginreferee \point{The readership will find a clarification of the timeline and feasibility for key components of the 80\(\times\)80 scaling pathway (micro-mirror arrays, nano-textured optics) very useful.}
 
-    \reply{We thank the referee for this suggestion. The $80\times80$ device is a proposed optical design, supported by the calculations and ray-tracing analysis in the Supplementary Information. We propose to distinguish the performance already measured with the prototype from the component specifications required for this design: low round-trip loss, suitable micromirror-array pitch and surface quality, and control of aberrations across the larger aperture. The assembled loss and phase performance must be established experimentally before the scaled device can be regarded as demonstrated.}
+    \reply{We thank the referee for this suggestion. The scaled device requires several custom optical components, and their development has taken longer than we initially anticipated. We have now finalized most of the optical design and are beginning to test the customized optics from PowerPhotonic and Asphera. These tests will establish the component loss and aberration performance before integration into the complete $80\times80$ device. We would be happy to share the technical details and results of this development in a subsequent paper.}
 
-    \reply{We do not yet have a verified fabrication and integration timeline for the complete device. We therefore propose to replace ``in the near term'' with a component-based description of what remains to be fabricated and tested, rather than assigning an unsupported completion date.}
+    \reply{We propose to replace the phrase ``in the near term'' with the current development status, making the remaining component testing and system integration explicit:}
 
-    % **Drafting note — NEW, with scaling language adapted from the old response:** No vendor commitments, fabrication results, or development dates were supplied. The author notes identify the bandwidth inconsistency in the lens-free variant that should be resolved before finalizing this answer.
+    \changes{\review{Most of the optical design for the scaled RIPA has been finalized, and testing of the required custom optics is beginning. The next steps are to characterize their loss and aberrations, integrate the components, and validate the assembled device.}}
+
+    % **Drafting note — NEW, based on author update:** PDF annotation P16.1 supplies the current design status, beginning of custom-optics tests, supplier names, and intention to report details in a later paper. These are author-reported progress statements, not new performance measurements or a promised completion date. The bandwidth consistency check for the separate lens-free variant remains in the author notes.
 
     \textcolor{purple}{For internal reference (later delete). Newly drafted response.}
 

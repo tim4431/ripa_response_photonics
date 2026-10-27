@@ -8,7 +8,7 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 3.1
 
-**Drafting note — ADAPTED + NEW:** The first paragraph closely follows the previous response to Reviewer 1, point 8 (old response lines 403–406). Table R1 is newly assembled from the supplied comparison slide, the manuscript and primary device references; see [comparison sources](comparison_sources.md). The phase distinction is developed in response 3.8.
+**Drafting note — NEW + ADAPTED:** Rewritten following PDF annotation P3.1, using main.tex's Introduction, frequency multiplexing explanation and Outlook. Figure R1 is a newly drafted conceptual schematic, not data. Table R1 is assembled from the supplied comparison slide and primary references; see review_materials/comparison_sources.md. The phase distinction is developed in response 3.8.
 
 ## 3.2
 
@@ -16,11 +16,11 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 3.3
 
-**Drafting note — ADAPTED + NEW:** The spot-size paragraph reuses old response line 515; the scaling paragraph reuses lines 495–499; the mechanical-stability paragraph reuses lines 550–552. Definitions of pixel count and bandwidth allocation are new. The stability tolerance is a new scaling argument derived from the phase-step relation, not a measured residual. The supplied files contain no quantitative residual-lock noise spectrum from which to infer a maximum array size.
+**Drafting note — ADAPTED + NEW:** Following PDF annotations P6.1--P6.4, the opening now explains the array-size/resolution relation from the manuscript's Fourier model; the sampled-grid and demagnification passages were removed. The scaling paragraph reuses old response lines 495--499; the mechanical-stability paragraph reuses lines 550--552. The stability tolerance is a scaling argument, not a measured residual. No residual-lock noise spectrum was supplied.
 
 ## 3.4
 
-**Drafting note — ADAPTED + NEW; NUMERICAL ANSWER PENDING:** The first two paragraphs substantially reuse old response lines 270–279 and existing crosstalk results. The SNR distinction and scaling model are newly drafted. Raw camera frames, dark frames and repeated detector traces were not supplied. Do not insert a numerical SNR inferred from the rendered images, $1/c$, the 2.6% spatial uniformity, or the 0.68% pulse-plateau variation.
+**Drafting note — ADAPTED + NEW; NUMERICAL ANSWER PENDING:** Rewritten following PDF annotations P7.1--P8.3. Carrier mitigation is defined once and reused in R4.4. The single-tone response predicts time-averaged multi-spot optical background; instantaneous beat terms and statistical detector noise are distinct. The multi-FSR explanation adapts the previous response. Raw frames and repeated detector traces were not supplied; no numerical SNR is inferred from crosstalk or uniformity.
 
 ## 3.4
 
@@ -28,7 +28,7 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 3.5
 
-**Drafting note — NEW synthesis of existing explanation:** The static-mask sentences closely follow main manuscript lines 622–625; the separate lock is described at lines 615–618 and in the old mechanical-stability response. This direct answer is newly drafted. The explanatory schematic was removed at the author's request. No correction-recalibration interval or feedback bandwidth is claimed.
+**Drafting note — NEW + ADAPTED:** PDF annotations P9.1--P9.5 supply the qualitative observation of no digitization-related problem. The device model and 100x100-pixel patches are in main.tex / Extended Data Fig. 2. The 0.006 nm span is calculated as lambda^2 Delta nu / c. The datasheet establishes broad optical operating ranges, not wavelength-independent phase over those full ranges. No new phase-error measurement is claimed. The previously removed control/feedback schematic remains excluded.
 
 ## 3.6
 
@@ -36,7 +36,7 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 3.7
 
-**Drafting note — NEW + ADAPTED:** The full efficiency answer is newly synthesized from main manuscript lines 851–917; the amplifier paragraph reuses old response lines 452–453. The 14.3 dB value is calculated from the reported 3.7%. The quoted uncertainties above are transcribed from the existing table and need the reconciliation below.
+**Drafting note — NEW + ADAPTED:** Rewritten following PDF annotations P11.1--P11.3. The prototype's emphasis on exploration/alignment rather than efficiency is supplied by the author. The efficiency--linewidth argument and unchanged figure are from main.tex, Methods / Extended Data Fig. 5. Power-handling discussion and the dB conversion were removed. The quoted uncertainties remain transcribed from the manuscript and require the check below.
 
 ## 3.7
 
@@ -64,7 +64,7 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 4.5
 
-**Drafting note — NEW, with scaling language adapted from the old response:** No vendor commitments, fabrication results, or development dates were supplied. The author notes identify the bandwidth inconsistency in the lens-free variant that should be resolved before finalizing this answer.
+**Drafting note — NEW, based on author update:** PDF annotation P16.1 supplies the current design status, beginning of custom-optics tests, supplier names, and intention to report details in a later paper. These are author-reported progress statements, not new performance measurements or a promised completion date. The bandwidth consistency check for the separate lens-free variant remains in the author notes.
 
 ## 4.6
 
