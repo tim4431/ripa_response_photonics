@@ -11,7 +11,7 @@ Manuscript **NPHOT-2026-07-01753**, decision dated **26 October 2026**.
 - [Detailed drafting annotations](draft_annotations.md): full notes moved out of the typeset letter and retained in TeX comments.
 - [Comparison-table sources](comparison_sources.md): primary references, numerical benchmarks and metric definitions for the table adapted from the supplied slide.
 
-**No manuscript changes were applied.** `ADAPTED` identifies reused material; `NEW` identifies newly drafted arguments or synthesis. Four figures reuse existing assets, and one newly drawn schematic explains fast control versus static correction. No new experimental data or SNR values were generated.
+**No manuscript changes were applied.** `ADAPTED` identifies reused material; `NEW` identifies newly drafted arguments or synthesis. The four figures reuse existing assets. The explanatory control schematic was removed from the letter at the author's request. No new experimental data or SNR values were generated.
 
 The main open items are numerical image SNR, the precise interpretation/evidence for a 10 MHz full-pattern claim, efficiency measurement boundaries, scaling-design bandwidth consistency, and the missing demo-file repair. The author notes give concrete next steps.
 

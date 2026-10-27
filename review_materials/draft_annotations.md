@@ -28,7 +28,7 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 3.5
 
-**Drafting note — NEW synthesis of existing explanation:** The static-mask sentences closely follow main manuscript lines 622–625; the separate lock is described at lines 615–618 and in the old mechanical-stability response. This direct answer and the schematic below are newly drafted. No correction-recalibration interval or feedback bandwidth is claimed.
+**Drafting note — NEW synthesis of existing explanation:** The static-mask sentences closely follow main manuscript lines 622–625; the separate lock is described at lines 615–618 and in the old mechanical-stability response. This direct answer is newly drafted. The explanatory schematic was removed at the author's request. No correction-recalibration interval or feedback bandwidth is claimed.
 
 ## 3.6
 
@@ -44,7 +44,7 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 3.8
 
-**Drafting note — NEW + ADAPTED:** The direct phase/holography answer is newly drafted from the RF waveform and the frequency-resolved field model; the multi-FSR passage adapts old response lines 336–344. The exact Benton work intended by the referee is unspecified; the 1989 paper is a relevant example. An output-phase/heterodyne characterization would be needed to substantiate a quantitative phase-control performance claim.
+**Drafting note — NEW + ADAPTED:** The direct phase/holography answer is newly drafted from the RF waveform and the frequency-resolved field model; the multi-FSR passage adapts old response lines 336–344. The intended Benton work is unconfirmed: electronic holography (1989), rainbow holography, and reflection/alcove stereograms (1986–1988) are distinct possible interpretations. The reply retains the 1989 comparison conditionally; see the author notes for sources. An output-phase/heterodyne characterization would be needed to substantiate a quantitative phase-control performance claim.
 
 ## 4.1
 
@@ -60,7 +60,7 @@ Moved out of the typeset letter; retained as comments in the TeX. The point numb
 
 ## 4.4
 
-**Drafting note — ADAPTED + NEW:** The physical consequences reuse old response lines 279–290. The distinction between the radial minimum, diagonal floor and gate error is new and prevents conflating the numbers in the report. The manuscript's “Building a neutral atom processor” discussion can be used to specify an application-dependent error estimate if desired.
+**Drafting note — NEW, following the author's guidance:** The reply focuses on avoiding the fixed carrier spot and its tails, together with stronger filtering. The supplied [O/E Land OEFBG-UNL-100 datasheet](https://www.o-eland.com/FiberGratingProducts/OEFBG-UNL-100%20Ultra%20Narrow%20Linewidth%20Passband%20FBG%20Filter.pdf), September 2025, specifies >30 dB isolation and shows a spectrum near 1531.6 nm. The draft cites this as a commercial filtering example; applying it requires matching the wavelength and multi-tone passband. Reduced gate error remains an anticipated benefit. The proposed addition follows the main-text Fig. 3e discussion. The approximately 50 suppression factor and approximately $10^{-3}$ diagonal floor refer to the current prototype (supplement lines 196, 205, 218).
 
 ## 4.5
 

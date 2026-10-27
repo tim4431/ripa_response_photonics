@@ -14,8 +14,10 @@ The copied cover retains the previous letter's headline-change list and submissi
 4. **Efficiency reference planes (R3.7, R4.3):** confirm exactly where 3.7(1)% was measured, which diffraction orders were collected, and whether the first Brillouin-zone useful power is included. The table has no explicit EOM/filter efficiency term. Preserve “single stage” for the >80% calculation. The displayed stage values multiply to 3.72%; independent propagation of their listed uncertainties gives about 0.23 percentage points, rather than 0.1. The total may have been independently measured or errors may be correlated; clarify rather than silently changing the published uncertainty.
 5. **Scaling consistency (R3.3, R3.6, R4.5):** the main text's proposed 1 MHz/site design uses a 6.8 GHz aggregate span. The lens-free caption sets $\mathrm{FSR}_2=6.8$ GHz and uses $5\mathrm{FSR}_2$ across the full FOV, implying 34 GHz. These should not be presented as one design with the same bandwidth. Clarify which values apply to each layout.
 6. **Code repair (R4.1):** repair the missing demo reference, document dependencies and run from a clean checkout. No repair or execution was performed as part of drafting this response. Cite a verified release/commit after completion.
-7. **Phase control / Benton (R3.8):** no independent output-phase-fidelity or holographic-reconstruction dataset was supplied. The phase-control explanation is based on the RF/optical architecture. The 1989 Benton paper is a relevant historical example; the referee did not specify a unique paper.
+7. **Phase control / Benton (R3.8):** no independent output-phase-fidelity or holographic-reconstruction dataset was supplied. The phase-control explanation is based on the RF/optical architecture. The referee's intended work is unconfirmed: electronic holography (1989), rainbow holography, and reflection/alcove stereograms (1986–1988) are separate candidates. The reply's 1989 example remains explicitly conditional; see the sources below.
 8. **Comparison table (R3.1, R4.6):** Table R1 now follows the supplied slide and includes numerical benchmarks for named, cited configurations. The [source notes](comparison_sources.md) document the references and definitions. Native pixels, resolved positions and beamlets are labeled separately; digital frame payload and RF/optical spans use different units. Efficiency and crosstalk values state their measurement boundaries and conditions. The proposed main-text table remains pending, and the RIPA efficiency reference planes still require the check in item 4.
+
+9. **Carrier rejection (R4.4):** the supplied O/E Land OEFBG-UNL-100 datasheet is now cited; its >30 dB isolation is a manufacturer specification. The spectrum is near 1531.6 nm. A filter for this experiment needs a 780 nm implementation preserving the approximately 4 GHz desired-sideband band. The reply combines spatial avoidance with improved filtering and treats the gate-fidelity benefit as an expectation. See the [source annotation](draft_annotations.md#44).
 
 ## Source inconsistencies worth correcting in the next manuscript revision
 
@@ -43,7 +45,7 @@ Line numbers refer to the supplied TeX sources, not manuscript page/line numberi
 | R3.2 | [Main](../vipa_paper/main.tex), lines 354–379, 677–696 | Separating response, update interval and full-frame benchmark; title option |
 | R3.3 | Old response lines 495–515, 550–559; main lines 301, 338, 653–673, 784 | Beamlet/spot distinctions, bandwidth allocation, derived stability tolerance |
 | R3.4 | Old response lines 270–294, 312–324; [supplement](../vipa_paper/supplement.tex), lines 196–218, 313–330 | SNR requirements, background categories, multi-spot sum model |
-| R3.5 | Main lines 615–639; old response lines 550–559 | Direct fast-control versus static-mask answer; new schematic |
+| R3.5 | Main lines 615–639; old response lines 550–559 | Direct fast-control versus static-mask answer; explanatory schematic removed |
 | R3.6 | Old response lines 151–172, 452–453, 487; supplement lines 383–415 | Footprint boundary and status of deployment robustness |
 | R3.7 | Main lines 851–917; old response lines 452–453 | Full loss-budget answer, 14.3 dB conversion, measurement-boundary clarification |
 | R3.8 | Main lines 339, 354, 592; old response lines 336–344 | Per-tone phase, time averaging, holography distinction and historical comparison |
@@ -61,6 +63,7 @@ Line numbers refer to the supplied TeX sources, not manuscript page/line numberi
 | First LCoS mention | State that its phase mask is fixed during fast operation; distinguish piezo loop | R3.5 |
 | Dynamic Operation / Fig. 4 caption | Identify 44 ns edges, 200 ns programmed interval, and repeated scanning-PD acquisition | R3.2 |
 | Fig. 3 / Methods characterization | Define SNR and supply data; identify sidelobes, leakage, and directional crosstalk | R3.4 |
+| Cascaded-RIPA characterization / Fig. 3e discussion | Explain spatial avoidance and stronger filtering, citing the commercial >30 dB isolation specification with its applicability conditions | R4.4 |
 | Fig. 4 / Supplement beatnote discussion | Identify deterministic inter-tone beating in displayed signals | R3.4 |
 | Main performance summary / loss budget | State 3.7(1)% prominently, define boundaries and distinguish stage projection | R3.7; R4.3 |
 | Dynamic Operation / phase discussion | Explain RF-controlled tone phase and limits of monochromatic holography | R3.8 |
@@ -76,15 +79,21 @@ Line numbers refer to the supplied TeX sources, not manuscript page/line numberi
 | --- | --- | --- |
 | R1, dynamic operation | `vipa_paper/figs/fig4.pdf` | Existing figure, unchanged data; new explanatory caption |
 | R2, spatial characterization | `vipa_paper/figs/fig3.pdf` | Existing figure, unchanged data; new explanatory caption |
-| R3, fast control / static calibration | `figures/new_control_schematic.png` and `.svg` | **NEW schematic**, generated from existing Methods; no experimental data |
-| R4, scaling design | `vipa_paper/figs_supplement/scaling_up_ripa_demo.pdf` | Existing proposal, reused from prior response |
-| R5, lens-free geometry | `vipa_paper/figs_supplement/lensfree_demo.pdf` | Existing proposal, reused from prior response |
+| R3, scaling design | `vipa_paper/figs_supplement/scaling_up_ripa_demo.pdf` | Existing proposal, reused from prior response |
+| R4, lens-free geometry | `vipa_paper/figs_supplement/lensfree_demo.pdf` | Existing proposal, reused from prior response |
 
 The PNGs of existing figures are rendered previews of the source PDFs. The LaTeX/PDF draft uses the original vector PDFs. SNR-versus-active-site-count and phase-fidelity figures are suggested analyses, **not** fabricated plots. The existing beatnote replot can also be included from `vipa_paper/figs_supplement/fig4_beatnote.pdf` if more detail is desired.
 
 ## External checks and references
 
 **Historical holography:** J. S. Kollin, S. A. Benton, and M. L. Jepsen, “Real-Time Display of 3-D Computed Holograms by Scanning the Image of an Acousto-Optic Modulator,” in *Holographic Optics II: Principles and Applications*, Proc. SPIE **1136** (1989), paper 1136-60. Metadata verified in the group's [primary publication list](https://www.media.mit.edu/spi/pubs.html). The scanned-AOM architecture is described in the group's [primary holographic-video account](https://www.media.mit.edu/spi/scrap_holovideo/holovideo.html). Final publisher citation formatting should be checked when adding the reference to the manuscript bibliography.
+
+**Identification remains unresolved.** The referee names neither a paper nor a mechanism. The 1989 work is a contextual candidate, not a confirmed identification. Other interpretations checked against primary sources are:
+
+- **Rainbow / white-light transmission holography:** Benton's own [MIT course notes](https://ocw.mit.edu/courses/mas-450-holographic-imaging-spring-2003/d8da840f0c0acd685106df4617eebf91_ch14rainbowholograms.pdf) describe its roots in the late 1960s and widespread development in the 1980s. Wavelength changes the output viewing position/angle, making spectral dispersion a possible connection to the reviewer's comparison.
+- **Reflection and alcove holographic stereograms:** Benton published [Reflection Holographic Stereograms](https://opg.optica.org/abstract.cfm?uri=Holography-1986-MD2) in 1986, followed by alcove papers in 1987 and 1988 listed by MIT. His [1989 patent](https://patents.justia.com/patent/4834476) describes recording computer-rendered perspective views into holographic film; it also allows a video-driven SLM in the printing apparatus. These are distinct from the scanned-AOM electronic display.
+
+The response should retain the general distinction between programmable frequency-addressed illumination and holographic reconstruction. Any comparison to a particular Benton implementation should remain conditional until the intended citation is established.
 
 **Code inspection:** On 26 October 2026, a read-only inspection of `tim4431/aod_vs_ripa` at commit `d8d004c63e9a24e1f676e823bb2d4e3b0ec10144` found that the fourth `DEMOS` entry in the [pinned demo runner](https://github.com/tim4431/aod_vs_ripa/blob/d8d004c63e9a24e1f676e823bb2d4e3b0ec10144/script/generate_demo.py) calls `example/random_routing_tones_demo.py`. That path is absent from the [complete pinned repository tree](https://api.github.com/repos/tim4431/aod_vs_ripa/git/trees/d8d004c63e9a24e1f676e823bb2d4e3b0ec10144?recursive=1). No simulation was run and no repository was changed. The repository is cited through `Tim_aod_vs_ripa` in supplement line 426 and references.bib line 1020.
 
