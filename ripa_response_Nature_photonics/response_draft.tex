@@ -138,7 +138,7 @@
 
     \clearpage
     \textbf{\large Manuscript NPHOT-2026-07-01753\\
-    {\large Author Response}}\\
+        {\large Author Response}}\\
 
     Please find below our point-by-point responses (\reply{in blue}) to the reviewers’ feedback (\point{in bold}), along with the corresponding proposed changes to the manuscript (\review{in purple}). The proposed changes have not yet been applied. Internal drafting notes and source references are retained in the TeX comments and accompanying author notes.
 
@@ -157,9 +157,8 @@
 
     \textbf{Reviewer 3}:
 
-    \reply{We thank the referee for the interest in our work and for the questions about the capabilities and practical limitations of the RIPA-SLM. We agree that a useful comparison of spatial light modulators should address spatial resolution, optical efficiency, crosstalk, phase control, and implementation complexity, together with modulation speed. Below, we address these points individually and propose clarifications to make the measured performance and the scope of the device more explicit.}
+    \reply{We thank the referee for the interest in our work and for the questions about the capabilities and practical limitations of the RIPA-SLM. Below, we address these points individually and propose some clarifications.}
 
-    % Internal navigation only: 3.1. Meaning of spatial light modulation and comparison with other devices
 
     \Needspace{8\baselineskip}
 
@@ -184,43 +183,51 @@
     \begin{center}
         \begin{minipage}{160mm}\centering
             \includegraphics[width=160mm]{figs/intensity_pattern_concept.pdf}
-            \par\raggedright \textbf{Figure R1. Two approaches to programmable intensity patterns.} \textbf{a,} A conventional SLM shapes the phase and/or amplitude of an optical field to produce a target intensity pattern. \textbf{b,} In the RIPA-SLM, different optical frequencies share the same beamlet aperture but acquire different phase gradients. Each frequency forms a spot at its mapped position; their time-averaged intensities add to produce the pattern. Tile colors represent phase, and spot colors distinguish frequency bins schematically. This newly drafted schematic illustrates the encoding principle, not measured patterns or independently programmable beamlet phases.
+            \par\raggedright \textbf{Figure R1. Two approaches to programmable intensity patterns.} \textbf{a,} A conventional SLM shapes the phase and/or amplitude of an optical field to produce a five-spot target intensity pattern. \textbf{b,} In the RIPA-SLM, five optical frequencies share the same beamlet aperture but acquire different phase gradients. Each frequency forms a spot at its mapped position; their time-averaged intensities add to produce the same pattern. Tile shading represents wrapped phase, with arrows pointing toward increasing phase and the corresponding spot displacement from the image-plane center. Spot colors distinguish frequency bins schematically. This newly drafted schematic illustrates the encoding principle, not measured patterns or independently programmable beamlet phases.
         \end{minipage}
     \end{center}
 
     % [[define for reuse]]
     \gdef\tableComparison{
-    \textbf{Table R1. Comparison of local optical addressing approaches.}
-    Representative devices and demonstrations are identified below. The spatial counts and temporal metrics are defined explicitly; projected RIPA values are separated from the present measurements.
+        \textbf{Table R1. Comparison of local optical addressing approaches.}
+        Representative devices and demonstrations are identified below. The spatial counts and temporal metrics are defined explicitly; projected RIPA values are separated from the present measurements.
 
-    \begin{center}
-        \footnotesize\renewcommand{\arraystretch}{1.25}
-        \setlength{\tabcolsep}{5pt}
-        \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{26mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-            \toprule
-            \textbf{Metric}              & \textbf{LCoS-SLM / DMD}                                                                                                                                         & \textbf{Crossed AODs}                                                          & \textbf{RIPA-SLM}                                                                            \\
-            \midrule
-            Spatial scale$^{a}$          & LCoS: $1024\times1024$ pixels~\cite{meadowlark1024datasheet}; DMD: $1024\times768$ mirrors~\cite{tiDLP7000datasheet}                                            & $\sim450\times450$ resolvable positions (532~nm example)~\cite{aaDTSdatasheet} & Present: $8\times9$ beamlets, 11 simultaneous spots; proposed: $80\times80$ beamlets         \\
-            Response / update time$^{b}$ & LCoS: $\le1.8$~ms at 785~nm (high-speed example)~\cite{meadowlark1024datasheet}; LCoS--DMD hybrid: $23~\mu$s pattern interval ($43$~kHz)~\cite{zhang2024scaled} & Rise/fall time $\sim1~\mu$s per mm of beam diameter~\cite{aaDTSdatasheet}      & $44(1)$~ns 10\%--90\% pulse edge; 200~ns demonstrated addressing interval                    \\
-            Encoding / decoding          & Computed hologram, e.g. Gerchberg--Saxton or neural-network methods~\cite{zhang2024scaled,lin2025aiarrays}; DMD also supports direct shuttering                 & RF frequency $\rightarrow$ position                                            & RF-driven optical frequency $\rightarrow$ position                                           \\
-            Pattern geometry             & Arbitrary within the optical resolution and encoding constraints                                                                                                & Outer-product grid for conventional simultaneous two-axis operation            & Independently controlled, non-outer-product spots                                            \\
-            Control bandwidth$^{c}$      & Digital frame payload: order $10$~Gbit/s; e.g. $12.0$~Gbit/s calculated for the LCoS controller~\cite{meadowlark1024datasheet}                                  & RF tuning span: $50$~MHz per axis (532~nm example)~\cite{aaDTSdatasheet}       & Optical span: $3.19$~GHz present; $6.8$~GHz for the proposed 1~MHz/site design               \\
-            Speed set by                 & Liquid-crystal dynamics / mirror mechanics, plus the controller                                                                                                 & Acoustic transit across the illuminated aperture                               & Optical multipath delay, of order $NL_{\mathrm{rt}}/c$, plus drive and detection bandwidth   \\
-            Optical efficiency$^{d}$     & $\sim13\%$ for the LCoS--DMD optical subsystem in Ref.~\cite{zhang2024scaled}                                                                                   & $>40\%$, nominally $50\%$, specified for two axes~\cite{aaDTSdatasheet}        & $3.7(1)\%$ for the measured RIPA/relay/correction/imaging chain                              \\
-            Crosstalk$^{d}$              & $-44$~dB nearest-neighbor crosstalk at $4.6$ waists in the hybrid demonstration~\cite{zhang2024scaled}                                                          & Depends on aperture, RF tones, spot separation and optical layout              & $2.8\times10^{-3}$ azimuthal average at $6.1$ waists; finite-array tails and carrier leakage \\
-            Phase / frequency            & LCoS controls optical phase; DMD provides binary amplitude control or diffraction-based phase encoding                                                          & Deflection is accompanied by an optical frequency shift                        & RF-programmed tone phase; different optical frequencies at different sites                   \\
-            \bottomrule
-        \end{tabularx}
-    \end{center}
+        % Author-supplied 183 mm vector artwork, 2026-10-27.
+        \begin{center}
+            \includegraphics[width=\textwidth]{figs/device_comparison.pdf}
+        \end{center}
+        {\footnotesize Schematic overview of actuation, phase encoding, and output patterns. The times shown are illustrative; device-specific response and update metrics are distinguished below.\par}
 
-    {\footnotesize
-    $^{a}$Native pixels/mirrors, resolvable deflection positions, and interfering beamlets are different spatial resources. The hybrid experiment resolves 10,005 spots~\cite{zhang2024scaled}. The AOD example has a 7.5~mm aperture; its full-resolution specification cannot be combined with the response of a much smaller beam. Its near-800~nm counterpart specifies 324 positions per axis over 36~MHz~\cite{aaDTSdatasheet}.
+        \begin{center}
+            \footnotesize\renewcommand{\arraystretch}{1.25}
+            \setlength{\tabcolsep}{5pt}
+            \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{26mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+                \toprule
+                \textbf{Metric}              & \textbf{LCoS-SLM / DMD}                                                                                                                                         & \textbf{Crossed AODs}                                                          & \textbf{RIPA-SLM}                                                                            \\
+                \midrule
+                Spatial scale$^{a}$          & LCoS: $1024\times1024$ pixels~\cite{meadowlark1024datasheet}; DMD: $1024\times768$ mirrors~\cite{tiDLP7000datasheet}                                            & $\sim450\times450$ resolvable positions (532~nm example)~\cite{aaDTSdatasheet} & Present: $8\times9$ beamlets, 11 simultaneous spots; proposed: $80\times80$ beamlets         \\
+                Response / update time$^{b}$ & LCoS: $\le1.8$~ms at 785~nm (high-speed example)~\cite{meadowlark1024datasheet}; LCoS--DMD hybrid: $23~\mu$s pattern interval ($43$~kHz)~\cite{zhang2024scaled} & Rise/fall time $\sim1~\mu$s per mm of beam diameter~\cite{aaDTSdatasheet}      & $44(1)$~ns 10\%--90\% pulse edge; 200~ns demonstrated addressing interval                    \\
+                Encoding / decoding          & Computed hologram, e.g. Gerchberg--Saxton or neural-network methods~\cite{zhang2024scaled,lin2025aiarrays}; DMD also supports direct shuttering                 & RF frequency $\rightarrow$ position                                            & RF-driven optical frequency $\rightarrow$ position                                           \\
+                Pattern geometry             & Arbitrary within the optical resolution and encoding constraints                                                                                                & Outer-product grid for conventional simultaneous two-axis operation            & Independently controlled, non-outer-product spots                                            \\
+                Control bandwidth$^{c}$      & Digital frame payload: order $10$~Gbit/s; e.g. $12.0$~Gbit/s calculated for the LCoS controller~\cite{meadowlark1024datasheet}                                  & RF tuning span: $50$~MHz per axis (532~nm example)~\cite{aaDTSdatasheet}       & Optical span: $3.19$~GHz present; $6.8$~GHz for the proposed 1~MHz/site design               \\
+                Speed set by                 & Liquid-crystal dynamics / mirror mechanics, plus the controller                                                                                                 & Acoustic transit across the illuminated aperture                               & Optical multipath delay, of order $NL_{\mathrm{rt}}/c$, plus drive and detection bandwidth   \\
+                Optical efficiency$^{d}$     & $\sim13\%$ for the LCoS--DMD optical subsystem in Ref.~\cite{zhang2024scaled}                                                                                   & $>40\%$, nominally $50\%$, specified for two axes~\cite{aaDTSdatasheet}        & $3.7(1)\%$ for the measured RIPA/relay/correction/imaging chain                              \\
+                Crosstalk$^{d}$              & $-44$~dB nearest-neighbor crosstalk at $4.6$ waists in the hybrid demonstration~\cite{zhang2024scaled}                                                          & Depends on aperture, RF tones, spot separation and optical layout              & $2.8\times10^{-3}$ azimuthal average at $6.1$ waists; finite-array tails and carrier leakage \\
+                Phase / frequency            & LCoS controls optical phase; DMD provides binary amplitude control or diffraction-based phase encoding                                                          & Deflection is accompanied by an optical frequency shift                        & RF-programmed tone phase; different optical frequencies at different sites                   \\
+                \bottomrule
+            \end{tabularx}
+        \end{center}
 
-    $^{b}$The LCoS value is model- and wavelength-specific; faster models also exist. A DMD pattern interval is distinct from an optical pulse-edge time. The measured 44~ns response belongs to the present RIPA, not the proposed $80\times80$ design.
+        \newpage
+        \textbf{Table R1 (continued). Metric definitions and conditions.}\par
+        {\footnotesize
+            $^{a}$Native pixels/mirrors, resolvable deflection positions, and interfering beamlets are different spatial resources. The hybrid experiment resolves 10,005 spots~\cite{zhang2024scaled}. The AOD example has a 7.5~mm aperture; its full-resolution specification cannot be combined with the response of a much smaller beam. Its near-800~nm counterpart specifies 324 positions per axis over 36~MHz~\cite{aaDTSdatasheet}.
 
-    $^{c}$Digital payload in bit/s and RF/optical span in Hz quantify different control resources. The LCoS estimate is $1024^2\times8~\mathrm{bit}\times1436.1~\mathrm{s}^{-1}=12.0$~Gbit/s; it is not an optical modulation bandwidth. The proposed 6.8~GHz RIPA target applies to the 1~MHz/site design, not automatically to the separate lens-free layout.
+            $^{b}$The LCoS value is model- and wavelength-specific; faster models also exist. A DMD pattern interval is distinct from an optical pulse-edge time. The measured 44~ns response belongs to the present RIPA, not the proposed $80\times80$ design.
 
-    $^{d}$Efficiencies refer to the stated optical subsystems, and crosstalk values use the cited authors' spatial definitions and separations. They are not measurements under matched conditions. The AOD specification is not a measured many-tone array efficiency.\par}
+            $^{c}$Digital payload in bit/s and RF/optical span in Hz quantify different control resources. The LCoS estimate is $1024^2\times8~\mathrm{bit}\times1436.1~\mathrm{s}^{-1}=12.0$~Gbit/s; it is not an optical modulation bandwidth. The proposed 6.8~GHz RIPA target applies to the 1~MHz/site design, not automatically to the separate lens-free layout.
+
+            $^{d}$Efficiencies refer to the stated optical subsystems, and crosstalk values use the cited authors' spatial definitions and separations. They are not measurements under matched conditions. The AOD specification is not a measured many-tone array efficiency.\par}
     }
 
     \clearpage
@@ -289,9 +296,9 @@
 
     % [[define for reuse]] Shared with the carrier-leakage response to Reviewer 4.
     \gdef\paraCarrierMitigation{
-    \reply{The residual carrier has a single optical frequency and therefore maps to a fixed position in the image plane, within the selected diffraction order. In an atom-array implementation, we can leave this position unoccupied and choose transport trajectories that keep atoms clear of the carrier spot and its surrounding intensity tails. This provides a direct way to reduce exposure to the residual carrier during both gate operations and atom transport.}
+        \reply{The residual carrier has a single optical frequency and therefore maps to a fixed position in the image plane, within the selected diffraction order. In an atom-array implementation, we can leave this position unoccupied and choose transport trajectories that keep atoms clear of the carrier spot and its surrounding intensity tails. This provides a direct way to reduce exposure to the residual carrier during both gate operations and atom transport.}
 
-    \reply{A second route is to improve the spectral filtering. The suppression factor of approximately 50 reported in the Supplementary Information characterizes the filter used in the present prototype, whose residual carrier contributes to the large-distance diagonal crosstalk floor near $10^{-3}$. Commercial fiber Bragg grating filters offer isolation exceeding 30~dB; for example, O/E Land specifies this performance for its OEFBG-UNL-100 filter and supplies a product spectrum~\cite{oeland2025unlfbg}. Applying this approach to our system requires a filter matched to the 780~nm operating wavelength, transmitting the desired sidebands over approximately 4~GHz while rejecting the carrier. Together with spatially avoiding the carrier spot, we anticipate that improved carrier rejection will prevent carrier leakage from becoming a limiting source of gate error.}
+        \reply{A second route is to improve the spectral filtering. The suppression factor of approximately 50 reported in the Supplementary Information characterizes the filter used in the present prototype, whose residual carrier contributes to the large-distance diagonal crosstalk floor near $10^{-3}$. Commercial fiber Bragg grating filters offer isolation exceeding 30~dB; for example, O/E Land specifies this performance for its OEFBG-UNL-100 filter and supplies a product spectrum~\cite{oeland2025unlfbg}. Applying this approach to our system requires a filter matched to the 780~nm operating wavelength, transmitting the desired sidebands over approximately 4~GHz while rejecting the carrier. Together with spatially avoiding the carrier spot, we anticipate that improved carrier rejection will prevent carrier leakage from becoming a limiting source of gate error.}
     }
     \paraCarrierMitigation
 
@@ -300,9 +307,9 @@
     \reply{Because the addressed spots have different optical frequencies, \textbf{their time-averaged backgrounds add in intensity}. Writing $h(\mathbf r;\nu_k)$ for the measured single-tone intensity response per unit optical power, the time-averaged background at an addressed location $\mathbf r_j$ is}
 
     \reply{
-    \[
-        \overline{I}_{\mathrm{bg},j}=\sum_{k\ne j}P_k h(\mathbf r_j;\nu_k)+I_{\mathrm{carrier},j}+I_{\mathrm{det},j}.
-    \]
+        \[
+            \overline{I}_{\mathrm{bg},j}=\sum_{k\ne j}P_k h(\mathbf r_j;\nu_k)+I_{\mathrm{carrier},j}+I_{\mathrm{det},j}.
+        \]
     }
 
     \reply{Here, $P_k$ is the power in tone $k$; the carrier and detector backgrounds are written separately. Thus, \textbf{the single-tone spatial response characterized in the paper is sufficient to calculate the time-averaged optical background of a specified multi-spot pattern}, by summing the contributions at the chosen positions and powers. At fixed per-spot power, adding spots adds their individual tails; at fixed total power, the power is redistributed among the active tones.}
@@ -451,14 +458,14 @@
     % Proposed wording only; the main manuscript has not been edited.
     % Source locations: vipa_paper/main.tex after line 350 and at line 387.
     \gdef\paraEfficiencyRevision{
-    \reply{Proposed main-text addition --- at the end of ``Cascaded-RIPA Modulator Characterization,'' after the uniformity results in Fig.~3f--h and before ``Dynamic Operation and Characterization of the RIPA-SLM'':}
+        \reply{Proposed main-text addition --- at the end of ``Cascaded-RIPA Modulator Characterization,'' after the uniformity results in Fig.~3f--h and before ``Dynamic Operation and Characterization of the RIPA-SLM'':}
 
-    \changes{\review{The measured power efficiency of the two RIPA stages, inter-stage relay, and phase-correction and imaging optics is 3.7(1)\% (Extended Data Table 1). This low throughput is a practical limitation of the present prototype, reducing the optical power available for addressing. The loss budget and the tradeoff between out-coupling efficiency and interference linewidth are detailed in Methods; the route to improving efficiency while increasing array size is discussed in the Outlook.}}
+        \changes{\review{The measured power efficiency of the two RIPA stages, inter-stage relay, and phase-correction and imaging optics is 3.7(1)\% (Extended Data Table 1). This low throughput is a practical limitation of the present prototype, reducing the optical power available for addressing. The loss budget and the tradeoff between out-coupling efficiency and interference linewidth are detailed in Methods; the route to improving efficiency while increasing array size is discussed in the Outlook.}}
 
-    \Needspace{8\baselineskip}
-    \reply{Proposed main-text replacement --- in the second paragraph of ``Outlook,'' replace the passage beginning ``By minimizing round-trip power loss'' through the $1/N_{x,y}$ scaling statement, retaining the subsequent discussion of multiple wavelengths:}
+        \Needspace{8\baselineskip}
+        \reply{Proposed main-text replacement --- in the second paragraph of ``Outlook,'' replace the passage beginning ``By minimizing round-trip power loss'' through the $1/N_{x,y}$ scaling statement, retaining the subsequent discussion of multiple wavelengths:}
 
-    \changes{\review{Scaling to an $80\times80$ beamlet array requires lower internal round-trip loss. We propose a two-mirror geometry that removes the present locking-path extraction, together with high-reflectivity micromirror arrays and optimized out-coupling (see Methods and Supplementary Information). The low-loss calculation in Extended Data Fig.~5 predicts $>80\%$ power efficiency for a single RIPA stage with $<20\%$ interference-linewidth broadening. The overall system efficiency includes the product of both stage efficiencies and the transmission of the relay, correction, and imaging optics. At fixed per-site modulation bandwidth, the round-trip path length that dominates the footprint scales down approximately as $1/N_{x,y}$, while the required aggregate modulation bandwidth increases with array size.}}
+        \changes{\review{Scaling to an $80\times80$ beamlet array requires lower internal round-trip loss. We propose a two-mirror geometry that removes the present locking-path extraction, together with high-reflectivity micromirror arrays and optimized out-coupling (see Methods and Supplementary Information). The low-loss calculation in Extended Data Fig.~5 predicts $>80\%$ power efficiency for a single RIPA stage with $<20\%$ interference-linewidth broadening. The overall system efficiency includes the product of both stage efficiencies and the transmission of the relay, correction, and imaging optics. At fixed per-site modulation bandwidth, the round-trip path length that dominates the footprint scales down approximately as $1/N_{x,y}$, while the required aggregate modulation bandwidth increases with array size.}}
     }
 
     \paraEfficiencyRevision
