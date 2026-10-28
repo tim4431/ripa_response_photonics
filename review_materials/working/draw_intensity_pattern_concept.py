@@ -21,6 +21,7 @@ canvas = fig.add_axes([0, 0, 1, 1])
 canvas.set(xlim=(0, 1), ylim=(0, 1))
 canvas.axis("off")
 ink = "#222222"
+GRID_SIZE = 12
 colors = ["#FF633B", "#F52620", "#D70912", "#AE0914", "#790B13"]
 # One source of truth for both panels and all five Fourier phase ramps.
 # Coordinates use x rightwards and y upwards, relative to the optical axis.
@@ -42,8 +43,8 @@ def phase_tile(left, bottom, phase, title, width=.09, cmap="gray", direction=Non
     ax = fig.add_axes([left, bottom, width, width*10.5/4.7])
     ax.imshow(np.mod(phase, 2*np.pi), cmap=cmap, vmin=0, vmax=2*np.pi,
               interpolation="nearest", origin="lower", extent=(-.5,.5,-.5,.5))
-    ax.set_xticks(np.linspace(-.5,.5,7), minor=True)
-    ax.set_yticks(np.linspace(-.5,.5,7), minor=True)
+    ax.set_xticks(np.linspace(-.5,.5,GRID_SIZE+1), minor=True)
+    ax.set_yticks(np.linspace(-.5,.5,GRID_SIZE+1), minor=True)
     ax.grid(which="minor", color="white", linewidth=.45, alpha=.65)
     ax.set_xticks([]); ax.set_yticks([])
     ax.tick_params(which="both", bottom=False, left=False,
@@ -77,14 +78,17 @@ card(.745,.105,.20,.32)
 label(.015, .94, "a   Conventional SLM", weight="bold", fontsize=12)
 label(.015, .46, "b   RIPA-SLM", weight="bold", fontsize=12)
 label(.04, .67, "Programmed\namplitude / phase", ha="left", linespacing=1.5)
-phase_tile(.36, .555, np.random.default_rng(7).uniform(0,2*np.pi,(6,6)),
+phase_tile(.36, .555, np.random.default_rng(7).uniform(0,2*np.pi,(GRID_SIZE,GRID_SIZE)),
            "One optical frequency", width=.12)
 arrow(.615, .735, .67)
 label(.675, .765, "Fourier\noptics", ha="center")
 label(.84, .92, "Target intensity pattern", ha="center", fontsize=11)
 output(.75, .53)
 canvas.plot([.015,.97], [.43,.43], color="#CCCCCC", lw=.8)
-x, y = np.meshgrid(np.linspace(-.5,.5,120), np.linspace(-.5,.5,120))
+# Sample the phase once at each beamlet center: each visible grid cell
+# represents one beamlet with a single, uniform phase color.
+cell_centers = (np.arange(GRID_SIZE) + .5) / GRID_SIZE - .5
+x, y = np.meshgrid(cell_centers, cell_centers)
 for k, (px, py) in enumerate(points):
     # With the Fourier kernel exp[-i(kx*x + ky*y)], a positive phase
     # slope maps to a positive image-plane displacement (no axis inversion).
