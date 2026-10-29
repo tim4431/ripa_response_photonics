@@ -296,9 +296,9 @@
 
     % [[define for reuse]] Shared with the carrier-leakage response to Reviewer 4.
     \gdef\paraCarrierMitigation{
-        \reply{The residual carrier has a single optical frequency and therefore maps to a fixed position in the image plane, within the selected diffraction order. In an atom-array implementation, we can leave this position unoccupied and choose transport trajectories that keep atoms clear of the carrier spot and its surrounding intensity tails. This provides a direct way to reduce exposure to the residual carrier during both gate operations and atom transport.}
+        \reply{First, the residual carrier has a single optical frequency and therefore maps to a fixed position in the image plane. Additional spatial filtering at this position can therefore suppress the residual carrier.}
 
-        \reply{A second route is to improve the spectral filtering. The suppression factor of approximately 50 reported in the Supplementary Information characterizes the filter used in the present prototype, whose residual carrier contributes to the large-distance diagonal crosstalk floor near $10^{-3}$. Commercial fiber Bragg grating filters offer isolation exceeding 30~dB; for example, O/E Land specifies this performance for its OEFBG-UNL-100 filter and supplies a product spectrum~\cite{oeland2025unlfbg}. Applying this approach to our system requires a filter matched to the 780~nm operating wavelength, transmitting the desired sidebands over approximately 4~GHz while rejecting the carrier. Together with spatially avoiding the carrier spot, we anticipate that improved carrier rejection will prevent carrier leakage from becoming a limiting source of gate error.}
+        \reply{A second route is to improve the spectral filtering. The suppression factor of approximately 50 for the current filter is primarily limited by the filter rolloff response. Commercial fiber Bragg grating filters offer isolation exceeding 30~dB (O/E Land, OEFBG-UNL-100 series~\cite{oeland2025unlfbg}). Together with spatially avoiding the carrier spot, we anticipate that improved carrier rejection will prevent carrier leakage from becoming a limiting source of gate error.}
     }
     \paraCarrierMitigation
 
@@ -553,6 +553,7 @@
     \beginreferee \point{Discuss the carrier leakage--limited crosstalk floor (suppression factor \textasciitilde{}50) and its implications for quantum gate fidelity}
 
     \reply{We thank the referee for raising this point. We can reduce the carrier contribution through spatial exclusion and stronger spectral filtering, as also discussed in our response to Reviewer 3:}
+
     \paraCarrierMitigation
 
     \reply{For quantum gate fidelity, the relevant quantity is the residual carrier intensity at the occupied atomic sites, together with the detuning and gate duration. Spatial exclusion and stronger filtering both reduce unwanted light shifts and excitation at these sites. The finite-array diffraction tails of the addressed beams remain a separate contribution to the crosstalk budget. We propose to clarify this spatial interpretation and the two mitigation strategies immediately after the crosstalk discussion in the main text.}
