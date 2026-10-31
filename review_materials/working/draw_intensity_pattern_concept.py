@@ -27,9 +27,12 @@ colors = ["#FF633B", "#F52620", "#D70912", "#AE0914", "#790B13"]
 # Coordinates use x rightwards and y upwards, relative to the optical axis.
 points = np.array([(.25, .75), (.25, .50), (.25, .25), (.50, .25), (.75, .25)])
 
+FIG_ASPECT = 10.5/4.7  # canvas units are anisotropic; keep corners circular
+
 def card(left, bottom, width, height):
     canvas.add_patch(FancyBboxPatch((left, bottom), width, height,
                      boxstyle="round,pad=0.012,rounding_size=0.022",
+                     mutation_aspect=FIG_ASPECT,
                      facecolor="#F2F2F2", edgecolor="none", zorder=-1))
 
 def label(x, y, s, **kw):
@@ -61,7 +64,7 @@ def output(left, bottom, freq_colors=False):
     ax = fig.add_axes([left, bottom, .18, .30])
     ax.set(xlim=(0, 1), ylim=(0, 1), aspect="equal")
     ax.set_xticks([]); ax.set_yticks([])
-    ax.set_facecolor("#F2F2F2")
+    ax.set_facecolor("none")  # the rounded card behind provides the background
     for spine in ax.spines.values():
         spine.set_visible(False)
     for k, (x, y) in enumerate(points):
@@ -69,12 +72,13 @@ def output(left, bottom, freq_colors=False):
         ax.add_patch(Circle((x,y), .055, facecolor=c, edgecolor="#12303D", linewidth=1.5))
         if freq_colors:
             ax.text(x+.075,y+.055,rf"$\nu_{k+1}$", fontsize=9, color=c)
-    ax.set_xlabel("Image plane", labelpad=5, fontsize=10)
+    ax.set_xlabel("Image plane", labelpad=9, fontsize=10)
 
-card(.02,.535,.575,.29)
-card(.02,.125,.575,.26)
-card(.745,.52,.20,.32)
-card(.745,.105,.20,.32)
+# Panel a card encloses the label, the phase tile and its title.
+card(.02,.535,.575,.325)
+card(.02,.14,.575,.23)
+card(.745,.542,.20,.276)
+card(.745,.132,.20,.266)
 label(.015, .94, "a   Conventional SLM", weight="bold", fontsize=12)
 label(.015, .46, "b   RIPA-SLM", weight="bold", fontsize=12)
 label(.04, .67, "Programmed\namplitude / phase", ha="left", linespacing=1.5)
@@ -102,7 +106,7 @@ label(.31,.075,"Same beamlet aperture; arrows show increasing phase", ha="center
 arrow(.615,.735,.255)
 label(.675,.35,"Fourier\nlens",ha="center")
 output(.75,.115,True)
-label(.845,.025,r"$\overline{I}(x,y)=\sum_k I_k(x,y)$",ha="center",fontsize=11)
+label(.845,.008,r"$\overline{I}(x,y)=\sum_k I_k(x,y)$",ha="center",fontsize=11)
 
 out = Path("ripa_response_Nature_photonics/figs")
 fig.savefig(out / "intensity_pattern_concept.pdf", bbox_inches="tight", pad_inches=.025)

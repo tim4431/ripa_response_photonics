@@ -2,6 +2,8 @@
 \usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=1.5cm,right=1.5cm]{geometry}
 \usepackage{amsmath,hyperref,graphicx,enumitem,amssymb}
 \usepackage{xcolor}
+\definecolor{reviewcolor}{HTML}{9381FF}
+\providecommand{\review}[1]{\textcolor{reviewcolor}{#1}}
 
 
 \title{Supplement of \textbf{A 10 Megahertz Spatial Light Modulator}}
@@ -206,6 +208,17 @@ Supp. Fig.~\ref{sfig:figs4} compares simulated and measured crosstalk along radi
 
 The $\sim d^{-2}$ scaling is governed by the grating function $g(x)\equiv\frac{\sin^2\left(N\pi x/L\right)}{\sin^2\left(\pi x/L\right)}$, whose envelope $e(x)=1/{\sin^2\left(\pi x/L\right)}\approx \left(\frac{L}{\pi x}\right)^2\propto x^{-2}$ near $x=0$. Because the 2D intensity distribution is a 
 product of orthogonal grating functions $I(x,y)\propto g(x)g(y)$, the diagonal scaling exhibits a $\sim d^{-4}$ dependence.
+
+\review{Supp. Fig.~\ref{sfig:camera_crosstalk} shows log-scale images of a single addressed spot at two diagonally adjacent sites, recorded with a 16-bit camera. Over more than four orders of magnitude in intensity, the residual light is concentrated along the $x$ and $y$ axes through the spot and carries the side-lobe structure of the grating function, as expected from $I(x,y)\propto g(x)g(y)$, while the diagonal quadrants remain close to the camera noise floor. The pattern at site (4,4) is a translated copy of that at site (5,5), confirming the translational invariance of the frequency-to-position mapping. Because different spots carry different optical frequencies, their backgrounds add in intensity: the time-averaged background of a multi-spot pattern, such as the 11-spot pattern in the main text, follows from this single-spot response weighted by the individual tone powers.}
+
+\begin{figure*}[ht!]
+	\centering
+	\IfFileExists{figs_supplement/camera_crosstalk_frames.png}{\includegraphics[width=150mm]{figs_supplement/camera_crosstalk_frames.png}}{\fbox{\parbox[c][30mm][c]{140mm}{\centering Missing figure: figs\_supplement/camera\_crosstalk\_frames.png}}}
+	\caption{\review{
+    	\textbf{Crosstalk pattern of a single addressed spot.}
+        Log-scale images of a single addressed spot at sites (5,5) (left) and (4,4) (right), recorded with a 16-bit camera; axes in camera pixels. The residual intensity follows the separable grating function $I(x,y)\propto g(x)g(y)$, concentrating along the $x$ and $y$ axes through the spot, and the pattern is translation invariant across sites.}}
+	\label{sfig:camera_crosstalk}
+\end{figure*}
 
 
 \begin{figure*}[ht!]
