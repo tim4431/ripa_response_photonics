@@ -142,8 +142,8 @@ mech = {
     "q14": mechanism(lambda v: rf_power(quantize(v, 14))),
 }
 
-# Representative spectra for panels a and b
-v_rep = waveform(phases("rand"))
+# Representative spectra for panels a and b: equal tone phases, as used for Fig. 3c (confirmed by the author)
+v_rep = waveform(phases("zero"))
 P_ideal = rf_power(v_rep)
 P_q8 = rf_power(quantize(v_rep, 8))
 P_eom = optical_power(v_rep)
@@ -270,12 +270,12 @@ ax.text(8.05, q14_max_dB + 1.2, f"14-bit DAC: largest spur {num(q14_max_dB)} dBc
         bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.85), zorder=5)
 q8 = mech["q8"]
 eom = mech["eom"]
-mant, expo = f"{q8['rand_sum']:.1e}".split("e")
+mant, expo = f"{q8['zero'][1]:.1e}".split("e")
 sum_txt = f"{mant}×10$^{{{int(expo)}}}$".replace("-", "−")
-ax.text(8.08, 15, f"11 tones, each {num(per_tone_dBFS)} dBFS (1/$\\Sigma A_k$ scaling)",
+ax.text(8.08, 15, f"11 tones, equal phases, {num(per_tone_dBFS)} dBFS each",
         fontsize=7, va="center")
 ax.text(13.92, 15,
-        f"8-bit, in passband: largest spur {num(10*np.log10(q8['rand_max'][1]))} dBc;"
+        f"8-bit, in passband: largest spur {num(10*np.log10(q8['zero'][0]))} dBc;"
         f" all spurs together {sum_txt} of one tone",
         fontsize=7, va="center", ha="right", color="#444444")
 ax.set(xlim=(8.0, 14.0), ylim=(YMIN, YMAX), xlabel="RF frequency = optical offset from carrier (GHz)",
@@ -369,8 +369,8 @@ for (label, color, data), y in zip(rows, ypos):
     else:
         lo, hi = data["range"]
         axc.plot([lo, hi], [y, y], color=color, lw=2.2, alpha=0.55, solid_capstyle="butt")
-        axc.plot(data["rand_max"][1], y, "o", ms=4, color=color)
-        axc.plot(data["rand_sum"], y, "o", ms=4, mfc="white", mec=color, mew=0.9)
+        axc.plot(data["zero"][0], y, "o", ms=4, color=color)
+        axc.plot(data["zero"][1], y, "o", ms=4, mfc="white", mec=color, mew=0.9)
 axc.axvline(1e-3, color="#B5B5B5", lw=0.7, ls=(0, (3, 2)), zorder=0)
 axc.text(1.3e-3, -0.2, "single-spot\nfloor (Fig. 3e)", fontsize=6.2, color="#7A7A7A",
          va="center", ha="left", linespacing=1.1)
@@ -384,8 +384,9 @@ axc.set_xticks([1e-9, 1e-7, 1e-5, 1e-3, 1e-1])
 axc.set_xlabel("Relative intensity", labelpad=1)
 axc.spines["left"].set_visible(False)
 leg = [Line2D([], [], marker="o", ls="none", ms=4, color=ink,
-              label="largest single ghost (median of random phases)"),
-       Line2D([], [], marker="o", ls="none", ms=4, mfc="white", mec=ink, label="all in-band ghosts summed"),
+              label="largest single ghost (equal phases, as in Fig. 3c)"),
+       Line2D([], [], marker="o", ls="none", ms=4, mfc="white", mec=ink,
+              label="all in-band ghosts summed (equal phases)"),
        Line2D([], [], color=ink, lw=2.2, alpha=0.4, label="range over zero / Schroeder / random phases")]
 canvas.legend(handles=leg, loc="upper left", bbox_to_anchor=(0.440, 0.497), frameon=False,
               fontsize=6.5, handlelength=1.3, labelspacing=0.2, borderaxespad=0)

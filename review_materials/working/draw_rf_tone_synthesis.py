@@ -190,7 +190,7 @@ text(121.5, 64.9 + oy, "every tone fits an integer number of cycles in T,\n"
 
 # ----------------------------------------------------------------- panel c
 card(1, 32.5, 158, 24.5)
-panel_title(1.5, 60.6, "c", "ZCU216 RFSoC synthesis chain (implemented and bench-tested)")
+panel_title(1.5, 60.6, "c", "ZCU216 RFSoC synthesis chain (being developed)")
 bw, bh, by0 = 33.5, 14.0, 40.0
 bx = [4.0, 43.0, 82.0, 121.5]
 block(bx[0], by0, bw, bh, "ARM host (Python)",
@@ -218,7 +218,7 @@ dy0, dh = 4.5, 14.0
 block(4.0, dy0, 33.0, dh, "Frequency translation",
       ["0–4.9 GHz to 9–13 GHz", "mixer + LO (proposed)"], dashed=True)
 block(42.0, dy0, 31.0, dh, "RF amp + EOM",
-      ["Thorlabs LNY7810A", "+1-sideband optical filter"])
+      ["Exail NIR-MPX800-LN-20", "+1-sideband optical filter"])
 arrow((37.4, dy0 + dh / 2), (41.6, dy0 + dh / 2), lw=1.0, ms=7)
 arrow((73.4, dy0 + dh / 2), (77.6, dy0 + dh / 2), lw=1.0, ms=7)
 
