@@ -209,7 +209,7 @@ for x, s in zip(bx, notes):
 
 # ----------------------------------------------------------------- panel d
 card(1, 1, 158, 23.5)
-panel_title(1.5, 28.2, "d", "RF tones to spots (frequency translation proposed; optics as in the experiment)")
+panel_title(1.5, 28.2, "d", "RF tones to spots (frequency translation proposed; next-generation EOM)")
 dy0, dh = 4.5, 14.0
 block(4.0, dy0, 33.0, dh, "Frequency translation",
       ["0–4.9 GHz to 11–16 GHz", "mixer + LO (proposed)"], dashed=True)
@@ -234,8 +234,8 @@ arrow((131.4, dy0 + dh / 2), (135.6, dy0 + dh / 2), lw=1.0, ms=7)
 spot_grid(139.5, 18.0, 3.9, 1.25, lw=0.6, off_style=False)
 text(145.35, 2.9, "spots", size=6.3, ha="center")
 
-out = Path("ripa_response_Nature_photonics/figs")
-fig.savefig(out / "rf_tone_synthesis.pdf", bbox_inches="tight", pad_inches=.02)
+for out in (Path("ripa_response_Nature_photonics/figs"), Path("vipa_paper/figs_supplement")):
+    fig.savefig(out / "rf_tone_synthesis.pdf", bbox_inches="tight", pad_inches=.02)
 preview = Path("review_materials/tmp_pdf/annotated_guidance")
 preview.mkdir(parents=True, exist_ok=True)
 fig.savefig(preview / "rf_tone_synthesis.png", dpi=220, bbox_inches="tight", pad_inches=.02)
