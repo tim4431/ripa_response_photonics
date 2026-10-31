@@ -5,7 +5,7 @@ author's ZCU216 repository (github.com/tim4431/ripa_rfsoc):
   gateware/comb/README.md, gateware/comb/rtl/comb_spectrum.sv,
   gateware/comb/rtl/ifft4096_ssr16.sv, python/ripa/profiles.py,
   python/ripa/drivers.py (class Comb), docs/HISTORY.md.
-The frequency translation to the 9-13 GHz EOM band in panel d is NOT in
+The frequency translation to the 11-16 GHz EOM band in panel d is NOT in
 that repository and is labelled as proposed. The waveform in panel b is an
 illustrative sum of the panel-a tones with random phases.
 
@@ -154,11 +154,11 @@ arrow((30.0, 87.0 + oy), (34.4, 87.0 + oy), lw=0.9, ms=7)
 
 # ----------------------------------------------------------------- panel b
 card(84, 61 + oy, 75, 44)
-panel_title(84.5, 108.8 + oy, "b", "The whole drive is one period, 1/\u03b4\u03bd long")
+panel_title(84.5, 108.8 + oy, "b", "Periodic drive with period T = 1/\u03b4\u03bd")
 arrow((77.6, 84.0 + oy), (83.4, 84.0 + oy), lw=1.1, ms=8)
 text(80.5, 87.4 + oy, "IFFT", size=6.5, ha="center", weight="bold")
 
-tx0, T, base_b, amp_b = 89.0, 26.0, 82.0 + oy, 9.0
+tx0, T, base_b, amp_b = 89.0, 26.0, 79.5 + oy, 9.0
 t = np.linspace(0, 2.55, 4000)                       # in units of T = 1/dnu
 mvals = 1 + np.arange(N * N)                         # m0 = 1 for display
 V = np.zeros_like(t)
@@ -176,17 +176,13 @@ text(tx0 + 2.55 * T + 2.0, ya - 2.2, "t", size=7, ha="center", style="italic")
 yb = base_b + amp_b + 3.6
 ax.add_patch(FancyArrowPatch((tx0, yb), (tx0 + T, yb), arrowstyle="<|-|>",
                              mutation_scale=5, lw=0.6, color=ink, shrinkA=0, shrinkB=0))
-text(tx0 + T / 2, yb + 2.3, r"$T = 1/\delta\nu$  (one frame)", size=6.5, ha="center")
+text(tx0 + T / 2, yb + 2.3, "one frame", size=6.5, ha="center")
 for k in (1, 2):
     ax.plot([tx0 + k * T] * 2, [base_b - amp_b - 1.2, base_b + amp_b + 1.2],
             color=mid, lw=0.5, ls=(0, (2, 1.5)))
-text(tx0 + 1.75 * T, yb + 2.3, "replayed: V(t + T) = V(t)", size=6.5, ha="center",
-     color="#555555")
-text(121.5, 100.4 + oy, r"$V(t)=\Sigma_m\, A_m \cos(2\pi m\,\delta\nu\, t+\varphi_m)$",
+text(tx0 + 1.75 * T, yb + 2.3, "repeated", size=6.5, ha="center", color="#555555")
+text(121.5, 101.4 + oy, r"$V(t)=\Sigma_m\, A_m \cos(2\pi m\,\delta\nu\, t+\varphi_m)$",
      size=7, ha="center")
-text(121.5, 64.9 + oy, "every tone fits an integer number of cycles in T,\n"
-     "so looping one frame is seamless and phase-continuous",
-     size=6.3, ha="center", linespacing=1.25)
 
 # ----------------------------------------------------------------- panel c
 card(1, 32.5, 158, 24.5)
@@ -216,7 +212,7 @@ card(1, 1, 158, 23.5)
 panel_title(1.5, 28.2, "d", "RF tones to spots (frequency translation proposed; optics as in the experiment)")
 dy0, dh = 4.5, 14.0
 block(4.0, dy0, 33.0, dh, "Frequency translation",
-      ["0–4.9 GHz to 9–13 GHz", "mixer + LO (proposed)"], dashed=True)
+      ["0–4.9 GHz to 11–16 GHz", "mixer + LO (proposed)"], dashed=True)
 block(42.0, dy0, 31.0, dh, "RF amp + EOM",
       ["Exail NIR-MPX800-LN-20", "+1-sideband optical filter"])
 arrow((37.4, dy0 + dh / 2), (41.6, dy0 + dh / 2), lw=1.0, ms=7)
