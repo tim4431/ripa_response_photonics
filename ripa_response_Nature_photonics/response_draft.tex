@@ -218,26 +218,26 @@
         \setlength{\tabcolsep}{5pt}
         \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
             \toprule
-                                     & \textbf{LCoS-SLM}                                             & \textbf{DMD}                                  & \textbf{Crossed AODs}                      & \textbf{RIPA-SLM}                             \\
+                                     & \textbf{LCoS-SLM}                                               & \textbf{DMD}                              & \textbf{Crossed AODs}                    & \textbf{RIPA-SLM}                             \\
             \midrule
-            Pixel count$^{a}$        & $1024\times1024$~\cite{meadowlark1024datasheet}               & $1024\times768$~\cite{tiDLP7000datasheet}     & $\sim450\times450$~\cite{aaDTSdatasheet}   & $8\times9$ (present); $80\times80$ (proposed) \\
-            Response time$^{b}$      & $\sim1$~ms~\cite{meadowlark1024datasheet}                     & $12.5~\mu$s~\cite{tiDLP7000datasheet}          & $\sim1~\mu$s~\cite{aaDTSdatasheet}         & $44(1)$~ns                                    \\
-            Speed set by             & Liquid-crystal dynamics                                       & Mirror mechanics                              & Acoustic transit time                      & Speed of light                                \\
-            Encoding                 & Computed hologram~\cite{gerchberg1972practical,lin2025aiarrays} & Binary mask                                 & RF frequency $\rightarrow$ position        & Optical frequency $\rightarrow$ position      \\
-            Pattern geometry         & Arbitrary                                                     & Arbitrary                                     & Outer-product grid                         & Independently controlled spots                \\
-            Optical efficiency$^{c}$ & 75--87\%~\cite{meadowlark1024datasheet}                       & 68\%~\cite{tiDLP7000datasheet}                & $>40\%$ (two axes)~\cite{aaDTSdatasheet}   & $3.7(1)\%$                                    \\
-            Crosstalk$^{d}$          & Hologram dependent                                            & Set by imaging optics                         & Layout dependent                           & $2.8\times10^{-3}$ at 6.1 waists              \\
+            Pixel count$^{a}$        & $1024\times1024$~\cite{meadowlark1024datasheet}                 & $1024\times768$~\cite{tiDLP7000datasheet} & $\sim450\times450$~\cite{aaDTSdatasheet} & $8\times9$ (present); $80\times80$ (proposed) \\
+            Response time$^{b}$      & $\sim1$~ms~\cite{meadowlark1024datasheet}                       & $12.5~\mu$s~\cite{tiDLP7000datasheet}     & $\sim1~\mu$s~\cite{aaDTSdatasheet}       & $44(1)$~ns                                    \\
+            Speed set by             & Liquid-crystal dynamics                                         & Mirror mechanics                          & Acoustic transit time                    & Speed of light                                \\
+            Encoding                 & Computed hologram~\cite{gerchberg1972practical,lin2025aiarrays} & Binary mask                               & RF frequency $\rightarrow$ position      & Optical frequency $\rightarrow$ position      \\
+            Pattern geometry         & Arbitrary                                                       & Arbitrary                                 & Outer-product grid                       & Independently controlled spots                \\
+            Optical efficiency$^{c}$ & 75--87\%~\cite{meadowlark1024datasheet}                         & 68\%~\cite{tiDLP7000datasheet}            & $>40\%$ (two axes)~\cite{aaDTSdatasheet} & $3.7(1)\%$                                    \\
+            Crosstalk$^{d}$          & Hologram dependent                                              & Set by imaging optics                     & Layout dependent                         & $2.8\times10^{-3}$ at 6.1 waists              \\
             \bottomrule
         \end{tabularx}
     \end{center}
     {\footnotesize
-        $^{a}$Native pixels or mirrors (LCoS-SLM, DMD); resolvable positions for a 7.5~mm aperture at 532~nm (AODs); interfering beamlets, which set the number of resolvable spots (RIPA-SLM).
+    $^{a}$Native pixels or mirrors (LCoS-SLM, DMD); resolvable positions for a 7.5~mm aperture at 532~nm (AODs); interfering beamlets, which set the number of resolvable spots (RIPA-SLM).
 
-        $^{b}$Representative fast devices. DMD: micromirror switching time (crossover plus mechanical settling). The AOD response scales as $\sim1~\mu$s per mm of beam diameter. RIPA-SLM: 10\%--90\% rise time of a single site (Fig.~4c).
+    $^{b}$Representative fast devices. DMD: micromirror switching time (crossover plus mechanical settling). The AOD response scales as $\sim1~\mu$s per mm of beam diameter. RIPA-SLM: 10\%--90\% rise time of a single site (Fig.~4c).
 
-        $^{c}$Device specifications for the LCoS-SLM (zero-order diffraction efficiency), DMD (all mirrors on, 400--700~nm), and AODs; measured efficiency of the full cascaded system for the RIPA-SLM. For sparse spot patterns, the useful fraction is further reduced by the hologram efficiency (LCoS-SLM) or by the fraction of mirrors switched on (DMD).
+    $^{c}$Device specifications for the LCoS-SLM (zero-order diffraction efficiency), DMD (all mirrors on, 400--700~nm), and AODs; measured efficiency of the full cascaded system for the RIPA-SLM. For sparse spot patterns, the useful fraction is further reduced by the hologram efficiency (LCoS-SLM) or by the fraction of mirrors switched on (DMD).
 
-        $^{d}$RIPA-SLM: azimuthally averaged crosstalk at a separation of 6.1 waists.\par}
+    $^{d}$RIPA-SLM: azimuthally averaged crosstalk at a separation of 6.1 waists.\par}
     }
 
     \clearpage
@@ -512,7 +512,7 @@
     \reply{We add one sentence at the end of ``Cascaded-RIPA Modulator Characterization,'' after the uniformity results in Fig.~3f--h (addition in purple):}
 
     \gdef\paraEfficiencyRevision{
-    \changes{Uniformity maps (Fig.~3f--h) confirm a peak intensity standard deviation of $2.6\%$ that could be further suppressed by finer control of RF signal amplitudes, while beam waist variations ($3.1\%$ in $x$, $1.9\%$ in $y$) remain below the camera pixel size. \review{The measured optical efficiency of the cascaded system is 3.7(1)\% (Extended Data Table~1), a limitation of this unoptimized prototype; the loss budget and the route to higher efficiency are detailed in Methods.}}
+        \changes{Uniformity maps (Fig.~3f--h) confirm a peak intensity standard deviation of $2.6\%$ that could be further suppressed by finer control of RF signal amplitudes, while beam waist variations ($3.1\%$ in $x$, $1.9\%$ in $y$) remain below the camera pixel size. \review{The measured optical efficiency of the cascaded system is 3.7(1)\% (Extended Data Table~1), a limitation of this unoptimized prototype; the loss budget and the route to higher efficiency are detailed in Methods.}}
     }
 
     \paraEfficiencyRevision
@@ -589,7 +589,7 @@
 
     \beginreferee \point{The readership will find a clarification of the timeline and feasibility for key components of the 80\(\times\)80 scaling pathway (micro-mirror arrays, nano-textured optics) very useful.}
 
-    \textcolor{purple}{@Jon (internal, later delete): how should we reply to the request for a timeline?}
+    \textcolor{purple}{@Jon: how should we reply to the request for a timeline?}
 
     \reply{We thank the referee for this suggestion. The scaled device requires several custom optical components, and their development has taken longer than we initially anticipated. We have now finalized most of the optical design and are beginning to test the customized optics from PowerPhotonic and Asphera. These tests will establish the component loss and aberration performance before integration into the complete $80\times80$ device. We would be happy to share the technical details and results of this development in a subsequent paper.}
 
