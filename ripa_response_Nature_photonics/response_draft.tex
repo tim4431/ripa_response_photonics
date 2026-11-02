@@ -78,47 +78,27 @@
 \newcommand{\figureorplaceholder}[2]{\IfFileExists{#2}{\includegraphics[#1]{#2}}{\fbox{\parbox[c][35mm][c]{140mm}{\centering\color{purple}Missing figure: save the image as \texttt{\detokenize{#2}}}}}}
 \begin{document}
 \begin{letter}{
-        %
-        % \vspace{-.3in}\\
-        % Dr. Jonathan Lang\\
-        % \emph{Review of Scientific Instruments}\\
-        % AIP Publishing\\
-        % 1305 Walt Whitman Road\\
-        % Suite 110\\
-        % Melville, NY 11747-4300, USA
-        % }
-        %
         \vspace{-.3in}\\
         Dr. Anastasiia Vasylchenkova\\
         \emph{Nature Photonics}\\
         4 Crinan Street\\
         London N1 9XW\\
-        % \changes{She's in Germany?}
     }
 
     \date{\vspace*{0.0in}Palo Alto, \today}
 
     \opening{\vspace*{-0.1in}Dear Dr. Anastasiia Vasylchenkova}
 
-    % COVER TEMPLATE: copied from the previous Nature response at the user's request.
-    % Existing completed-revision/attachment statements and headline bullets are
-    % retained as template text; finalize for this round before submission.
+
     Thank you for the opportunity to submit a revised draft of our manuscript ``A 10 Megahertz Spatial Light Modulator'' for publication in \emph{Nature Photonics}. We appreciate the effort that you and the reviewers dedicated to providing feedback on our manuscript and are grateful for the careful reading and valuable suggestions that have helped improve our paper.
 
-    We have incorporated the changes suggested by the reviewers into the revised manuscript. We find it to be much improved, and hope that you agree. The author response file contains our responses to each of the reviewers' individual comments. We have also attached a colored version of the manuscript and supporting files, with changes tracked in \review{purple} font.
+    We have incorporated the changes suggested by the reviewers into the revised manuscript. The author response file contains our responses to each of the reviewers' individual comments. We have also attached a color-coded version of the manuscript and supporting files, with changes tracked in \review{purple}.
 
     The headline changes include:
-    % \begin{itemize}
-    %     \item A substantially rewritten \emph{``Principle of operation''} section to make the central Fourier-transform and phased-array concepts accessible to a broad readership. We have also redesigned Fig.~1 and updated several other figures to enhance clarity and readability.
-
-    %     \item A new Methods section entitled \emph{``Building a neutral atom processor around the RIPA-SLM''}, together with a new Extended Data Fig.~6, which details how the device can interface efficiently with atoms for transport, local addressing, and neutral-atom quantum-processing applications.
-
-    %     \item A detailed quantitative analysis of the RIPA-SLM power handling, optical loss budget, and scalability. This includes a concrete scaling path to an $80\times80$ array, supported by optical-design considerations and ray-tracing results, as well as a compact lens-free design that further reduces the system footprint.
-    % \end{itemize}
     \begin{itemize}
         \item A new comparison table in the main text, contrasting the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs in pixel count, response time, encoding, pattern geometry, optical efficiency, and crosstalk, so that readers can weigh speed against the other aspects of performance.
 
-        \item A clearer account of the current limitations and how to overcome them. The main text now states the measured $3.7\%$ optical efficiency of this unoptimized prototype, with the loss budget and the design changes that raise the single-stage efficiency to more than $75\%$ detailed in Methods. We also explain that residual carrier leakage through the optical filter sets the crosstalk floor near $10^{-3}$, and that stronger spectral filtering or an impedance-matched Fabry--P\'erot cavity can suppress it.
+        \item A clearer account of the current limitations and how to overcome them. The main text now states the measured $3.7\%$ optical efficiency of this unoptimized prototype, with the loss budget and the design changes that raise the single-stage efficiency to more than $75\%$ detailed in Methods. We also explain that residual carrier leakage through the optical filter sets the crosstalk floor near $10^{-3}$, and a path to further suppression via either (i) stronger spectral filtering or (ii) an impedance-matched Fabry--P\'erot cavity.
     \end{itemize}
 
     Thank you for your consideration of our revised manuscript.
@@ -126,13 +106,7 @@
     Sincerely,
 
     \vspace*{0.1in}
-    %
-    % \vspace*{0.1in}
-    % \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l}
-    % \includegraphics[scale=.15]{assets/JonSig.png} & \\
-    % \texttt{Jon Simon} & \\
-    % \end{tabular*}
-    %
+
     \vspace*{0.1in}
     \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}  m{0.4\textwidth}   m{0.4\textwidth}m{0.1\textwidth}}
         \includegraphics[scale=.15]{assets/xin_signature.jpg} & \includegraphics[scale=.15]{assets/JonSig.png} \\
@@ -156,7 +130,7 @@
 
     \beginreferee \point{I have no further questions and encourage the editors to consider this manuscript as suitable for Nature Photonics.}
 
-    \reply{We thank the referee for the careful reading of our revised manuscript and previous response, and for the positive assessment of the changes!}
+    \reply{We thank the referee for the careful reading of our revised manuscript and previous response, and for the enthusiastic assessment of the changes!}
 
 
 
@@ -172,9 +146,9 @@
 
     \beginreferee \point{This is an interesting paper, based on a complex system that modulates light both spatially and temporally. There is perhaps from confusion in the title with the term 'spatial light modulator', which implies a 2D image, but is also a term used to describe a much wider system of spatial light modulation. The system the propose does indeed modulate the light, but only in a very limited way.}
 
-    \reply{We thank the referee for pointing out that the connection to spatial light modulation needs to be clearer. We agree that the RIPA-SLM and conventional SLMs offer different combinations of capabilities. A conventional SLM produces a programmable two-dimensional intensity pattern by \textbf{engineering a spatial phase and/or amplitude distribution}, which imaging or Fourier optics converts into the desired pattern. The RIPA-SLM achieves the same intensity-pattern control by \textbf{superposing phased arrays in different optical frequency bins}. At each frequency, the beamlets have a particular phase gradient and interfere to form a spot at a corresponding image-plane position.}
+    \reply{We thank the referee for pointing out that the connection to spatial light modulation needs to be clearer. We agree that the RIPA-SLM and conventional SLMs offer different combinations of capabilities. A conventional SLM produces a programmable two-dimensional intensity pattern by \textbf{engineering a spatial phase and/or amplitude distribution}, which imaging or Fourier optics convert into the desired pattern. The RIPA-SLM achieves the same intensity-pattern control by \textbf{superposing phased arrays in different optical frequency bins}. At each frequency, the beamlets have a particular phase gradient and interfere to form a spot at a corresponding image-plane position.}
 
-    \reply{With the RIPA-SLM, programming the amplitudes and frequencies of the optical tones therefore directly controls the brightness and position of the spots, as illustrated in Figure R1. This direct control is particularly straightforward to use in applications that address or manipulate matter with light intensity: creating and moving trapping potentials and locally addressing neutral atoms, or delivering spatially selective illumination for microscopy and neurobiological imaging. Because different tasks weigh speed, pixel count, efficiency, and phase control differently, we make these distinctions explicit in the revised manuscript.}
+    \reply{With the RIPA-SLM, programming the amplitudes and frequencies of the optical tones therefore directly controls the brightness and location of the spots, as illustrated in Figure R1. This direct control is particularly straightforward to use in applications that address or manipulate matter with light intensity: creating and moving trapping potentials and locally addressing neutral atoms, or delivering spatially selective illumination for microscopy and neurobiological imaging. Because different tasks weigh speed, pixel count, efficiency, and phase control differently, we make these distinctions explicit in the revised manuscript.}
 
 
     \textcolor{purple}{For internal reference (later delete). Adapted from our previous response, with newly drafted material.}
@@ -247,6 +221,8 @@
 
     \beginreferee \point{A significant advantage of SLMs such as LCoS is that they can also modualate the phase of the light. Is this possible? Such devices are ideal for holography, is this system? How would is differ from the hologams from Benton in the 1980s?}
 
+    % Jon's comment: i think his complaint is pretty simple: each tone/pixel is a distinct frequency so we aren't really making the same kind of phase pattern as a standard SLM, where the different pixels can interfere in any plane. My default response would be from the perspective of DOF counting- how much flexibility you have comes from how many DOF your actuator has, and exactly how those dof operate is secondary. We do agree that the different pixels don't interfere in the same way as a traditional phase SLM, and sometimes that is bad (cannot make arbitrary holograms) and sometimes that is good (crosstalk in intensity rather than phase, and so less pronounced due to no heterodyning!). It is different, not better or worse!
+
     \emph{[We have moved this comment, the last in the referee's report, up to this position because it is closely related to the first comment. We answer the two together.]}
 
     \reply{We thank the referee for raising this question. Yes, \textbf{the RIPA-SLM controls both the amplitude and the phase} of the light, but in a different domain from an LCoS-SLM. An LCoS-SLM \textbf{modulates pixels} in the Fourier plane. Each image-plane spot then depends on all pixels collectively, and there is no one-to-one, local correspondence between the pixel phases and the intensity and phase at a given image-plane position. Computing the phase mask for a target intensity pattern is therefore an inverse problem, which has motivated a long line of iterative and learned algorithms, from the Gerchberg--Saxton algorithm~\cite{gerchberg1972practical} and its weighted variants~\cite{dileonardo2007computer,kim2019large} to neural-network methods~\cite{lin2025aiarrays}.}
@@ -264,6 +240,8 @@
     \Needspace{8\baselineskip}
 
     \beginreferee \point{The key claim is the speed of modulation, however the results in the paper do not demonstate an overall frame rate of 10MHz as clearly as would be liked for a given application. To compare this system to SLMs such as the DMD and LCoS devices is not strictly accurate. Speed is one aspect of their performance, but there are many other aspects of performance that are overlooked.}
+
+    % Jon's reply: i don't think i'd accept this criticism. We did show high frame-rate animations that used our pixels. what am i missing? what is the referee missing? how can we either (a) add a full animation to a supplement or (b) point them to the right data in the manuscript already!?
 
     \reply{We thank the referee for this comment. Indeed, the present work does not yet show a large-scale animation at a 10~MHz frame rate. Instead, we characterize the modulation speed from three complementary aspects: (i) single-site modulation, where a $1~\mu\mathrm{s}$ drive pulse shows 10\%--90\% rise and fall times of 44(1)~ns (Fig.~4c); (ii) multi-site random access, switching between four sites every 200~ns (Fig.~4b); and (iii) dynamic operation, with independent spot motion, splitting, and recombination (Figs.~4d--e). Because the present device has a limited number of resolvable sites, we found these measurements to be the clearest characterization of its dynamics, and we look forward to demonstrating large-scale animations with the next-generation, larger-array device.}
 
@@ -295,7 +273,9 @@
 
     \textcolor{purple}{@Jon (internal, later delete): we do not understand the last part of this question (``How does the instability in the complex combination of temporal and frequency modulation \ldots{} limit the overall 2D array of pixels possible'').}
 
-    \reply{We thank the referee for raising this important point. The present device generates an \textbf{$\bm{8\times9}$} phased array of interfering beamlets. \textbf{The phased-array size approximately determines the spatial resolution of the SLM.}\footnote{For an $N_x\times N_y$ array with beamlet pitch $p$, the field of view within one diffraction order is $f\lambda/p$ along each axis, while the interference-feature widths scale as $f\lambda/(N_xp)$ and $f\lambda/(N_yp)$. Thus, the number of resolvable positions scales approximately as $N_x\times N_y$.}}
+    % Jon's reply: i think the referee is asking about limitations coming from the fact that we are putting all of our degrees of freedom into one modulator. Here you can talk about intermodulation, nonlinearities of the EOM, etc...
+
+    \reply{We thank the referee for raising this important point. The present device generates an \textbf{$\bm{8\times9}$} phased array of interfering beamlets. \textbf{The number of spots in the phased array  determines the spatial resolution (number of independently addressible pixels) of the SLM.}\footnote{For an $N_x\times N_y$ array with beamlet pitch $p$, the field of view within one diffraction order is $f\lambda/p$ along each axis, while the interference-feature widths scale as $f\lambda/(N_xp)$ and $f\lambda/(N_yp)$. Thus, the number of resolvable positions scales approximately as $N_x\times N_y$.}}
 
     \reply{We now state the array size where the 2D phased array is first introduced in the main text (addition in purple):}
 
@@ -410,7 +390,7 @@
 
     \beginreferee \point{There is mention of using an LCoS SLM to remove phase errors and drift. Is this the limiting factor in the performance and response of the proposed SLM?}
 
-    \reply{We thank the referee for pointing out that the role of the LCoS-SLM needs clarification. \textbf{We only require the SLM to provide the same static phase compensation across the approximately 3~GHz operating band.} At 780~nm, this corresponds to a wavelength span of only approximately 0.006~nm, far smaller than the hundreds-of-nanometres optical operating ranges of broadband LCoS devices~\cite{meadowlarkEseriesdatasheet}. Maintaining the calibrated correction across this narrow band is therefore straightforward, as confirmed by the intensity and waist uniformity data across all addressed sites, which span the full operating band (Fig.~3f--h). Once calibrated, the mask remains fixed during operation. The rapid modulation is encoded in the RF waveform driving the EOM, so \textbf{the liquid-crystal switching time does not set the measured 44~ns optical response}.}
+    \reply{We thank the referee for pointing out that the role of the LCoS-SLM needs clarification. \textbf{We employ the SLM to provide a static (time invariant) phase compensation - it thus does not limit the performance or response speed of the RIPA-SLM.} Furthermore, At 780~nm, the 3 GHz operating band corresponds to a wavelength span of only approximately 6~pm, far smaller than the hundreds-of-nanometres optical operating ranges of broadband LCoS devices~\cite{meadowlarkEseriesdatasheet}. Maintaining the calibrated correction across this narrow band is therefore straightforward, as confirmed by the intensity and waist uniformity data across all addressed sites, which span the full operating band (Fig.~3f--h). Once calibrated, the mask remains fixed during operation. The rapid modulation is encoded in the RF waveform driving the EOM, so \textbf{the liquid-crystal switching time does not set the measured 44~ns optical response}.}
 
     \reply{We use an \textbf{8-bit Meadowlark E-Series SLM} and have not observed digitization-related degradation in the generated patterns. A useful feature of the RIPA geometry is that the beamlets are already spatially separated at the correction plane. We therefore need only \textbf{one constant phase per square patch}, as shown in Extended Data Fig.~2. The finite 8-bit resolution then only sets the precision of each calibrated phase offset.}
 
@@ -422,7 +402,7 @@
 
     \reply{We clarify this where the LCoS-SLM is first mentioned in the main text (``Cascaded-RIPA Modulator Characterization''; addition in purple):}
 
-    \changes{We use an LCoS-SLM to apply a static phase mask that compensates for the residual phase error within the array (see Methods). \review{Because the mask applies one constant phase per beamlet and stays fixed during operation, the liquid-crystal response time does not limit the speed of the RIPA-SLM.}}
+    \changes{We employ an LCoS-SLM to apply a static phase mask that compensates for the residual phase error within the array (see Methods). \review{Because the mask applies one constant phase per beamlet and remains fixed during operation, the liquid-crystal response time does not limit the speed of the RIPA-SLM.}}
 
     % Internal navigation only: 3.6. Practicality, miniaturization, and robustness
 
@@ -441,7 +421,7 @@
         \end{minipage}
     \end{center}
 
-    \reply{Regarding robustness, the most sensitive aspect of the RIPA-SLM is \textbf{low-frequency mechanical vibration}, which alters the round-trip path length and thereby translates the output pattern. We solve this by actively stabilizing the round-trip path length, as explained in the main text and Methods (``Stabilization of RIPA''): in the present setup, a piezo actuator on one of the round-trip steering mirrors feeds back on the interference fringe phase of two adjacent beamlets of an auxiliary laser. In the scaled-up design, this lock is upgraded to an auxiliary standing-wave cavity, which also removes the present locking-path pick-off. The required stability, $|\delta L_{\mathrm{rt}}|\ll\lambda/N$ for an $N$-beamlet array, is comparable to keeping a cavity of finesse of order $N$ on resonance, whereas cavities with finesse of several thousand are routinely locked~\cite{drever1983laser}. Moreover, a miniaturized device is intrinsically less sensitive to vibration because of its compact, rigid assembly.}
+    \reply{Regarding robustness, the RIPA-SLM is most sensitive to \textbf{low-frequency mechanical vibrations}, which alter the round-trip path length and thereby translates the output pattern. We solve this by actively stabilizing the round-trip path length, as explained in the main text and Methods (``Stabilization of RIPA''): in the present setup, a piezo actuator on one of the round-trip steering mirrors feeds back on the interference fringe phase of two adjacent beamlets of an auxiliary laser. In the scaled-up design, this lock is upgraded to an auxiliary standing-wave cavity, which also removes the present locking-path pick-off. The required stability, $|\delta L_{\mathrm{rt}}|\ll\lambda/N$ for an $N$-beamlet array, is comparable to keeping a cavity of finesse of order $N$ on resonance, whereas cavities with finesse of several thousand are routinely locked~\cite{drever1983laser}. Moreover, a miniaturized device is intrinsically less sensitive to vibration because of its compact, rigid assembly.}
 
     % **Drafting note:** The mechanical-stability paragraph formerly in the spatial-resolution reply was moved here and merged with the robustness paragraph (duplicates removed).
 
@@ -529,7 +509,7 @@
 
     \beginreferee \point{I found that some files were missing such as 'random\_routing\_tones\_demo.py' but I was able to ignore the missing files and generate a few of the GIF that are in the DEMO folder.}
 
-    \reply{We thank the referee for testing the code and for identifying this issue. The script was \textbf{indeed absent} from the repository version inspected. We corrected the codes and made it more accessible to readers in the new commits.}
+    \reply{We thank the referee for testing the code and for identifying this issue. The script was \textbf{indeed absent} from the repository version inspected. We corrected the codes and made the repository more accessible to readers in the new commits.}
 
 
     % Internal navigation only: 4.2. A section-by-section revision log
@@ -540,10 +520,9 @@
 
     \textcolor{purple}{@Jon (internal, later delete): I am not sure what the referee means by an ``explicit revision log enumerating all manuscript changes.'' The draft below reads it as a section-by-section table of all changes, in addition to the point-by-point replies.}
 
+    % Jon's comment: a revision log is a table of changes. Like you find in a git repo.
+
     \reply{We thank the referee for this suggestion. A section-by-section revision log will make the revisions easier to follow. We include a table listing the affected section or figure, the change, and the reviewer comment it addresses, with page and line references to the final revised manuscript. The proposed changes are assembled in the accompanying revision plan and will be updated to reflect the edits actually made.}
-
-    % **Drafting note — NEW:** The accompanying plan is a proposed-change log, not a record of completed manuscript edits.
-
 
     % Internal navigation only: 4.3. State the present efficiency more prominently
 
@@ -590,6 +569,8 @@
     \beginreferee \point{The readership will find a clarification of the timeline and feasibility for key components of the 80\(\times\)80 scaling pathway (micro-mirror arrays, nano-textured optics) very useful.}
 
     \textcolor{purple}{@Jon (internal, later delete): how should we reply to the request for a timeline?}
+
+    % Jon's comment: I think we can be explicit that these components are custom components that rely upon very standard capabilities -- nano-texturing and laser ablated optic shaping are now performed by many commercial vendors. No new fabrication lines or processes need to be developed to scale up!
 
     \reply{We thank the referee for this suggestion. The scaled device requires several custom optical components, and their development has taken longer than we initially anticipated. We have now finalized most of the optical design and are beginning to test the customized optics from PowerPhotonic and Asphera. These tests will establish the component loss and aberration performance before integration into the complete $80\times80$ device. We would be happy to share the technical details and results of this development in a subsequent paper.}
 
