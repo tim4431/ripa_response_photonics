@@ -153,12 +153,12 @@
     \begin{center}
         \begin{minipage}{160mm}\centering
             \includegraphics[width=160mm]{figs/intensity_pattern_concept.pdf}
-            \par\raggedright \textbf{Figure R1. Two approaches to programmable intensity patterns.} \textbf{a,} A conventional SLM shapes the phase and/or amplitude of an optical field to produce a five-spot target intensity pattern. The phase-only mask shown is a weighted Gerchberg--Saxton solution for this target. \textbf{b,} In the RIPA-SLM, five optical frequencies share the same beamlet aperture but acquire different phase gradients. Each frequency forms one spot at its mapped position, and the time-averaged intensity $\overline{I}$ is the sum of the single-frequency patterns $I_k$. Colors distinguish frequency bins schematically, and the shading within each tile represents wrapped phase, from white (0) to full color ($2\pi$). Arrows point toward increasing phase and along the corresponding spot displacement from the image-plane center (cross). Spot profiles are illustrative.
+            \par\raggedright \textbf{Figure R1. Two approaches to programmable intensity patterns.} \textbf{a,} A conventional SLM shapes the phase and/or amplitude of an optical field to produce a five-spot target intensity pattern. \textbf{b,} In the RIPA-SLM, five optical frequencies share the same beamlet aperture but acquire different phase gradients. Each frequency forms one spot at its mapped position. Colors distinguish frequency bins schematically, and the shading within each tile represents wrapped phase, from white (0) to full color ($2\pi$). Arrows point toward increasing phase and along the corresponding spot displacement from the image-plane center (cross). Spot profiles are illustrative.
         \end{minipage}
     \end{center}
 
 
-    \reply{To state this distinction explicitly in the manuscript, we add one sentence to ``Principle of Operation'' (addition in \review{purple}):}
+    \reply{To state this distinction in the manuscript, we add one sentence to ``Principle of Operation'' (addition in \review{purple}):}
 
     \changes{By simultaneously injecting multiple optical tones at frequencies $\{\nu_k\}$ into the cascaded RIPAs, the output forms a sum of phased arrays with different characteristic phases $\{(\varphi_{x,k},\varphi_{y,k})\}$; the focused pattern thus simultaneously addresses multiple locations $\{(x_k,y_k)\}$ in the image plane. Generating these tones via a high-bandwidth electro-optic modulator with subsequent spectral filtering (see Methods) allows independent amplitude control to produce arbitrary intensity patterns (Fig.~1c). \review{Unlike a conventional SLM, which shapes the spatial phase or amplitude of a common incident wavefront, the RIPA-SLM forms an intensity pattern from spots at distinct optical frequencies, each set by the frequency and amplitude of one RF tone.}}
 
@@ -184,7 +184,7 @@
 
     \changes{Under typical operating conditions ($p\gg w_0,\ N\gg1$), the focal-plane intensity is \emph{grating-limited}: the peak width and spacing are governed by the pitch $p$, while the Gaussian envelope remains quasi-uniform across individual interference peaks. \review{Each optical tone thus forms a single spot in the focal plane, whose amplitude and phase follow directly those of the corresponding RF tone, so a target pattern is programmed without phase retrieval. The RIPA-SLM therefore offers as many control parameters as a conventional SLM with the same number of pixels, one complex amplitude per spot, but they act differently: because the spots carry different optical frequencies, they do not form a stationary interference pattern. Unlike a holographic SLM, the RIPA-SLM cannot reconstruct an arbitrary three-dimensional field. In exchange, the residual light of one spot adds to the other spots in intensity rather than in field amplitude, so a residual relative intensity $\epsilon$ perturbs a neighboring spot by $\epsilon$ rather than by up to $2\sqrt{\epsilon}$.}}
 
-    % @tim need check
+    % @claude this is not the correct place to put the edition, you should recheck.
 
 
 
@@ -200,9 +200,11 @@
         \begin{itemize}
             \item Fig.~4\textbf{c}: on--off switching of a single spot, with a 10\%--90\% transition of 44(1)~ns.
             \item Fig.~4\textbf{b}: random access across a four-site registry, with a new frame every 200~ns.
-            \item Fig.~4\textbf{d} and Extended Data Fig.~3\textbf{c}: two spots moving independently along linear and zigzag trajectories over 200~ns.
+            \item Fig.~4\textbf{d} and Ext. Data Fig.~3\textbf{c}: two spots moving independently along linear and zigzag trajectories over 200~ns.
             \item Fig.~4\textbf{e}: a spot splitting into two, translating, and recombining.
         \end{itemize}}
+
+    % @claude Extended should be Ext.
 
     \reply{We agree that these sequences are short and are shown as stacked line-cuts, which makes the frame rate harder to see than an animation would. We therefore add \textbf{Supplementary Video~1}, rendered from the scanning-photodetector data of Fig.~4\textbf{b},\textbf{d},\textbf{e} and Extended Data Fig.~3\textbf{c}, which plays back the measured frames at 2~ns resolution.}
 
