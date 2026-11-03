@@ -1,116 +1,180 @@
-"""Draw the conceptual figure requested in PDF annotation P3.1.
+"""Draw Figure R1, requested in PDF annotation P3.1.
 
-This is a diagram of the encoding principles, not a simulation or measurement.
+This is a diagram of the encoding principles, not a measurement. The phase masks
+are computed: panel a is a weighted Gerchberg-Saxton solution for the five spots
+and panel b uses their phase ramps. The spot profiles are schematic Gaussians.
 Run from the repository root. It does not modify the response TeX.
+
+Requires XeLaTeX and Myriad Pro. The pgf backend embeds the OpenType (CFF) font
+correctly; matplotlib's pdf backend mislabels it as TrueType at pdf.fonttype 42.
 """
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
+matplotlib.use("pgf")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
-from matplotlib.colors import LinearSegmentedColormap
-from matplotlib import font_manager
+from matplotlib.colors import LinearSegmentedColormap, to_rgb
+from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib import patheffects
 import numpy as np
 
-font = "Myriad Pro" if any(f.name == "Myriad Pro" for f in font_manager.fontManager.ttflist) else "DejaVu Sans"
-plt.rcParams.update({"font.family": font, "font.size": 10,
-                     "pdf.fonttype": 42, "svg.fonttype": "none"})
-fig = plt.figure(figsize=(10.5, 4.7), facecolor="white")
-canvas = fig.add_axes([0, 0, 1, 1])
-canvas.set(xlim=(0, 1), ylim=(0, 1))
-canvas.axis("off")
-ink = "#222222"
+# Text is set in text mode so that every glyph, including Greek, is Myriad Pro.
+plt.rcParams.update({"pgf.texsystem": "xelatex", "pgf.rcfonts": False,
+                     "pgf.preamble": r"\usepackage{fontspec}\setsansfont{Myriad Pro}[Numbers=Lining,"
+                                     r"BoldFont={Myriad Pro Bold}]\pagestyle{empty}",
+                     "font.family": "sans-serif", "font.size": 7.5, "savefig.dpi": 600})
+WIDTH, HEIGHT = 160, 60.4  # mm; included at width=160mm, so it prints 1:1
+TILE, GAP, PANEL_GAP = 18.2, 3.2, 12.0
+LEFT = 4.0  # room for the row headers
+PHASE_TOP, IMAGE_TOP = 10.0, 37.2
+BOTTOM_LABEL = IMAGE_TOP + TILE + 3.6
+TWO_PI = 2*np.pi
 GRID_SIZE = 12
-colors = ["#FF633B", "#F52620", "#D70912", "#AE0914", "#790B13"]
+WAIST = .075  # 1/e^2 radius in image-panel widths
+ink = "#222222"
+gray = "#8C8C8C"
+blue = "#2F9CC4"
+# The manuscript's frequency ramp (Fig. 3a), widened so that neighbours separate.
+colors = ["#FFA23F", "#F2662B", "#D9261F", "#A5121F", "#6A0D1A"]
 # One source of truth for both panels and all five Fourier phase ramps.
 # Coordinates use x rightwards and y upwards, relative to the optical axis.
 points = np.array([(.25, .75), (.25, .50), (.25, .25), (.50, .25), (.75, .25)])
 
-FIG_ASPECT = 10.5/4.7  # canvas units are anisotropic; keep corners circular
+fig = plt.figure(figsize=(WIDTH/25.4, HEIGHT/25.4), facecolor="white")
+canvas = fig.add_axes([0, 0, 1, 1])  # all canvas coordinates are mm from top left
+canvas.set(xlim=(0, WIDTH), ylim=(HEIGHT, 0))
+canvas.axis("off")
 
-def card(left, bottom, width, height):
-    canvas.add_patch(FancyBboxPatch((left, bottom), width, height,
-                     boxstyle="round,pad=0.012,rounding_size=0.022",
-                     mutation_aspect=FIG_ASPECT,
-                     facecolor="#F2F2F2", edgecolor="none", zorder=-1))
+def subscript(symbol, index):
+    return rf"\textit{{{symbol}}}\textsubscript{{{index}}}"
 
-def label(x, y, s, **kw):
-    canvas.text(x, y, s, color=ink, va="center", **kw)
+def label(x, y, s, ha="center", **kw):
+    canvas.text(x, y, s, color=ink, ha=ha, va="baseline", **kw)
 
-def arrow(x0, x1, y):
-    canvas.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle="-|>",
-                                   mutation_scale=14, lw=1.4, color=ink))
-
-def phase_tile(left, bottom, phase, title, width=.09, cmap="gray", direction=None):
-    ax = fig.add_axes([left, bottom, width, width*10.5/4.7])
-    ax.imshow(np.mod(phase, 2*np.pi), cmap=cmap, vmin=0, vmax=2*np.pi,
-              interpolation="nearest", origin="lower", extent=(-.5,.5,-.5,.5))
-    ax.set_xticks(np.linspace(-.5,.5,GRID_SIZE+1), minor=True)
-    ax.set_yticks(np.linspace(-.5,.5,GRID_SIZE+1), minor=True)
-    ax.grid(which="minor", color="white", linewidth=.45, alpha=.65)
+def tile_axes(left, top, width=TILE, height=TILE):
+    ax = fig.add_axes([left/WIDTH, 1 - (top + height)/HEIGHT, width/WIDTH, height/HEIGHT])
     ax.set_xticks([]); ax.set_yticks([])
-    ax.tick_params(which="both", bottom=False, left=False,
-                   labelbottom=False, labelleft=False)
     for spine in ax.spines.values():
-        spine.set_visible(False)
-    ax.set_title(title, pad=5, fontsize=10)
+        spine.set_linewidth(.5)
+        spine.set_color(ink)
+    return ax
+
+def arrow(ax, start, end, color, lw, head, halo=False):
+    patch = FancyArrowPatch(start, end, arrowstyle=f"-|>,head_length={head},head_width={head/2.4}",
+                            mutation_scale=1, lw=lw, color=color, shrinkA=0, shrinkB=0)
+    if halo:
+        patch.set_path_effects([patheffects.withStroke(linewidth=lw + 1.3, foreground="white")])
+    ax.add_patch(patch)
+
+def phase_map(color):
+    """Color marks the frequency bin; shading runs from white (0) to full color (2 pi)."""
+    return LinearSegmentedColormap.from_list("phase", ["#FFFFFF", color])
+
+def phase_tile(left, top, phase, color, direction=None):
+    ax = tile_axes(left, top)
+    edges = np.linspace(-.5, .5, GRID_SIZE + 1)
+    ax.pcolormesh(edges, edges, np.mod(phase, TWO_PI), cmap=phase_map(color), vmin=0, vmax=TWO_PI,
+                  edgecolors="white", linewidth=.25)
     if direction is not None:
-        direction = np.asarray(direction) / np.linalg.norm(direction) * .30
-        ax.annotate("", xy=direction, xytext=-direction,
-                    arrowprops=dict(arrowstyle="-|>", color="#192B35", lw=1.1))
+        tip = np.asarray(direction) / np.linalg.norm(direction) * .30
+        arrow(ax, -tip, tip, ink, lw=.8, head=3.4, halo=True)
 
-def output(left, bottom, freq_colors=False):
-    ax = fig.add_axes([left, bottom, .18, .30])
-    ax.set(xlim=(0, 1), ylim=(0, 1), aspect="equal")
-    ax.set_xticks([]); ax.set_yticks([])
-    ax.set_facecolor("none")  # the rounded card behind provides the background
-    for spine in ax.spines.values():
-        spine.set_visible(False)
-    for k, (x, y) in enumerate(points):
-        c = colors[k] if freq_colors else "#42AFD5"
-        ax.add_patch(Circle((x,y), .055, facecolor=c, edgecolor="#12303D", linewidth=1.5))
-        if freq_colors:
-            ax.text(x+.075,y+.055,rf"$\nu_{k+1}$", fontsize=9, color=c)
-    ax.set_xlabel("Image plane", labelpad=9, fontsize=10)
+def image_tile(left, top, spots, displacement=None, spot_labels=()):
+    """Gaussian spots, given as (x, y, color), on a white image plane."""
+    ax = tile_axes(left, top)
+    ax.set(xlim=(0, 1), ylim=(0, 1))
+    axis = (np.arange(400) + .5) / 400
+    x, y = np.meshgrid(axis, axis)
+    rgb = np.ones((*x.shape, 3))
+    for px, py, c in spots:
+        spot = np.exp(-2*((x - px)**2 + (y - py)**2) / WAIST**2)[..., None]
+        spot[spot < .01] = 0  # keep the plane paper-white between spots
+        rgb -= spot * (1 - np.array(to_rgb(c)))
+    ax.imshow(rgb, origin="lower", extent=(0, 1, 0, 1), interpolation="none", aspect="auto")
+    ax.plot([.46, .54, np.nan, .5, .5], [.5, .5, np.nan, .46, .54], color=gray, lw=.4)
+    if displacement is not None:
+        end = np.array(displacement)
+        stop = .5 + (end - .5) * (1 - WAIST/np.linalg.norm(end - .5))
+        arrow(ax, (.5, .5), tuple(stop), ink, lw=.6, head=3)
+    for x_text, y_text, s in spot_labels:
+        ax.text(x_text, y_text, s, color=ink, ha="center", va="baseline")
 
-# Panel a card encloses the label, the phase tile and its title.
-card(.02,.535,.575,.325)
-card(.02,.14,.575,.23)
-card(.745,.542,.20,.276)
-card(.745,.132,.20,.266)
-label(.015, .94, "a   Conventional SLM", weight="bold", fontsize=12)
-label(.015, .46, "b   RIPA-SLM", weight="bold", fontsize=12)
-label(.04, .67, "Programmed\namplitude / phase", ha="left", linespacing=1.5)
-phase_tile(.36, .555, np.random.default_rng(7).uniform(0,2*np.pi,(GRID_SIZE,GRID_SIZE)),
-           "One optical frequency", width=.12)
-arrow(.615, .735, .67)
-label(.675, .765, "Fourier\noptics", ha="center")
-label(.84, .92, "Target intensity pattern", ha="center", fontsize=11)
-output(.75, .53)
-canvas.plot([.015,.97], [.43,.43], color="#CCCCCC", lw=.8)
+def hologram(ramps, iterations=40):
+    """Weighted Gerchberg-Saxton phase mask that sends equal power to each ramp."""
+    rng = np.random.default_rng(7)
+    theta, weights = rng.uniform(0, TWO_PI, len(ramps)), np.ones(len(ramps))
+    for _ in range(iterations):
+        mask = np.angle(sum(w*np.exp(1j*(r + t)) for w, r, t in zip(weights, ramps, theta)))
+        overlap = np.array([np.mean(np.exp(1j*(mask - r))) for r in ramps])
+        theta, weights = np.angle(overlap), weights * np.abs(overlap).mean() / np.abs(overlap)
+    return mask
+
 # Sample the phase once at each beamlet center: each visible grid cell
-# represents one beamlet with a single, uniform phase color.
+# represents one beamlet with a single, uniform phase.
 cell_centers = (np.arange(GRID_SIZE) + .5) / GRID_SIZE - .5
 x, y = np.meshgrid(cell_centers, cell_centers)
-for k, (px, py) in enumerate(points):
-    # With the Fourier kernel exp[-i(kx*x + ky*y)], a positive phase
-    # slope maps to a positive image-plane displacement (no axis inversion).
-    dx, dy = np.array([px, py]) - .5
-    phase = 2*np.pi*8*(dx*x + dy*y)
-    cmap = LinearSegmentedColormap.from_list(f"phase_{k}", ["#FFFFFF",colors[k]])
-    phase_tile(.03+.115*k, .15, phase, rf"$\nu_{k+1}$", cmap=cmap, direction=(dx,dy))
-    if k < 4:
-        label(.132+.115*k,.25,"+",ha="center",fontsize=13)
-label(.31,.075,"Same beamlet aperture; arrows show increasing phase", ha="center", fontsize=9)
-arrow(.615,.735,.255)
-label(.675,.35,"Fourier\nlens",ha="center")
-output(.75,.115,True)
-label(.845,.008,r"$\overline{I}(x,y)=\sum_k I_k(x,y)$",ha="center",fontsize=11)
+# With the Fourier kernel exp[-i(kx*x + ky*y)], a positive phase
+# slope maps to a positive image-plane displacement (no axis inversion).
+ramps = [TWO_PI*8*((px - .5)*x + (py - .5)*y) for px, py in points]
+target_spots = [(px, py, c) for (px, py), c in zip(points, colors)]
+
+# Panel a
+label(0, 2.8, r"\textbf{a}", ha="left", fontsize=8)
+label(LEFT, 2.8, r"\textbf{Conventional SLM}", ha="left", fontsize=8)
+label(LEFT, 6.2, "One optical frequency", ha="left")
+label(LEFT + TILE/2, 9.2, subscript("ν", 0))
+phase_tile(LEFT, PHASE_TOP, hologram(ramps), blue)
+image_tile(LEFT, IMAGE_TOP, [(px, py, blue) for px, py in points])
+label(LEFT + TILE/2, BOTTOM_LABEL, r"Target \textit{I}(\textit{x}, \textit{y})")
+middle = (PHASE_TOP + TILE + IMAGE_TOP) / 2
+arrow(canvas, (LEFT + TILE/2, PHASE_TOP + TILE + 1.2), (LEFT + TILE/2, IMAGE_TOP - 1.2), ink, lw=.6, head=3.4)
+label(LEFT + TILE/2 + 1.6, middle + .9, "Fourier lens", ha="left")
+
+# Panel b
+b_left = LEFT + TILE + PANEL_GAP
+step = TILE + GAP
+label(b_left - 4, 2.8, r"\textbf{b}", ha="left", fontsize=8)
+label(b_left, 2.8, r"\textbf{RIPA-SLM}", ha="left", fontsize=8)
+label(b_left, 6.2, "Five optical frequencies, one beamlet aperture", ha="left")
+for k, ((px, py), ramp, c) in enumerate(zip(points, ramps, colors)):
+    left = b_left + step*k
+    center = left + TILE/2
+    label(center, 9.2, subscript("ν", k + 1))
+    phase_tile(left, PHASE_TOP, ramp, c, direction=(px - .5, py - .5))
+    image_tile(left, IMAGE_TOP, [(px, py, c)], displacement=(px, py))
+    label(center, BOTTOM_LABEL, subscript("I", k + 1))
+    arrow(canvas, (center, PHASE_TOP + TILE + 1.2), (center, IMAGE_TOP - 1.2), ink, lw=.6, head=3.4)
+    canvas.text(left + TILE + GAP/2, IMAGE_TOP + TILE/2, "=" if k == 4 else "+", fontsize=9,
+                color=ink, ha="center", va="center")
+label(b_left + step*4 + TILE/2 + 1.6, middle + .9, "Fourier lens", ha="left")
+
+# The sum: same target as panel a, with each spot labelled by its frequency.
+sum_left = b_left + step*5
+image_tile(sum_left, IMAGE_TOP, target_spots,
+           spot_labels=[(.09, .715, subscript("ν", 1)), (.09, .465, subscript("ν", 2)),
+                        (.25, .06, subscript("ν", 3)), (.50, .06, subscript("ν", 4)),
+                        (.75, .06, subscript("ν", 5))])
+label(sum_left + TILE/2, BOTTOM_LABEL, r"\textit{Ī} = ∑\textsubscript{\textit{k}} \textit{I}\textsubscript{\textit{k}}")
+
+# Legends share the free cell above the sum.
+bar = tile_axes(sum_left, PHASE_TOP + 3.0, height=1.8)
+bar.imshow(np.linspace(0, 1, 256)[None, :], cmap=phase_map(ink), aspect="auto", interpolation="none")
+label(sum_left + TILE/2, PHASE_TOP + 1.9, "Phase")
+label(sum_left, PHASE_TOP + 7.9, "0", ha="left")
+label(sum_left + TILE, PHASE_TOP + 7.9, "2π", ha="right")
+chip_gap = .3
+chip_width = (TILE - 4*chip_gap) / 5
+for k, c in enumerate(colors):
+    canvas.add_patch(Rectangle((sum_left + (chip_width + chip_gap)*k, PHASE_TOP + 13.2),
+                               chip_width, 1.8, facecolor=c, edgecolor="none"))
+label(sum_left + TILE/2, PHASE_TOP + 12.1, "Frequency")
+label(sum_left, PHASE_TOP + 17.9, subscript("ν", 1), ha="left")
+label(sum_left + TILE, PHASE_TOP + 17.9, subscript("ν", 5), ha="right")
+
+# Row headers
+for top, s in [(PHASE_TOP, "Phase profile"), (IMAGE_TOP, "Image plane")]:
+    canvas.text(1.4, top + TILE/2, s, color=ink, rotation=90, ha="center", va="center")
 
 out = Path("ripa_response_Nature_photonics/figs")
-fig.savefig(out / "intensity_pattern_concept.pdf", bbox_inches="tight", pad_inches=.025)
-preview = Path("review_materials/tmp_pdf/annotated_guidance")
-preview.mkdir(parents=True, exist_ok=True)
-fig.savefig(preview / "intensity_pattern_concept.png", dpi=160, bbox_inches="tight", pad_inches=.025)
+fig.savefig(out / "intensity_pattern_concept.pdf")
 plt.close(fig)

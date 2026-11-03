@@ -79,7 +79,7 @@ Line numbers refer to the supplied TeX sources, not manuscript page/line numberi
 
 | Draft figure | Origin | Status |
 | --- | --- | --- |
-| R1, intensity-pattern concept | `working/draw_intensity_pattern_concept.py` | Newly drafted schematic requested by the author; not measured or simulated data |
+| R1, intensity-pattern concept | `working/draw_intensity_pattern_concept.py` | Newly drafted schematic requested by the author; phase masks are computed, spot profiles are schematic, and no data are measured |
 | R2, dynamic operation | `vipa_paper/figs/fig4.pdf` | Existing figure, unchanged data; new explanatory caption |
 | R3, spatial characterization | `vipa_paper/figs/fig3.pdf` | Existing figure, unchanged data; new explanatory caption |
 | R4, static phase calibration | `vipa_paper/figs/fige2.pdf` | Existing figure, unchanged data; added at the author's request |
