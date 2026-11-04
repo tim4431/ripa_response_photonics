@@ -184,8 +184,6 @@
 
     \changes{Under typical operating conditions ($p\gg w_0,\ N\gg1$), the focal-plane intensity is \emph{grating-limited}: the peak width and spacing are governed by the pitch $p$, while the Gaussian envelope remains quasi-uniform across individual interference peaks. \review{Each optical tone thus forms a single spot in the focal plane, whose amplitude and phase follow directly those of the corresponding RF tone, so a target pattern is programmed without phase retrieval. The RIPA-SLM therefore offers as many control parameters as a conventional SLM with the same number of pixels, one complex amplitude per spot, but they act differently: because the spots carry different optical frequencies, they do not form a stationary interference pattern. Unlike a holographic SLM, the RIPA-SLM cannot reconstruct an arbitrary three-dimensional field. In exchange, the residual light of one spot adds to the other spots in intensity rather than in field amplitude, so a residual relative intensity $\epsilon$ perturbs a neighboring spot by $\epsilon$ rather than by up to $2\sqrt{\epsilon}$.}}
 
-    % @claude this is not the correct place to put the edition, you should recheck.
-
 
 
     \Needspace{8\baselineskip}
@@ -196,7 +194,7 @@
 
     \reply{We thank the referee for this comment. In the RIPA-SLM, a frame is the set of RF tones driving the EOM, and all channels are modulated in parallel by the same RF waveform. \textbf{The frame update time is therefore the same for one pixel as for all pixels}: it is set by the optical response of the RIPA, not by how many pixels change between frames.}
 
-    \reply{The manuscript already contains time-resolved sequences of frames. They are recorded with a scanning photodetector that reconstructs the full spatiotemporal intensity distribution with 2~ns and $5~\mu$m resolution (Methods, ``Time-domain (transient) characterization''; Extended Data Fig.~3\textbf{a},\textbf{b}):
+    \reply{The manuscript already contains time-resolved sequences of frames. They are recorded with a scanning photodetector that reconstructs the full spatiotemporal intensity distribution with 2~ns and $5~\mu$m resolution (Methods, ``Time-domain (transient) characterization''; Ext. Data Fig.~3\textbf{a},\textbf{b}):
         \begin{itemize}
             \item Fig.~4\textbf{c}: on--off switching of a single spot, with a 10\%--90\% transition of 44(1)~ns.
             \item Fig.~4\textbf{b}: random access across a four-site registry, with a new frame every 200~ns.
@@ -204,9 +202,7 @@
             \item Fig.~4\textbf{e}: a spot splitting into two, translating, and recombining.
         \end{itemize}}
 
-    % @claude Extended should be Ext.
-
-    \reply{We agree that these sequences are short and are shown as stacked line-cuts, which makes the frame rate harder to see than an animation would. We therefore add \textbf{Supplementary Video~1}, rendered from the scanning-photodetector data of Fig.~4\textbf{b},\textbf{d},\textbf{e} and Extended Data Fig.~3\textbf{c}, which plays back the measured frames at 2~ns resolution.}
+    \reply{We agree that these sequences are short and are shown as stacked line-cuts, which makes the frame rate harder to see than an animation would. We therefore add \textbf{Supplementary Video~1}, rendered from the scanning-photodetector data of Fig.~4\textbf{b},\textbf{d},\textbf{e} and Ext. Data Fig.~3\textbf{c}, which plays back the measured frames at 2~ns resolution.}
 
     \reply{We make the definition of the frame rate explicit in ``Dynamic Operation and Characterization of the RIPA-SLM'' (addition in \review{purple}):}
 
@@ -295,6 +291,10 @@
 
     \changes{The cascaded system generates a 2D $N_x\times N_y$ \review{($8\times9$ here, which sets the spatial resolution; see Methods)} phased array with a phase profile of $\varphi_{i,j}=i\times\varphi_x+j\times\varphi_y$.}
 
+    \reply{and make the relation explicit in Methods (``Electric field in the focal plane''), after the expression for the interference-feature waist $w_0^\prime$:}
+
+    \changes{\review{The field of view within one Brillouin zone, $L=f\lambda/p$, therefore contains $L/w_0^\prime=\pi\sqrt{(N^2-1)/6}\approx1.3N$ resolvable positions along each axis, independent of $f$ and $p$. The number of beamlets in the phased array thus sets the spatial resolution of the RIPA-SLM: an $N_x\times N_y$ array provides of order $N_x\times N_y$ independently addressable pixels.}}
+
     \reply{Regarding the challenges in realizing a larger phased array, we believe that \textbf{scaling the phased array size to $\bm{80\times80}$ and beyond is readily feasible} with customized optics and co-designed aspheric lenses (see response below). The $80\times80$ array size is a design choice rather than a fundamental limit. The proposed optical design and ray-tracing results are described in the Supplementary Information section ``Scaling RIPA to 80 \(\times\) 80.''}
 
     \reply{There are two principal constraints on scaling. First, optical loss and lens aberrations limit the number of beamlets that contribute effectively to the interference; we have a concrete plan to reduce both through an optimized optical design (Figure R6 below). Second, increasing the pixel count at a fixed per-site modulation bandwidth requires more aggregate modulation bandwidth. A single EOM module already provides $\sim10$~GHz of bandwidth, enough for a $100\times100$ display at 1~MHz per site, and the aggregate bandwidth can be increased further with ultra-wideband modulators~\cite{eospace_uwb} or stacked EOM modules, including integrated implementations.}
@@ -317,7 +317,7 @@
         \footnote{For $N$ tones of modulation depth $\beta$, each addressed spot carries power $\propto\beta^2$, so the modulation efficiency, i.e., the fraction of light in the addressed spots, scales as $\eta\propto N\beta^2$. Each third-order product ($\nu_1+\nu_2-\nu_3$) carries power $\propto\beta^6$, and of order $N^2$ products land on a given site, since choosing $\nu_a$ and $\nu_b$ fixes $\nu_c$. With randomized tone phases, these products add in power, and the ghost-to-spot ratio (1/SNR) scales as $N^2\beta^6/\beta^2=N^2\beta^4\propto\eta^2$, independent of $N$, number of tones.}
         Therefore, at fixed efficiency, the intermodulation background is independent of the array size.
 
-        We add the above analysis to the Supplementary Information.}
+        We add the above analysis to the Supplementary Information (``Intermodulation background of the multi-tone drive''), together with a numerical check of the scaling.}
 
 
 
@@ -390,7 +390,7 @@
         \end{minipage}
     \end{center}
 
-    \reply{We have added this figure to the Supplementary Information.}
+    \reply{We have added this figure, together with the background model above, to the Supplementary Information (``Anisotropic crosstalk scaling'').}
 
 
 
@@ -442,7 +442,7 @@
 
     \reply{We thank the referee for pointing out that the role of the LCoS-SLM needs clarification. \textbf{We employ the SLM to provide a static (time-invariant) phase compensation; it therefore does not limit the performance or response speed of the RIPA-SLM.} Furthermore, at 780~nm, the 3~GHz operating band corresponds to a wavelength span of only approximately 6~pm, far smaller than the hundreds-of-nanometres optical operating ranges of broadband LCoS devices~\cite{meadowlarkEseriesdatasheet}. Maintaining the calibrated correction across this narrow band is therefore straightforward, as confirmed by the intensity and waist uniformity data across all addressed sites, which span the full operating band (Fig.~3\textbf{f}--\textbf{h}). Once calibrated, the mask remains fixed during operation. The rapid modulation is encoded in the RF waveform driving the EOM, so \textbf{the liquid-crystal switching time does not set the measured 44~ns optical response}.}
 
-    \reply{We use an \textbf{8-bit Meadowlark E-Series SLM} and have not observed digitization-related degradation in the generated patterns. A useful feature of the RIPA geometry is that the beamlets are already spatially separated at the correction plane. We therefore need only \textbf{one constant phase per square patch}, as shown in Extended Data Fig.~2. The finite 8-bit resolution then only sets the precision of each calibrated phase offset.}
+    \reply{We use an \textbf{8-bit Meadowlark E-Series SLM} and have not observed digitization-related degradation in the generated patterns. A useful feature of the RIPA geometry is that the beamlets are already spatially separated at the correction plane. We therefore need only \textbf{one constant phase per square patch}, as shown in Ext. Data Fig.~2. The finite 8-bit resolution then only sets the precision of each calibrated phase offset.}
 
     \reply{We clarify this where the LCoS-SLM is first mentioned in the main text (``Cascaded-RIPA Modulator Characterization''; addition in \review{purple}):}
 
@@ -481,7 +481,7 @@
 
     \beginreferee \point{How efficient is the SLM? What is the overall loss of the system? Is this tenable for a non-lab based application?}
 
-    \reply{We thank the referee for pointing out that the optical efficiency should be stated more prominently. The measured efficiency reported in Extended Data Table 1 is \textbf{3.7(1)\%}, comprising the first RIPA, the inter-stage relay, the second RIPA, and the LCoS correction and imaging optics:}
+    \reply{We thank the referee for pointing out that the optical efficiency should be stated more prominently. The measured efficiency reported in Ext. Data Table 1 is \textbf{3.7(1)\%}, comprising the first RIPA, the inter-stage relay, the second RIPA, and the LCoS correction and imaging optics:}
 
     \reply{
         \[
@@ -513,13 +513,13 @@
         \end{minipage}
     \end{center}
 
-    \reply{To quantify how far the present device is from its optimum, and what performance the upgraded design can reach, we calculate the single-stage power efficiency and the interference-linewidth broadening as functions of the out-coupling fraction (Extended Data Fig.~5, reproduced below as Figure R7). \textbf{The present operating points (black crosses) lie on the steeply rising part of the efficiency curves}, far below the efficiency attainable at larger out-coupling. With the low internal loss (estimated 1\% per round trip) of the proposed design, one can recover \textbf{more than 75\% of the optical power in a single RIPA stage with less than 20\% linewidth broadening} (stars in Figure R7). The calculation identifies an operating range where most of the light is out-coupled while the interference feature remains close to its diffraction-limited width. Moreover, this tradeoff applies to the simplest case, a uniform out-coupling coating. With a spatially varying out-coupling ratio, $\kappa_j=1/(N-j)$ for the $j$-th of $N$ beamlets ($j=0,\dots,N-1$), every out-coupled beamlet carries the same power. In the absence of internal loss, such a design uses 100\% of the optical power while retaining the diffraction-limited linewidth of a uniform phased array.}
+    \reply{To quantify how far the present device is from its optimum, and what performance the upgraded design can reach, we calculate the single-stage power efficiency and the interference-linewidth broadening as functions of the out-coupling fraction (Ext. Data Fig.~5, reproduced below as Figure R7). \textbf{The present operating points (black crosses) lie on the steeply rising part of the efficiency curves}, far below the efficiency attainable at larger out-coupling. With the low internal loss (estimated 1\% per round trip) of the proposed design, one can recover \textbf{more than 75\% of the optical power in a single RIPA stage with less than 20\% linewidth broadening} (stars in Figure R7). The calculation identifies an operating range where most of the light is out-coupled while the interference feature remains close to its diffraction-limited width. Moreover, this tradeoff applies to the simplest case, a uniform out-coupling coating. With a spatially varying out-coupling ratio, $\kappa_j=1/(N-j)$ for the $j$-th of $N$ beamlets ($j=0,\dots,N-1$), every out-coupled beamlet carries the same power. In the absence of internal loss, such a design uses 100\% of the optical power while retaining the diffraction-limited linewidth of a uniform phased array.}
 
 
     \begin{center}
         \begin{minipage}{160mm}\centering
             \includegraphics[width=160mm]{figs/existing_efficiency_tradeoff_star.pdf}
-            \par\raggedright \textbf{Figure R7. Power efficiency and linewidth versus out-coupling fraction.} Reproduced from Extended Data Fig.~5. Calculated single-stage efficiency $\eta$ (red, right axis) and linewidth broadening factor $R_w$ (blue, left axis) are plotted against the power out-coupling ratio $\kappa$ for the first RIPA (left), second RIPA (center), and a single stage of the proposed $80\times80$ device (right). Dashed lines and black crosses in the first two panels mark the current operating points. The right panel shows the favorable efficiency--linewidth tradeoff predicted for the proposed low-loss stage; stars mark the operating point $\kappa=3.5\%$, with $\eta\approx76\%$ and $R_w\approx1.19$.
+            \par\raggedright \textbf{Figure R7. Power efficiency and linewidth versus out-coupling fraction.} Reproduced from Ext. Data Fig.~5. Calculated single-stage efficiency $\eta$ (red, right axis) and linewidth broadening factor $R_w$ (blue, left axis) are plotted against the power out-coupling ratio $\kappa$ for the first RIPA (left), second RIPA (center), and a single stage of the proposed $80\times80$ device (right). Dashed lines and black crosses in the first two panels mark the current operating points. The right panel shows the favorable efficiency--linewidth tradeoff predicted for the proposed low-loss stage; stars mark the operating point $\kappa=3.5\%$, with $\eta\approx76\%$ and $R_w\approx1.19$.
         \end{minipage}
     \end{center}
 
@@ -537,7 +537,7 @@
     \reply{We add one sentence at the end of ``Cascaded-RIPA Modulator Characterization,'' after the uniformity results in Fig.~3\textbf{f}--\textbf{h} (addition in \review{purple}):}
 
     \gdef\paraEfficiencyRevision{
-        \changes{Uniformity maps (Fig.~3\textbf{f}--\textbf{h}) confirm a peak intensity standard deviation of $2.6\%$ that could be further suppressed by finer control of RF signal amplitudes, while beam waist variations ($3.1\%$ in $x$, $1.9\%$ in $y$) remain below the camera pixel size. \review{The measured optical efficiency of the cascaded system is 3.7(1)\% (Extended Data Table~1), a limitation of this unoptimized prototype; the loss budget and the route to higher efficiency are detailed in Methods.}}
+        \changes{Uniformity maps (Fig.~3\textbf{f}--\textbf{h}) confirm a peak intensity standard deviation of $2.6\%$ that could be further suppressed by finer control of RF signal amplitudes, while beam waist variations ($3.1\%$ in $x$, $1.9\%$ in $y$) remain below the camera pixel size. \review{The measured optical efficiency of the cascaded system is 3.7(1)\% (Ext. Data Table~1), a limitation of this unoptimized prototype; the loss budget and the route to higher efficiency are detailed in Methods.}}
     }
 
     \paraEfficiencyRevision
@@ -573,7 +573,7 @@
 
     \beginreferee \point{Acknowledge the 3.7\% system efficiency limitation more prominently in the main text while clearly stating the scaling pathway}
 
-    \reply{We thank the referee for this suggestion. We now state the measured 3.7(1)\% efficiency, so far reported only in Methods and Extended Data Table~1, alongside the main results, together with a pointer to the loss budget and the route to higher efficiency in Methods, as reproduced below.}
+    \reply{We thank the referee for this suggestion. We now state the measured 3.7(1)\% efficiency, so far reported only in Methods and Ext. Data Table~1, alongside the main results, together with a pointer to the loss budget and the route to higher efficiency in Methods, as reproduced below.}
 
     \paraEfficiencyRevision
 
@@ -644,25 +644,28 @@
             \toprule
             \textbf{Section}                                         & \textbf{Change}                                                                                            & \textbf{Addresses}                                                    & \textbf{Page, line} \\
             \midrule
-            Introduction                                             & Table~1 cited where the speed is compared with that of existing devices                                    & R3, comparison beyond speed; R4, comparison table                     & \notdone{TBD}       \\
-            Main text (new table)                                    & Comparison of the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs (Table R1)                               & R3, SLM terminology and comparison beyond speed; R4, comparison table & \notdone{TBD}       \\
-            Principle of Operation                                   & One sentence contrasting the RIPA-SLM with a conventional SLM                                              & R3, SLM terminology                                                   & \notdone{TBD}       \\
-            Cascaded-RIPA Modulator Characterization                 & Array size ($8\times9$) stated, which sets the spatial resolution                                          & R3, spatial resolution                                                & \notdone{TBD}       \\
-                                                                     & Static LCoS mask does not limit the speed                                                                  & R3, LCoS role                                                         & \notdone{TBD}       \\
-                                                                     & Origin of the higher background of the eleven-spot pattern (Fig.~3c)                                       & R3, SNR and background                                                & \notdone{TBD}       \\
-                                                                     & Carrier-leakage crosstalk floor, its suppression, and implications for atomic qubits                       & R4, carrier leakage                                                   & \notdone{TBD}       \\
-                                                                     & Measured 3.7(1)\% efficiency stated, with a pointer to the loss budget                                     & R3, efficiency; R4, efficiency                                        & \notdone{TBD}       \\
-            Dynamic Operation and Characterization of the RIPA-SLM   & Frame rate defined; pointer to Supplementary Video~1                                                       & R3, frame rate                                                        & \notdone{TBD}       \\
-            Outlook                                                  & Table~1 cited; present pixel count and efficiency linked to the scaling route                              & R3, comparison beyond speed; R4, comparison table                     & \notdone{TBD}       \\
-                                                                     & Lens-free folded geometry with a $10~\mathrm{cm}\times10~\mathrm{cm}$ footprint                            & R3, practicality                                                      & \notdone{TBD}       \\
-            Methods, Electric field in the focal plane               & Direct RF-to-spot mapping; no arbitrary three-dimensional field; crosstalk between spots adds in intensity & R3, phase and holography                                              & \notdone{TBD}       \\
-            Methods, Footprint scaling                               & ``In the near term'' replaced by the fabrication route (no new process) and development status             & R4, timeline                                                          & \notdone{TBD}       \\
-            Methods, Tradeoff between power efficiency and linewidth & Single-stage efficiency corrected from $>80\%$ to $>75\%$                                                  & Consistency (R3, efficiency)                                          & \notdone{TBD}       \\
+            Introduction                                             & Table~1 cited where the speed is compared with that of existing devices                                    & R3, comparison beyond speed; R4, comparison table                     & p.~2, l.~77--78       \\
+            Main text (new table)                                    & Comparison of the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs (Table R1)                               & R3, SLM terminology and comparison beyond speed; R4, comparison table & p.~4 (Table~1)       \\
+            Principle of Operation                                   & One sentence contrasting the RIPA-SLM with a conventional SLM                                              & R3, SLM terminology                                                   & p.~3, l.~182--186       \\
+            Cascaded-RIPA Modulator Characterization                 & Array size ($8\times9$) stated, which sets the spatial resolution                                          & R3, spatial resolution                                                & p.~4, l.~248--248       \\
+                                                                     & Static LCoS mask does not limit the speed                                                                  & R3, LCoS role                                                         & p.~5, l.~255--257       \\
+                                                                     & Origin of the higher background of the eleven-spot pattern (Fig.~3c)                                       & R3, SNR and background                                                & p.~5, l.~277--282       \\
+                                                                     & Carrier-leakage crosstalk floor, its suppression, and implications for atomic qubits                       & R4, carrier leakage                                                   & p.~5, l.~317--321       \\
+                                                                     & Measured 3.7(1)\% efficiency stated, with a pointer to the loss budget                                     & R3, efficiency; R4, efficiency                                        & p.~6, l.~333--336       \\
+            Dynamic Operation and Characterization of the RIPA-SLM   & Frame rate defined; pointer to Supplementary Video~1                                                       & R3, frame rate                                                        & p.~6, l.~351--357       \\
+            Outlook                                                  & Table~1 cited; present pixel count and efficiency linked to the scaling route                              & R3, comparison beyond speed; R4, comparison table                     & p.~8, l.~427--429       \\
+                                                                     & Lens-free folded geometry with a $10~\mathrm{cm}\times10~\mathrm{cm}$ footprint                            & R3, practicality                                                      & p.~8, l.~436--438       \\
+            Methods, Electric field in the focal plane               & Number of resolvable positions $\approx1.3N$ per axis; beamlet count sets the spatial resolution          & R3, spatial resolution                                                &p.~18, l.~1114--1119       \\
+                                                         & Direct RF-to-spot mapping; no arbitrary three-dimensional field; crosstalk between spots adds in intensity & R3, phase and holography                                              & p.~18--19, l.~1127--1140       \\
+            Methods, Footprint scaling                               & ``In the near term'' replaced by the fabrication route (no new process) and development status             & R4, timeline                                                          & p.~20, l.~1281--1290       \\
+            Methods, Tradeoff between power efficiency and linewidth & Single-stage efficiency corrected from $>80\%$ to $>75\%$                                                  & Consistency (R3, efficiency)                                          & p.~21, l.~1314--1316       \\
+            Ext. Data Table~1                                        & Label moved after the caption so that cross-references resolve                                             & Consistency                                                           & p.~20       \\
+            Supplementary Information                                & Single-spot crosstalk images and multi-spot background model; intermodulation section; RF tone synthesis; Supplementary Video~1 description; $0.4\,\mathrm{FSR}_2$ subscript corrected & R3, SNR and background; R3, stability; R3, frame rate & --                  \\
             \bottomrule
         \end{tabularx}
     \end{center}
 
-    \textcolor{purple}{For internal reference (later delete): fill in page and line numbers once the manuscript edits are final, and add a row for any further change (e.g., the title). If Reviewer 4 also wants the previous round's changes, add them from the review marks in main.tex.}
+    \textcolor{purple}{For internal reference (later delete): page and line numbers were read from the line-numbered build of main.tex on 2026-11-03 and must be re-checked once the manuscript edits are final; add a row for any further change (e.g., the title). If Reviewer 4 also wants the previous round's changes, take them from the git history of main.tex (the previous round's marks were removed on 2026-11-03).}
 
 
     \newpage

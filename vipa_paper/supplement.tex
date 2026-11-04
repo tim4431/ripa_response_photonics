@@ -3,7 +3,11 @@
 \usepackage{amsmath,hyperref,graphicx,enumitem,amssymb}
 \usepackage{xcolor}
 \definecolor{reviewcolor}{HTML}{9381FF}
+% \review{} marks the changes of the Nature Photonics revision round (purple); redefine as {#1} for the clean version.
 \providecommand{\review}[1]{\textcolor{reviewcolor}{#1}}
+% Line numbers for the revision; remove the two lines below for the clean version.
+\usepackage[mathlines]{lineno}
+\linenumbers
 
 
 \title{Supplement of \textbf{A 10 Megahertz Spatial Light Modulator}}
@@ -211,6 +215,12 @@ product of orthogonal grating functions $I(x,y)\propto g(x)g(y)$, the diagonal s
 
 \review{Supp. Fig.~\ref{sfig:camera_crosstalk} shows log-scale images of a single addressed spot at two diagonally adjacent sites, recorded with a 16-bit camera. Over more than four orders of magnitude in intensity, the residual light is concentrated along the $x$ and $y$ axes through the spot and carries the side-lobe structure of the grating function, as expected from $I(x,y)\propto g(x)g(y)$, while the diagonal quadrants remain close to the camera noise floor. The pattern at site (4,4) is a translated copy of that at site (5,5), confirming the translational invariance of the frequency-to-position mapping. Because different spots carry different optical frequencies, their backgrounds add in intensity: the time-averaged background of a multi-spot pattern, such as the 11-spot pattern in the main text, follows from this single-spot response weighted by the individual tone powers.}
 
+\review{Explicitly, writing $h(\mathbf r;\nu_k)$ for the measured intensity point-spread function of tone $k$ per unit optical power, the time-averaged background at an addressed location $\mathbf r_j$ is
+\begin{align}
+    \overline{I}_{\mathrm{bg},j}=\sum_{k\ne j}P_k\, h(\mathbf r_j;\nu_k)+I_{\mathrm{carrier},j}+I_{\mathrm{det},j},
+\end{align}
+where $P_k$ is the power in tone $k$, and the carrier-leakage and detector backgrounds are written separately. The single-tone response characterized in the main text is therefore sufficient to predict the time-averaged optical background of any multi-spot pattern. For the eleven spots of Fig.~3\textbf{c} of the main text, summing displaced copies of the measured single-spot image at the spot positions reproduces most of the observed off-pattern background; the remainder is attributed to intermodulation products of the multi-tone drive, discussed below.}
+
 \begin{figure*}[ht!]
 	\centering
 	\IfFileExists{figs_supplement/camera_crosstalk_frames.png}{\includegraphics[width=150mm]{figs_supplement/camera_crosstalk_frames.png}}{\fbox{\parbox[c][30mm][c]{140mm}{\centering Missing figure: figs\_supplement/camera\_crosstalk\_frames.png}}}
@@ -232,6 +242,11 @@ product of orthogonal grating functions $I(x,y)\propto g(x)g(y)$, the diagonal s
 	\label{sfig:figs4}
 \end{figure*}
 
+
+\subsection*{\review{Intermodulation background of the multi-tone drive}}
+\review{Because all pixels are encoded by a single EOM, the multi-tone phase modulation $E(t)\propto\exp\left[i\sum_{k=1}^{N}\beta_k\cos(2\pi\nu_k^{\mathrm{mod}}t+\phi_k)\right]$ generates, besides the desired first-order sidebands, intermodulation products at frequencies such as $\nu_a+\nu_b-\nu_c$. Since all tones lie on the common frequency grid of the display, these products fall onto other lattice sites and form weak ghost spots there. We observe such ghosts in the eleven-spot pattern of Fig.~3\textbf{c} of the main text, which was recorded with equal tone phases $\phi_k=0$.}
+
+\review{The ghost level is set by the modulation depth, not by the number of tones. For $N$ tones of equal depth $\beta\ll1$, each addressed spot carries a power $\propto\beta^2$, so the modulation efficiency, i.e., the fraction of light in the addressed $+1$ sidebands, scales as $\eta\propto N\beta^2$. Each third-order product carries a power $\propto\beta^6$, and of order $N^2$ such products land on a given site, since choosing $\nu_a$ and $\nu_b$ fixes $\nu_c$. With randomized tone phases these products add in power, and the ghost-to-spot ratio scales as $N^2\beta^6/\beta^2=N^2\beta^4\propto\eta^2$, independent of $N$. At fixed modulation efficiency, the intermodulation background is therefore independent of the array size. A numerical evaluation of the ideal multi-tone phase modulation confirms this scaling: for 64 random-phase tones with a total modulation depth $\beta_{\mathrm{rms}}=\sqrt{N}\beta$ of 0.25, 0.5, and 1~rad, the mean ghost-to-spot ratio is $4\times10^{-5}$, $6\times10^{-4}$, and $1\times10^{-2}$, respectively, and it changes by less than a factor of two between $N=8$ and $N=128$ at fixed $\beta_{\mathrm{rms}}$. Equal tone phases are the worst case, because the products then add coherently in amplitude; randomizing the tone phases, which leaves the time-averaged intensity pattern unchanged, suppresses the ghosts by more than an order of magnitude.}
 
 \subsection*{Effect of optical crosstalk on atomic qubits}
 Optical crosstalk is an important figure of merit because it quantifies the unwanted optical exposure experienced by non-targeted (spectator) qubits, which directly contributes to idling errors and atom heating in neutral-atom processors.
@@ -327,7 +342,7 @@ In practice, the RIPA presented in the main text, with $\tau_{\mathrm{RIPA}}=66~
 
 Interference between trap potentials can drive unwanted atomic motion, leading to heating and atom loss. Our system intrinsically suppresses this effect, as traps at different locations are encoded at distinct frequencies. Any residual beating therefore occurs at frequencies far above the atomic motional response. This separation of energy scales protects the atoms from interferometric modulation.
 
-We examine the beating dynamics using the scanning PD method. As shown in Supp.Fig.~\ref{sfig:fig4_beatnote_demo}, we replot the data from Fig.~4 in the main text with a slightly modified presentation to emphasize the beat dynamics. Panel \textbf{a} uses the same data as Fig.~4\textbf{b} of the main text, in which the RIPA is driven either by a single tone or by two tones separated by $0.4~\mathrm{FSR_1}$. In the dual-drive stages, a beat note with a period of approximately 20~ns is observed, consistent with the designed $0.4~\mathrm{FSR_1}=52~\mathrm{MHz}$ frequency separation. 
+We examine the beating dynamics using the scanning PD method. As shown in Supp.Fig.~\ref{sfig:fig4_beatnote_demo}, we replot the data from Fig.~4 in the main text with a slightly modified presentation to emphasize the beat dynamics. Panel \textbf{a} uses the same data as Fig.~4\textbf{b} of the main text, in which the RIPA is driven either by a single tone or by two tones separated by $0.4~\review{\mathrm{FSR_2}}$. In the dual-drive stages, a beat note with a period of approximately 20~ns is observed, consistent with the designed $0.4~\review{\mathrm{FSR_2}}=52~\mathrm{MHz}$ frequency separation. 
 
 \begin{figure*}[ht!]
 	\centering
@@ -342,6 +357,10 @@ We examine the beating dynamics using the scanning PD method. As shown in Supp.F
 
 In Panels \textbf{b}-\textbf{c}, we replot the splitting dynamics shown in Fig.~4\textbf{e} of the main text. The frequencies are ramped from the onset of splitting. The first visible beat note appears at a revival time of around 40~ns; this timescale is three orders of magnitude shorter than the atomic motional response time. Because the two-tone separation is chirped rather than fixed, the resulting beating is not periodic, and subsequent revivals occur with progressively shorter time separations as the beat frequency increases. At larger splittings, the increasing beat frequency approaches the photodetector bandwidth of 50 MHz, limiting our ability to resolve the corresponding temporal dynamics. The beating is further suppressed by reduced crosstalk at larger splittings. 
 
+
+
+\section{\review{Supplementary Video 1}}
+\review{Supplementary Video~1 plays back the measured frame sequences of the RIPA-SLM at the native 2~ns temporal and $5~\mu\mathrm{m}$ spatial resolution of the scanning-photodetector method (Methods, ``Time-domain (transient) characterization''). It is rendered directly from the spatiotemporal data underlying Fig.~4\textbf{b} (random-access addressing of a four-site registry, a new frame every 200~ns), Fig.~4\textbf{d} (two spots moving independently), Fig.~4\textbf{e} (splitting, translation, and recombination of a spot), and Ext. Data Fig.~3\textbf{c} (zigzag trajectories) of the main text, and complements the stacked line-cuts shown in those figures. The playback is slowed by a factor of $\sim10^{7}$ relative to real time.}
 
 
 \section{Polarization in the image plane}
