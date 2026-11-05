@@ -59,7 +59,8 @@ Last synced commit of the letter: `61b3852` (letter state on 2026-11-03), ported
 
 ## Open items (not done here)
 
-- Fill the "Page, line" column of Table R2 in the letter from the line-numbered PDFs once the text is final.
-- Produce Supplementary Video 1.
+- Table R2 "Page, line" column validated on 2026-11-04 against the line-numbered main.pdf (23 pages; script `scratchpad/validate_lines.py` plus a visual check of page 20). Re-validate after any further edit of main.tex: rebuild, `pdftotext -layout main.pdf`, and read the margin numbers around each `\review{}` passage (inline math shifts the numbers in the text dump, so check those lines in the rendered PDF).
+- Supplementary Video 1 has been rendered (`D:\Codes\vipa_exp1\exp\250812_scan_pd\movies\SupplementaryVideo1.mp4`, four parts: pulsing Fig. 4c, random access Fig. 4b, sweeping Fig. 4d, split/merge Fig. 4e; 2 ns per movie frame, 25 fps). A `_paperstyle` render with 8 ns per frame also exists; the SI text states 2 ns per frame, so adjust if the other render is submitted. The file still has to be added to the submission package.
+- Supplement figures were reordered on 2026-11-04 so that every figure environment follows the paragraph that first cites it (placement `[!htbp]`); re-check after further edits.
 - Title wording (R3.2) undecided.
 - `Tim_basler` bib entry missing.
