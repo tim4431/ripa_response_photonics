@@ -206,6 +206,22 @@ The linear approximation $A(\beta^2)\approx\frac{\beta^2}{4}$ holds approximatel
 The measured $A(\beta^2)$ is shown in Supp. Fig.~\ref{sfig:figs3}b. The non-zero y-intercept at $\beta^2=0$ is attributed to carrier leakage through the second-order filter (estimated suppression factor $\sim 50$).
 
 
+\section{\review{Pattern formation: comparison with a conventional SLM}}
+
+\review{Supp. Fig.~\ref{sfig:pattern_concept} contrasts the way a conventional SLM and the RIPA-SLM produce the same target intensity pattern. A conventional LCoS-SLM modulates a single optical frequency: all pixels share a common wavefront, so their fields interfere in every plane after the modulator, and a computed phase mask shapes that field into the target pattern. The RIPA-SLM instead superposes phased arrays in different optical frequency bins. Each injected tone $\nu_k$ acquires its own phase step $(\varphi_{x,k},\varphi_{y,k})$ over the RIPA round trips and therefore focuses to a single spot at the mapped position $(x_k,y_k)$. Because fields at different optical frequencies do not form a stationary interference pattern, the image-plane intensity is the sum of the single-tone intensities, $I=\sum_k I_k$, and the amplitude and phase of each RF tone map directly onto the brightness and position of one spot without any phase retrieval. The resulting differences in capability between the two devices are discussed in Methods, ``Comparison to other devices''.}
+
+\begin{figure*}[!htbp]
+	\centering
+	\includegraphics[width=160mm]{figs_supplement/intensity_pattern_concept.pdf}
+	\caption{\review{
+	    \textbf{Two approaches to programmable intensity patterns}.
+	    \textbf{a,} A conventional SLM shapes the phase and/or amplitude of an optical field to produce a five-spot target intensity pattern.
+	    \textbf{b,} In the RIPA-SLM, five optical frequencies share the same beamlet aperture but acquire different phase gradients. Each frequency forms one spot at its mapped position. Colors distinguish frequency bins schematically, and the shading within each tile represents wrapped phase, from white (0) to full color ($2\pi$). Arrows point toward increasing phase and along the corresponding spot displacement from the image-plane center (cross).
+	}}
+	\label{sfig:pattern_concept}
+\end{figure*}
+
+
 \section{Optical crosstalk}
 
 \subsection*{Anisotropic crosstalk scaling}
@@ -428,7 +444,7 @@ We can combine multiple individually modulated wavelengths (potentially from mul
 As an experimental validation, during the early alignment and testing stages, we scanned the laser frequency by $\sim 10~\text{GHz}\approx 3~\text{FSR}_1$ and observed a uniform and translationally invariant diffraction pattern across this frequency span. As an extreme demonstration of multi-FSR operation, we have also obtained high-quality interference patterns using our $785~\text{nm}$ path-length locking laser after removing the dichroic filter. 
 
 
-\section{Scaling RIPA to $80\times 80$}
+\section{Scaling the RIPA to $80\times 80$}
 We believe that scaling the phased array size to $80\times 80$ is feasible with customized optics and co-designed aspheric lenses, and we have a concrete plan to reduce the impact of lens aberration through an optimized optical design. For example, we interchange the order of the two RIPAs so that the first one, which creates a 1D array, has a longer round-trip length and incorporates lens pairs within the round trip. Several technical upgrades compared to the design described in the main text are:
 \begin{itemize}
     \item[\textbf{A},] We use the 4f lens pair in a retro-reflecting configuration to replace the 8f lens pair, to eliminate the potential imbalanced magnification ($M\neq 1$), which is detrimental to alignment.
@@ -464,7 +480,7 @@ As shown in Supp.Fig.~\ref{sfig:lens_free_demo}, we propose to fold the long rou
 \end{figure*}
 
 
-The lens-free design does not use the 8f lens pair to extend the path length; instead, it uses purely micromirror array guides to do so. It is therefore not subject to lens aberrations as the system scales up, and the input can be systematically aligned. It is worth noting that this design requires more reflections on the micro-mirror array (MMA); however, the coating performance indicates that at the $80\times80$ scale, the loss in this form is lower than that of the transmitted optics approach using a MLA. The above discussion is also available in the Supplementary Information. 
+The lens-free design does not use the 8f lens pair to extend the path length; instead, it uses purely micromirror array guides to do so. It is therefore not subject to lens aberrations as the system scales up, and the input can be systematically aligned. It is worth noting that this design requires more reflections on the micromirror array (MMA); however, the coating performance indicates that at the $80\times80$ scale, the loss in this form is lower than that of the transmitted optics approach using a MLA. The above discussion is also available in the Supplementary Information. 
 
 To conclude, we have a concrete plan to further scale the resolution of this device up to $80\times 80$, which is sufficient for most neutral atom array applications. We have also proposed a lens-free design that will further reduce its footprint and, in principle, eliminate the aberration-dominated scaling limit.
 

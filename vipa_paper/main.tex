@@ -172,7 +172,7 @@ Existing local addressing solutions offer either high pixel count or high frame 
 Combining a DMD and an SLM has recently demonstrated large-scale 2D modulation at frame rates up to 43~kHz~\cite{zhang2024scaled}, which alleviates challenges in local gates, but is insufficient for independent atom transport.
 Crossed acousto-optic deflectors (AODs) provide microsecond-level switching and beam steering, yet intrinsically generate either a single spot, or a grid of spots (an outer product of one-dimensional patterns)~\cite{brown2019gray,bluvstein2022quantum}, limiting independent addressing capabilities.
 % Furthermore, AOD response times are also limited and thus hindering rapid dynamical control~\cite{dickson1972optical,manetsch2025tweezer,zhang2025leveragingerasureerrorslogical}.
-Recent approaches based on integrated electro-optics deliver impressive bandwidth~\cite{panuski2022full,Menssen2023Scalable,zhao2025integrated}, but have yet to be demonstrated at scale. \review{Ext. Data Table~\ref{tab:comparison} compares these approaches in pixel count, response time, optical efficiency, and pattern geometry.}
+Recent approaches based on integrated electro-optics deliver impressive bandwidth~\cite{panuski2022full,Menssen2023Scalable,zhao2025integrated}, but have yet to be demonstrated at scale. \review{Ext. Data Fig.~\ref{efig:fige7} and Ext. Data Table~\ref{tab:comparison} compare these approaches in pixel count, response time, optical efficiency, and pattern geometry.}
 
 
 We introduce a high-bandwidth spatial light modulator that fundamentally departs from these conventional approaches.
@@ -251,7 +251,7 @@ We instead combat this divergence by introducing in-loop 4F relay systems whose 
 
 
 % [fig1c, Optical multiplexing]
-By simultaneously injecting multiple optical tones at frequencies $\{\nu_k\}$ into the cascaded RIPAs, the output forms a sum of phased arrays with different characteristic phases $\{(\varphi_{x,k},\varphi_{y,k})\}$; the focused pattern thus simultaneously addresses multiple locations $\{(x_k,y_k)\}$ in the image plane.
+By simultaneously injecting multiple optical tones at frequencies $\{\nu_k\}$ into the cascaded RIPAs, the output forms a sum of phased arrays with different characteristic phase \review{steps} $\{(\varphi_{x,k},\varphi_{y,k})\}$; the focused pattern thus simultaneously addresses multiple locations $\{(x_k,y_k)\}$ in the image plane.
 Generating these tones via a high-bandwidth electro-optic modulator with subsequent spectral filtering~\cite{Li2025Filter} (see Methods) allows independent amplitude control to produce arbitrary intensity patterns (Fig.~\ref{fig:fig1}\textbf{c}).
 % [Nature Photonics revision, Reviewer 3: SLM terminology; the phase/holography discussion is in Methods, ``Electric field in the focal plane'']
 \review{Unlike a conventional SLM, which shapes the spatial phase or amplitude of a common incident wavefront, the RIPA-SLM forms an intensity pattern from spots at distinct optical frequencies, each set by the frequency and amplitude of one RF tone (see Methods).}
@@ -582,14 +582,26 @@ The source code for simulations and performing experiments are available from th
     \label{efig:fige6}
 \end{figure*}
 
-% [Ext. Data Table 1: device comparison, added in the Nature Photonics revision (Reviewer 3 and Reviewer 4)]
-\begin{table*}[htbp!]
-    \caption{\review{\textbf{Comparison of local optical addressing approaches.}
-            Top: schematic of actuation, phase profile, and output pattern for each approach. Bottom: representative metrics for named devices and demonstrations; see the footnotes for definitions.}}
-    \label{tab:comparison}
+% [Ext. Data Fig. 7: device comparison schematic, added in the Nature Photonics revision (Reviewer 3 and Reviewer 4); split out of the comparison table on 2026-11-08]
+\begin{figure*}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{figs/device_comparison.pdf}
-    \par\vspace{4pt}
+    \caption{\review{
+            \textbf{Schematic comparison of local optical addressing approaches.}
+            For each device the focal-plane pattern is the Fourier transform of the complex optical field at its output aperture.
+            \textbf{Top row}, an LCoS-SLM or a DMD produces arbitrary intensity patterns by engineering a spatial phase and/or amplitude distribution across a common wavefront: every pixel modulates part of that wavefront. Rewriting the phase (amplitude) profile means reorienting liquid crystals or tilting MEMS mirrors, which limits the response time to $\sim1$~ms.
+            \textbf{Middle row}, crossed AODs deflect the light with a travelling acoustic grating, one deflector per axis. The beam passes through both in series, restricting the reachable patterns to the outer product of two one-dimensional patterns. The response time, $\sim1~\mu$s, is the time a phonon takes to cross the optical aperture.
+            \textbf{Bottom row}, the RIPA-SLM is driven by a multi-tone RF waveform and forms spots by superposing phased arrays in different optical frequency bins (color coded). At each frequency the beamlets carry a particular phase gradient (tiles) and interfere to form one spot (of matching color). Here the actuator is the propagation of the light itself: the response time, 44(1)~ns, is set by the time a photon spends in the RIPA round trips.
+            Representative metrics for the three approaches are listed in Ext. Data Table~\ref{tab:comparison}.}}
+    \label{efig:fige7}
+\end{figure*}
+
+% [Ext. Data Table 1: device comparison metrics, added in the Nature Photonics revision (Reviewer 3 and Reviewer 4)]
+\begin{table*}[htbp!]
+    \caption{\review{\textbf{Comparison of local optical addressing approaches.}
+            Representative metrics for named devices and demonstrations; see the footnotes for definitions. The underlying actuation mechanisms are illustrated in Ext. Data Fig.~\ref{efig:fige7}.}}
+    \label{tab:comparison}
+    \centering
     \footnotesize\renewcommand{\arraystretch}{1.25}
     \setlength{\tabcolsep}{4pt}
     % Plain p{} columns on purpose: revtex4-1 is incompatible with the array/tabularx column modifiers (>{...}, X).
@@ -745,13 +757,13 @@ Numerical simulation of the RIPA pulsed rising response is shown in Ext. Data. F
 % [Nature Photonics revision, Reviewer 3: SLM comparison, phase control / holography; Reviewer 4: comparison table]
 \review{The RIPA-SLM and conventional SLMs differ in how they form a pattern. A conventional LCoS-SLM produces programmable intensity patterns by engineering a spatial phase and/or amplitude distribution of a common wavefront. Its pixels share the same optical frequency, allowing their fields to interfere and form three-dimensional holographic fields.
     The RIPA-SLM instead forms spots by superposing phased arrays in different optical frequency bins: at each frequency, the beamlets carry a particular phase gradient and interfere to form a spot, so programming the amplitudes and frequencies of the optical tones directly controls the brightness and location of the spots.
-    Because different frequencies do not form a stationary interference pattern, the RIPA-SLM controls the intensity pattern but \textit{does not synthesize an arbitrary hologram}.}
+    Because different frequencies do not form a stationary interference pattern, the RIPA-SLM controls the intensity pattern but \textit{does not synthesize an arbitrary hologram}. The two schemes are illustrated side by side in the Supplementary Information.}
 
 \review{Both devices nevertheless offer roughly the same number of control parameters: an LCoS-SLM with $N$ pixels sets $N$ phases (or amplitudes), while the RIPA-SLM with $N$ frequency channels sets $N$ complex amplitudes $A_k e^{i\phi_k}$, one per RF tone driving the EOM. What differs is \textit{how these degrees of freedom map to the pattern.} The LCoS pixels act collectively on a common wavefront: every image-plane spot depends on all pixels, and computing the phase mask for a target intensity pattern is an inverse problem, which has motivated a long line of iterative and learned algorithms~\cite{gerchberg1972practical,dileonardo2007computer,kim2019large,lin2025aiarrays}. In the RIPA-SLM, the round-trip propagation engineers a phased array for each frequency, which focuses onto one image-plane spot; the amplitude and phase of each RF tone map directly onto the amplitude and phase of one spot. No phase retrieval is required: updating one spot means updating one RF tone, which allows the pattern to be reprogrammed at $\sim10$~MHz rates without much computational overhead.}
 
 \review{The absence of stationary interference between pixels has a cost and a benefit. The cost is the loss of holographic freedom. The benefit is that crosstalk between pixels \textit{adds in intensity} rather than in field amplitude: if an addressed spot leaves a residual relative intensity $\epsilon$ at a neighboring addressed site, at a common optical frequency the residual field would interfere with the neighbor's field and change its intensity by up to $\pm2\sqrt{\epsilon}$, i.e., $\pm6\%$ for $\epsilon=10^{-3}$, whereas in the RIPA-SLM the time-averaged contribution is only $\epsilon=0.1\%$.}
 
-\review{Beyond these physical differences, Ext. Data Table~\ref{tab:comparison} compares the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs not only in speed but also in pixel count, encoding, pattern geometry, and optical efficiency.}
+\review{Beyond these physical differences, Ext. Data Fig.~\ref{efig:fige7} and Ext. Data Table~\ref{tab:comparison} compare the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs not only in speed but also in pixel count, encoding, pattern geometry, and optical efficiency.}
 
 
 
@@ -943,7 +955,7 @@ These losses comprise out-coupling and internal losses; notably, the second stag
 The measured total system efficiency of 3.7(1)\% is primarily limited by the out-coupling ratio (see discussion in the following section).
 
 The fundamental scalability of the RIPA is governed by internal losses (if the internal loss is high, the beams cannot make many round trips in the RIPA). Transitioning to a planar two-mirror configuration would eliminate the locking path, substantially reducing intrinsic losses.
-Currently, the round-trip loss is 2--3\%, comprising mirror losses ($\sim 1\%$, 1$\times$ Thorlabs BB1-E03, 3$\times$ Thorlabs UM10-45A), lens surface reflections ($\sim1\%$, 8$\times$ V-coated surfaces), and MLA reflections ($\sim1\%$, Edmund Optics \#21-155). Replacing the MLA with a high-reflectivity micro-mirror array (MMA) further reduce the surface reflection loss (see Supplementary Information).
+Currently, the round-trip loss is 2--3\%, comprising mirror losses ($\sim 1\%$, 1$\times$ Thorlabs BB1-E03, 3$\times$ Thorlabs UM10-45A), lens surface reflections ($\sim1\%$, 8$\times$ V-coated surfaces), and MLA reflections ($\sim1\%$, Edmund Optics \#21-155). Replacing the MLA with a high-reflectivity micromirror array (MMA) further reduce the surface reflection loss (see Supplementary Information).
 We calculate the clipping loss at the MLA to be $\exp\left(-\frac{2(d/2)^2}{(\sqrt{2}w_0)^2}\right)=0.005\%$ which is negligible, where $d=500~\mu$m is the MLA pupil size. However, due to imperfect mode-matching or aberration-induced oscillations, the higher-order modes may experience larger clipping loss at the MLA. On the other hand, this also serves as an effective mechanism to damp higher-order modes.
 
 

@@ -95,9 +95,9 @@
 
     The headline changes include:
     \begin{itemize}
-        \item A new comparison table (Ext. Data Table~1, cited in the Introduction and discussed in Methods), contrasting the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs in pixel count, response time, encoding, pattern geometry, and optical efficiency, so that readers can weigh speed against the other aspects of performance.
+        \item A new device comparison (Ext. Data Fig.~7 and Ext. Data Table~1, cited in the Introduction and discussed in Methods), contrasting the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs in pixel count, response time, encoding, pattern geometry, and optical efficiency, so that readers can weigh speed against the other aspects of performance.
 
-        \item A clearer account of the current limitations and how to overcome them. The main text now states the measured $3.7\%$ optical efficiency of this un-optimized prototype, with the loss budget and the design changes that raise the single-stage efficiency to more than $75\%$ detailed in Methods. We also explain that residual carrier leakage through the optical filter sets a crosstalk floor near $10^{-3}$, and provide paths to further suppression via (i) stronger spectral filtering or (ii) an impedance-matched Fabry--P\'erot cavity.
+        \item A clearer account of the current limitations and how to overcome them. The main text now states the measured $3.7\%$ optical efficiency of this unoptimized prototype, with the loss budget and the design changes that raise the single-stage efficiency to more than $75\%$ detailed in Methods. We also explain that residual carrier leakage through the optical filter sets a crosstalk floor near $10^{-3}$, and provide paths to further suppression via (i) stronger spectral filtering or (ii) an impedance-matched Fabry--P\'erot cavity.
     \end{itemize}
 
     Thank you for your consideration of our revised manuscript.
@@ -157,9 +157,11 @@
     \end{center}
 
 
+    \reply{We have added this figure, together with a short description of the two pattern-formation schemes, to the Supplementary Information as a new section, ``Pattern formation: comparison with a conventional SLM''; the Methods section ``Comparison to other devices'' refers the reader to it.}
+
     \reply{To state this distinction in the manuscript, we add one sentence to ``Principle of Operation'' (addition in \review{purple}):}
 
-    \changes{By simultaneously injecting multiple optical tones at frequencies $\{\nu_k\}$ into the cascaded RIPAs, the output forms a sum of phased arrays with different characteristic phases $\{(\varphi_{x,k},\varphi_{y,k})\}$; the focused pattern thus simultaneously addresses multiple locations $\{(x_k,y_k)\}$ in the image plane. Generating these tones via a high-bandwidth electro-optic modulator with subsequent spectral filtering (see Methods) allows independent amplitude control to produce arbitrary intensity patterns (Fig.~1c). \review{Unlike a conventional SLM, which shapes the spatial phase or amplitude of a common incident wavefront, the RIPA-SLM forms an intensity pattern from spots at distinct optical frequencies, each set by the frequency and amplitude of one RF tone (see Methods).}}
+    \changes{By simultaneously injecting multiple optical tones at frequencies $\{\nu_k\}$ into the cascaded RIPAs, the output forms a sum of phased arrays with different characteristic phase \review{steps} $\{(\varphi_{x,k},\varphi_{y,k})\}$; the focused pattern thus simultaneously addresses multiple locations $\{(x_k,y_k)\}$ in the image plane. Generating these tones via a high-bandwidth electro-optic modulator with subsequent spectral filtering (see Methods) allows independent amplitude control to produce arbitrary intensity patterns (Fig.~1c). \review{Unlike a conventional SLM, which shapes the spatial phase or amplitude of a common incident wavefront, the RIPA-SLM forms an intensity pattern from spots at distinct optical frequencies, each set by the frequency and amplitude of one RF tone (see Methods).}}
 
 
 
@@ -171,7 +173,7 @@
 
     \emph{[We have moved this comment, the last in the referee's report, up to this position because it is closely related to the first comment. We answer the two together.]}
 
-    \reply{We thank the referee for this question, which identifies the essential difference between the two devices. \textbf{The RIPA-SLM indeed does not synthesize an arbitrary hologram; instead, it modulates pattern in a different way}.
+    \reply{We thank the referee for this question, which identifies the essential difference between the two devices. \textbf{The RIPA-SLM indeed does not synthesize an arbitrary hologram; instead, it modulates patterns in a different way}.
 
         As illustrated in the Figure R1 above, in an LCoS-SLM, all pixels modulate one optical frequency, so their fields interfere in every plane after the modulator. A computed phase mask can therefore shape an arbitrary three-dimensional field, which is the basis of holography. In the RIPA-SLM, each pixel is carried by its own optical frequency, and fields at different frequencies do not form a stationary interference pattern.}
 
@@ -211,9 +213,9 @@
 
     \beginreferee \point{To compare this system to SLMs such as the DMD and LCoS devices is not strictly accurate. Speed is one aspect of their performance, but there are many other aspects of performance that are overlooked.}
 
-    \reply{We agree with the referee: speed alone does not decide which device suits an application, and the manuscript should consider it alongside the other performance metrics. We have therefore added a comparison table to the manuscript (Ext. Data Table~1, reproduced as Table R1 below), contrasting the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs in pixel count, response time, encoding, pattern geometry, and optical efficiency. The table makes the trade-offs explicit. The present prototype has far fewer pixels and a far lower optical efficiency than any of these devices, while its 44~ns response time is more than an order of magnitude more rapid than that of the fastest alternative. The scaling route in the Outlook and Methods addresses both limitations (see our replies below).}
+    \reply{We agree with the referee: speed alone does not decide which device suits an application, and the manuscript should consider it alongside the other performance metrics. We have therefore added a device comparison to the manuscript, as a schematic (Ext. Data Fig.~7) and a table of metrics (Ext. Data Table~1), reproduced together as Table R1 below, contrasting the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs in pixel count, response time, encoding, pattern geometry, and optical efficiency. The table makes the trade-offs explicit. The present prototype has far fewer pixels and a far lower optical efficiency than any of these devices, while its 44~ns response time is more than an order of magnitude more rapid than that of the fastest alternative. The scaling route in the Outlook and Methods addresses both limitations (see our replies below).}
 
-    \reply{Owing to the length limit of the main text, the table is placed in the Extended Data. It is cited in the Introduction, at the end of the survey of existing local addressing devices (addition in \review{purple}):}
+    \reply{Owing to the length limit of the main text, both are placed in the Extended Data. They are cited in the Introduction, at the end of the survey of existing local addressing devices (addition in \review{purple}):}
 
     \changes{Recent approaches based on integrated electro-optics deliver impressive bandwidth~\cite{panuski2022full,Menssen2023Scalable,zhao2025integrated}, but have yet to be demonstrated at scale. \review{Ext. Data Table~1 compares these approaches in pixel count, response time, optical efficiency, and pattern geometry.}}
 
@@ -269,7 +271,7 @@
     %     \end{minipage}
     % \end{center}
 
-    % \reply{We have included this information on tone synthesis (Figure R2) in the Supplementary Information, section ``Scaling RIPA to 80 \(\times\) 80.''}
+    % \reply{We have included this information on tone synthesis (Figure R2) in the Supplementary Information, section ``Scaling the RIPA to 80 \(\times\) 80.''}
 
 
     % Internal navigation only: 3.3. Spatial resolution and pixel count
@@ -306,7 +308,7 @@
 
         First, to produce addressing patterns that are not drifting in space, the laser frequency must be stable to a fraction of one site's resolution ($f_{\mathrm{res}}=16~\text{MHz}$ here), which is routine for an AMO lab, but does impose constraints on the choice of laser-source.
 
-        Second, because all pixels are encoded by a single EOM, multi-tone phase modulation generates inter-modulation products at frequencies such as $\nu_1+\nu_2-\nu_3$, which form weak ghost spots, and we do observe them in the experiment (see our reply on image background below).
+        Second, because all pixels are encoded by a single EOM, multi-tone phase modulation generates intermodulation products at frequencies such as $\nu_1+\nu_2-\nu_3$, which form weak ghost spots, and we do observe them in the experiment (see our reply on image background below).
         \textbf{The ghost level is set by the modulation depth, not by the number of frequency tones}.
         \footnote{For $N$ tones of modulation depth $\beta$, each addressed spot carries power $\propto\beta^2$, so the modulation efficiency, i.e., the fraction of light in the addressed spots, scales as $\eta\propto N\beta^2$. Each third-order product ($\nu_1+\nu_2-\nu_3$) carries power $\propto\beta^6$, and of order $N^2$ products land on a given site, since choosing $\nu_a$ and $\nu_b$ fixes $\nu_c$. With randomized tone phases, these products add in power, and the ghost-to-spot ratio (1/SNR) scales as $N^2\beta^6/\beta^2=N^2\beta^4\propto\eta^2$, independent of $N$, number of tones.}
         Therefore, at fixed efficiency, the intermodulation background is independent of the array size.
@@ -368,7 +370,7 @@
 
     \reply{Here, $P_k$ is the power in tone $k$; the carrier and detector backgrounds are written separately. Thus, \textbf{the single-tone PSF characterized in the paper is sufficient to calculate the time-averaged optical background of a specified multi-spot pattern}, by summing the contributions at the chosen positions and powers. For the eleven spots of Fig.~3\textbf{c}, the intensity tails of the individual spots add up: summing displaced copies of the measured single-spot image at the spot positions of Fig.~3\textbf{c} reproduces most of the observed off-pattern background.}
 
-    \reply{In addition, multi-tone phase modulation in the EOM intrinsically generates \textbf{inter-modulation} products which forms weak ghost spots that add to the background (see previous question). These products are strongest for uniformly spaced tones with equal phases as used for Fig.~3\textbf{c}, and can be suppressed by randomizing the tone phases.}
+    \reply{In addition, multi-tone phase modulation in the EOM intrinsically generates \textbf{intermodulation} products which form weak ghost spots that add to the background (see previous question). These products are strongest for uniformly spaced tones with equal phases as used for Fig.~3\textbf{c}, and can be suppressed by randomizing the tone phases.}
 
     \reply{We add one sentence to Methods (``Frequency-domain (static) characterization''), at the end of the crosstalk discussion (addition in \review{purple}):}
 
@@ -452,7 +454,7 @@
 
     \reply{We thank the referee for raising this question, as it is critical for real-world deployment. We were initially also very concerned about the footprint. At fixed per-site modulation bandwidth, $f_{\mathrm{res}}=c/(NL_{\mathrm{rt}})$, the round-trip path length that dominates the optical footprint decreases as $1/N$ as the array size increases. \textbf{Therefore, we actually expect a scaled-up device to have a smaller footprint.} This favorable scaling paves the way to a compact, deployable RIPA-SLM and eliminates the worry that miniaturization would have to be traded against pixel count or speed.}
 
-    \reply{We have also proposed a way to further fold the long optical path in a \textbf{lens-free} manner, which would shrink the RIPA optical footprint to about \textbf{10 cm \(\times\) 10 cm}, as shown below. The design is described in the Supplementary Information section ``Scaling RIPA to 80 \(\times\) 80.'' and presented below:}
+    \reply{We have also proposed a way to further fold the long optical path in a \textbf{lens-free} manner, which would shrink the RIPA optical footprint to about \textbf{10 cm \(\times\) 10 cm}, as shown below. The design is described in the Supplementary Information section ``Scaling the RIPA to 80 \(\times\) 80.'' and presented below:}
 
     \begin{center}
         \begin{minipage}{160mm}\centering
@@ -501,7 +503,7 @@
         \end{tabularx}
     \end{center}
 
-    \reply{This first prototype was built to explore the new RIPA architecture; \textbf{we did not optimize it for power efficiency}. Its throughput is limited by \textbf{three factors}, \textbf{each of which the proposed scaled-up design removes} (Figure R6 below; Supplementary Information, ``Scaling RIPA to 80 \(\times\) 80''). First, both RIPAs use low out-coupling fractions ($\kappa_1=2.9\%$ and $\kappa_2=6.8\%$ per round trip), so a large fraction of the light is still circulating after the last beamlet is out-coupled; these fractions can be increased. Second, the internal round-trip loss of 2--3\%, from mirror, lens-surface, and microlens-array reflections, can be reduced by replacing the microlens array with a high-reflectivity micromirror array. Third, the locking-path beamsplitter in the second RIPA extracts $9.7\%$ per round trip, more than the useful out-coupling; stabilizing the round-trip path length with an auxiliary standing-wave cavity instead removes this loss entirely.}
+    \reply{This first prototype was built to explore the new RIPA architecture; \textbf{we did not optimize it for power efficiency}. Its throughput is limited by \textbf{three factors}, \textbf{each of which the proposed scaled-up design removes} (Figure R6 below; Supplementary Information, ``Scaling the RIPA to 80 \(\times\) 80''). First, both RIPAs use low out-coupling fractions ($\kappa_1=2.9\%$ and $\kappa_2=6.8\%$ per round trip), so a large fraction of the light is still circulating after the last beamlet is out-coupled; these fractions can be increased. Second, the internal round-trip loss of 2--3\%, from mirror, lens-surface, and microlens-array reflections, can be reduced by replacing the microlens array with a high-reflectivity micromirror array. Third, the locking-path beamsplitter in the second RIPA extracts $9.7\%$ per round trip, more than the useful out-coupling; stabilizing the round-trip path length with an auxiliary standing-wave cavity instead removes this loss entirely.}
 
     \begin{center}
         \begin{minipage}{160mm}\centering
@@ -613,13 +615,13 @@
 
     % Jon's comment: I think we can be explicit that these components are custom components that rely upon very standard capabilities -- nano-texturing and laser ablated optic shaping are now performed by many commercial vendors. No new fabrication lines or processes need to be developed to scale up!
 
-    \reply{We thank the referee for this suggestion. \textbf{The scaled device uses custom optics, but no new fabrication process needs to be developed}: each component is made with techniques that many commercial vendors offer as standard services. The micro-mirror array is shaped by laser ablation and then given a high-reflectivity coating, and the intra-round-trip lenses use V-coated anti-reflection surfaces to reduce the surface reflection loss.}
+    \reply{We thank the referee for this suggestion. \textbf{The scaled device uses custom optics, but no new fabrication process needs to be developed}: each component is made with techniques that many commercial vendors offer as standard services. The micromirror array is shaped by laser ablation and then given a high-reflectivity coating, and the intra-round-trip lenses use V-coated anti-reflection surfaces to reduce the surface reflection loss.}
 
     \reply{As for the timeline, we have finalized most of the optical design, and custom components from two vendors (PowerPhotonic and Asphera) are now under test. These tests will establish the loss and aberration of each component before we integrate them into the complete $80\times80$ device, which we plan to report in a subsequent paper.}
 
     \reply{We replace the phrase ``in the near term'' at the end of Methods (``Footprint scaling'') with the fabrication route and the current development status (change in \review{purple}):}
 
-    \changes{To conclude, adopting a two-mirror geometry, MMAs, and nano-textured optics should reduce round-trip loss to $<1\%$. This improvement would support hundreds of round trips, enabling $80\times80$ beam arrays with power handling capability up to 30~W. \review{These components are custom but require no new fabrication process: commercial vendors routinely shape micro-mirror arrays by laser ablation and produce nano-textured anti-reflection surfaces. Custom components from such vendors are now under test.}}
+    \changes{To conclude, adopting a two-mirror geometry, MMAs, and nano-textured optics should reduce round-trip loss to $<1\%$. This improvement would support hundreds of round trips, enabling $80\times80$ beam arrays with power handling capability up to 30~W. \review{These components are custom but require no new fabrication process: commercial vendors routinely shape micromirror arrays by laser ablation and produce nano-textured anti-reflection surfaces. Custom components from such vendors are now under test.}}
 
 
     % Internal navigation only: 4.6. Comparison table
@@ -628,7 +630,7 @@
 
     \beginreferee \point{Please Consider adding a brief comparison table in the main text summarizing RIPA-SLM vs. AODs vs. LCoS-SLMs vs. DMDs across key metrics (speed, pixel count, efficiency, crosstalk).}
 
-    \reply{We thank the referee for this terrific suggestion. We have added Table R1, reproduced below, as Ext. Data Table~1 (cited in the Introduction and discussed in the new Methods section ``Comparison to other devices''; the main-text length limit prevents placing it there); it compares the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs across speed, pixel count, efficiency, and other key metrics, stating the reference device and conditions for each benchmark. We do not tabulate crosstalk, because for the other devices it is set by the hologram, the imaging optics, or the site layout rather than by the device itself; the crosstalk of the RIPA-SLM is characterized in Fig.~3\textbf{e} and discussed in our reply on carrier leakage above. We cite the table in the Introduction, after the survey of existing devices, and discuss the physical principles behind the differences in the new Methods section ``Comparison to other devices'' (see our replies to Reviewer~3 for the added text).}
+    \reply{We thank the referee for this terrific suggestion. We have added Table R1, reproduced below, to the manuscript as Ext. Data Fig.~7 (the schematic) and Ext. Data Table~1 (the metrics), cited in the Introduction and discussed in the new Methods section ``Comparison to other devices''; the main-text length limit prevents placing them there. Together they compare the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs across speed, pixel count, efficiency, and other key metrics, stating the reference device and conditions for each benchmark. We do not tabulate crosstalk, because for the other devices it is set by the hologram, the imaging optics, or the site layout rather than by the device itself; the crosstalk of the RIPA-SLM is characterized in Fig.~3\textbf{e} and discussed in our reply on carrier leakage above. We cite the table in the Introduction, after the survey of existing devices, and discuss the physical principles behind the differences in the new Methods section ``Comparison to other devices'' (see our replies to Reviewer~3 for the added text).}
 
     \clearpage
     \tableComparison
@@ -643,16 +645,16 @@
             \toprule
             \textbf{Section}                         & \textbf{Change}                                                                                                                                                                                                       & \textbf{Page, line}                                                                                  \\
             \midrule
-            Introduction                             & Pointer to the new device comparison (Ext. Data Table~1)                                                                                                                                                              & p.~1, l.~46--48                                                                                      \\
-            Section headings                         & New ``Results'' heading, with the four results sections as its subheadings; ``Outlook'' renamed ``Discussion'' (Nature Photonics Article format)                                                                      & p.~2, l.~85--86; p.~7, l.~405                                                                        \\
-            Principle of Operation                   & Distinction between the RIPA-SLM and a conventional SLM, with a pointer to Methods                                                                                                                                    & p.~3, l.~182--187                                                                                    \\
-            Cascaded-RIPA Modulator Characterization & Array size and its role for the spatial resolution; role of the static LCoS mask; origin of the noise floor (carrier leakage); measured optical efficiency                                                            & p.~4--5, l.~248; 255--258; 310--314; 326--329                                                        \\
-            Dynamic Operation and Characterization   & Definition of a frame and of the frame rate                                                                                                                                                                           & p.~5--6, l.~344--349                                                                                 \\
-            Discussion (formerly Outlook)            & Lens-free folded geometry; citation of concurrent work in the note added in proof                                                                                                                                     & p.~7, l.~424--426; 451--453                                                                          \\
-            Code Availability                        & Repository for the AOD versus RIPA-SLM transport comparison                                                                                                                                                           & p.~10, l.~738--740                                                                                   \\
-            Extended Data                            & New Table~1 comparing the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs (Table R1); power-efficiency table renumbered to Table~2                                                                                    & p.~15; p.~21                                                                                         \\
-            Methods                                  & Origin of the multi-spot background; new section ``Comparison to other devices''; number of resolvable positions; fabrication route and status of the custom components; single-stage efficiency corrected to $>75\%$ & p.~18, l.~955--960; p.~18, l.~1004--1052; p.~20, l.~1174--1180; p.~22, l.~1322--1331; p.~22, l.~1355 \\
-            Supplementary Information                & Extended crosstalk analysis (single-spot images, multi-spot background, intermodulation, carrier leakage); RF drive synthesis for large arrays; description of Supplementary Video~1                                  & --                                                                                                   \\
+            Introduction                             & Pointer to the new device comparison (Ext. Data Fig.~7 and Table~1)                                                                                                                                                              & p.~1, l.~46--49                                                                                      \\
+            Section headings                         & New ``Results'' heading, with the four results sections as its subheadings; ``Outlook'' renamed ``Discussion'' (Nature Photonics Article format)                                                                      & p.~2, l.~86--87; p.~7, l.~406                                                                        \\
+            Principle of Operation                   & Distinction between the RIPA-SLM and a conventional SLM, with a pointer to Methods                                                                                                                                    & p.~3, l.~183--188                                                                                    \\
+            Cascaded-RIPA Modulator Characterization & Array size and its role for the spatial resolution; role of the static LCoS mask; origin of the noise floor (carrier leakage); measured optical efficiency                                                            & p.~4--5, l.~249; 256--259; 311--315; 327--330                                                        \\
+            Dynamic Operation and Characterization   & Definition of a frame and of the frame rate                                                                                                                                                                           & p.~5--6, l.~345--350                                                                                 \\
+            Discussion (formerly Outlook)            & Lens-free folded geometry; citation of concurrent work in the note added in proof                                                                                                                                     & p.~7, l.~425--427; 452--454                                                                          \\
+            Code Availability                        & Repository for the AOD versus RIPA-SLM transport comparison                                                                                                                                                           & p.~10, l.~739--741                                                                                   \\
+            Extended Data                            & New Fig.~7 (schematic) and Table~1 (metrics) comparing the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs (Table R1); power-efficiency table renumbered to Table~2                                                                                    & p.~14; p.~15; p.~21                                                                                         \\
+            Methods                                  & Origin of the multi-spot background; new section ``Comparison to other devices''; number of resolvable positions; fabrication route and status of the custom components; single-stage efficiency corrected to $>75\%$ & p.~18, l.~956--961; p.~18, l.~1005--1055; p.~20, l.~1177--1183; p.~22, l.~1325--1334; p.~22, l.~1358 \\
+            Supplementary Information                & Extended crosstalk analysis (single-spot images, multi-spot background, intermodulation, carrier leakage); RF drive synthesis for large arrays; new section comparing pattern formation with a conventional SLM (Figure R1); description of Supplementary Video~1                                  & --                                                                                                   \\
             \bottomrule
         \end{tabularx}
     \end{center}
