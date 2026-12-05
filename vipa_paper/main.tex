@@ -77,8 +77,8 @@
 \usepackage{soul}
 
 
-\newcommand{\Applied}{Department of Applied Physics, Stanford University, Stanford, CA}
-\newcommand{\Physics}{Department of Physics, Stanford University, Stanford, CA}
+\newcommand{\Applied}{Department of Applied Physics, Stanford University, Stanford, CA 94305, USA}
+\newcommand{\Physics}{Department of Physics, Stanford University, Stanford, CA 94305, USA}
 \newcommand{\Montana}{Department of Physics, Montana State University, Bozeman, MT}
 \newcommand{\StonyBrook}{Department of Physics and Astronomy, Stony Brook University, Stony Brook, NY}
 \newcommand{\Harvard}{Department of Physics, Harvard University, Boston, MA}
@@ -144,14 +144,14 @@
 \begin{abstract}
     Rapid and programmable shaping of light fields is central to modern microscopy, display technologies, optical communications and sensing, quantum engineering, and quantum information processing.
     % [Current technologies]
-    Current wavefront shaping technologies face a fundamental dichotomy: liquid-crystal-on-silicon spatial light modulators (LCoS-SLMs) offer high pixel count but suffer from low refresh rates, while acousto-optic deflectors (AODs) provide moderate speed with restricted optical beam geometries. Though recent advances in photonic integrated circuits achieve fast switching, there is currently no tool that provides MHz-rate, continuous motion, and arbitrarily reconfigurable control over a set of diffraction-limited spots.
+    Current wavefront shaping technologies face a fundamental dichotomy: liquid-crystal-on-silicon spatial light modulators offer high pixel count but suffer from low refresh rates, while acousto-optic deflectors provide moderate speed with restricted optical beam geometries. Though recent advances in photonic integrated circuits achieve fast switching, there is currently no tool that provides MHz-rate, continuous motion, and arbitrarily reconfigurable control over a set of diffraction-limited spots.
     % [Here we ...]
-    Here we introduce a new class of spatial light modulator that provides both 2D pixel geometry and high speed.
-    The device operates by encoding spatial information in frequency bins via a broadband optical phase modulator, and decoding them via a first-of-its-kind, high-resolution 2D spectrometer.
+    Here we introduce a new class of spatial light modulator that provides both two-dimensional pixel geometry and high speed.
+    The device operates by encoding spatial information in frequency bins via a broadband optical phase modulator, and decoding them via a first-of-its-kind, high-resolution two-dimensional spectrometer.
     % [For Specialist]
-    The spectrometer, based on the architecture which we call the \ripa~(RIPA), achieves its sensitivity through long path-lengths, enabled by intra-spectrometer re-imaging lens-guides.
+    The spectrometer, based on the architecture which we call the \ripa, achieves its sensitivity through long path-lengths, enabled by intra-spectrometer re-imaging lens-guides.
     % [We demonstrate]
-    We demonstrate site-resolved optical pulsing with a 44(1)~ns rise time, corresponding to frame rates exceeding 10 million frames per second, as well as arbitrary, reconfigurable 2D addressing and multi-site operations, including asynchronous, independent beam motion, splitting, and recombination.
+    We demonstrate site-resolved optical pulsing with a 44(1)~ns rise time, corresponding to frame rates exceeding 10 million frames per second, as well as arbitrary, reconfigurable two-dimensional addressing and multi-site operations, including asynchronous, independent beam motion, splitting, and recombination.
     % [Broader perspective]
     Leveraging these tools opens new horizons in rapid optical manipulation of matter across science, from fast, scalable control that approaches the inertial and radiation limits of atoms in quantum processors, to dynamically programmable, microsecond-resolved illumination in microscopy and neuro-biological imaging.
 
@@ -172,7 +172,7 @@ Existing local addressing solutions offer either high pixel count or high frame 
 Combining a DMD and an SLM has recently demonstrated large-scale 2D modulation at frame rates up to 43~kHz~\cite{zhang2024scaled}, which alleviates challenges in local gates, but is insufficient for independent atom transport.
 Crossed acousto-optic deflectors (AODs) provide microsecond-level switching and beam steering, yet intrinsically generate either a single spot, or a grid of spots (an outer product of one-dimensional patterns)~\cite{brown2019gray,bluvstein2022quantum}, limiting independent addressing capabilities.
 % Furthermore, AOD response times are also limited and thus hindering rapid dynamical control~\cite{dickson1972optical,manetsch2025tweezer,zhang2025leveragingerasureerrorslogical}.
-Recent approaches based on integrated electro-optics deliver impressive bandwidth~\cite{panuski2022full,Menssen2023Scalable,zhao2025integrated}, but have yet to be demonstrated at scale. \review{Ext. Data Fig.~\ref{efig:fige7} and Ext. Data Table~\ref{tab:comparison} compare these approaches in pixel count, response time, optical efficiency, and pattern geometry.}
+Recent approaches based on integrated electro-optics deliver impressive bandwidth~\cite{panuski2022full,Menssen2023Scalable,zhao2025integrated}, but have yet to be demonstrated at scale. \review{Extended Data Fig.~\ref{efig:fige7} and Extended Data Table~\ref{tab:comparison} compare these approaches in pixel count, response time, optical efficiency, and pattern geometry.}
 
 
 We introduce a high-bandwidth spatial light modulator that fundamentally departs from these conventional approaches.
@@ -190,13 +190,13 @@ Its update rates exceeds 10~MHz, two orders of magnitude faster than AODs or the
     \centering
     \includegraphics[width=183mm]{figs/fig1.pdf}
     \caption{
-        \textbf{Operation of a 10 Mega-FPS spatial light modulator.}
+        \textbf{Operation of a 10-million-frames-per-second spatial light modulator.}
         % [GENERAL INTRO]
-        \textbf{a,} The \ripa - spatial light modulator (RIPA-SLM) enables high-bandwidth spatial addressing by \emph{encoding} the spatial addressing pattern into frequency tones and \emph{decoding} them to phased arrays with a frequency-dependent phase gradient, which then \emph{Fourier transforms} to distinct spots in the image plane.
+        \textbf{a,} The \ripa~spatial light modulator (RIPA-SLM) enables high-bandwidth spatial addressing by \emph{encoding} the spatial addressing pattern into frequency tones and \emph{decoding} them to phased arrays with a frequency-dependent phase gradient, which then \emph{Fourier transforms} to distinct spots in the image plane.
         % [FREQ MODULATION]
         A coherent input beam is phase-modulated by a high-bandwidth electro-optic modulator (EOM) to generate designed frequency tones $\nu_k$ (shades of red). An optical amplifier is used to boost the optical power after the modulator.
         % [THE GEOMETRY]
-        The modulated beam is converted into a 2D beam array by the first and second RIPAs (insets \textbf{i} and \textbf{ii}). Each RIPA duplicates and displaces the beam over each round trip, during which the beams acquire relative propagation phases $\varphi_y$($\varphi_x$), determined by the round-trip path lengths of the first (second) RIPA and the laser frequency.
+        The modulated beam is converted into a two-dimensional (2D) beam array by the first and second RIPAs (insets \textbf{i} and \textbf{ii}). Each RIPA duplicates and displaces the beam over each round trip, during which the beams acquire relative propagation phases $\varphi_y$($\varphi_x$), determined by the round-trip path lengths of the first (second) RIPA and the laser frequency.
         % [REFOCUSING]
         Beam diffraction over the long round trips is suppressed by refocusing optics, yielding a uniform transverse mode across the 2D phased array.
         % [FOCUSING]
@@ -205,7 +205,8 @@ Its update rates exceeds 10~MHz, two orders of magnitude faster than AODs or the
         Diffraction-less propagation is accomplished using a running-wave pseudo-cavity geometry with: an intra-path microlens array (MLA) in the first RIPA, and an identical MLA + two 4f telescopes in the second RIPA (to add propagation distance without spatial inversion). Quantitatively, the RIPAs have a round-trip path-length of $L_{\mathrm{rt,1}}=9.4~\mathrm{cm}$ and $L_{\mathrm{rt,2}}=231\mathrm{cm}$, respectively (drawn to scale here).
         \textbf{c,} The RIPA-SLM directs each tone (shades of red) to a specific location $(x_k,y_k)$.
         Increasing the frequency rasters the spot through the Brillouin zone, wrapping around at the edge.
-        Programmable RF modulation therefore synthesizes arbitrary 2D images at the spectrometer output.
+        Programmable radio-frequency (RF) modulation therefore synthesizes arbitrary 2D images at the spectrometer output.
+        RIPA, \ripa.
     }
     \label{fig:fig1}
 \end{figure*}
@@ -262,8 +263,8 @@ Despite the limited power handling of typical high-bandwidth EOMs, we can inject
     \centering
     \includegraphics[width=89mm]{figs/fig2.pdf}
 
-    \caption{\textbf{1D phased-array frequency-to-position mapping.}
-        For a single frequency linearly polarized input, a 1D RIPA produces, at its output \textbf{a}, an array of parallel beams with pitch $p$ and a controllable phase step between adjacent beams $\varphi_y$, which resembles a tilted plane-wavefront. A lens with focal length $f$ interferes these beams to produce an intensity pattern whose peak position $y$ is set by $\varphi_y$.
+    \caption{\textbf{One-dimensional phased-array frequency-to-position mapping.}
+        For a single frequency linearly polarized input, a one-dimensional \ripa~(RIPA) produces, at its output \textbf{a}, an array of parallel beams with pitch $p$ and a controllable phase step between adjacent beams $\varphi_y$, which resembles a tilted plane-wavefront. A lens with focal length $f$ interferes these beams to produce an intensity pattern whose peak position $y$ is set by $\varphi_y$.
         Because the phased array consists of many discrete beamlets, the same constructive-interference condition occurs at multiple diffraction orders, producing the multi-peaked structure shown in the \textbf{inset},
         with an envelope (dashed curve) set by the single-beam size; within the first Brillouin zone (unshaded), the pattern contains a single diffraction-limited peak.
         \textbf{b}, Measured focal-plane intensity distribution for a single-frequency input. The dashed vertical line indicates the line-cut shown to the right, where the red curve is the measured line-cut profile and the dashed black curve is the Gaussian envelope corresponding to a single beam in the phased array.
@@ -280,11 +281,11 @@ Despite the limited power handling of typical high-bandwidth EOMs, we can inject
     \centering
     \includegraphics[width=\textwidth]{figs/fig3.pdf}
 
-    \caption{\textbf{Spectrally programmed 2D image synthesis and static characterization.}
+    \caption{\textbf{Spectrally programmed two-dimensional image synthesis and static characterization.}
         \textbf{a}, Principle of 2D frequency-to-position mapping: Sweeping the laser frequency $\nu$ (color scale) drives the addressing spot along a tilted raster trajectory across the image plane row-by-row.
         \textbf{b}, Injection of a single optical tone generates a (measured) intensity distribution corresponding to a diffraction-limited spot.
         \textbf{c}, Synthesis of an "S"-shaped pattern via simultaneous injection of multiple optical tones.
-        \textbf{d}, Frequency-domain synthesis of the pattern in \textbf{c}. The pattern can be decomposed into 11 independent spots, each corresponding to a unique optical frequency $\nu_k$ that the RIPA+lens system maps to a distinct spatial location. This optical spectrum is generated by RF driving of a high-bandwidth electro-optic phase modulator, which in practice produces symmetric optical sidebands on the input light and leaves a strong carrier. A custom-built, second-order flat-top optical filter~\cite{Li2025Filter} transmits only the +1 order blue sidebands, suppressing all other orders and the carrier.
+        \textbf{d}, Frequency-domain synthesis of the pattern in \textbf{c}. The pattern can be decomposed into 11 independent spots, each corresponding to a unique optical frequency $\nu_k$ that the \ripa~(RIPA) and the lens map to a distinct spatial location. This optical spectrum is generated by radio-frequency (RF) driving of a high-bandwidth electro-optic phase modulator, which in practice produces symmetric optical sidebands on the input light and leaves a strong carrier. A custom-built, second-order flat-top optical filter~\cite{Li2025Filter} transmits only the +1 order blue sidebands, suppressing all other orders and the carrier.
         \textbf{e}, The crosstalk in this system exhibits power-law scaling that arises directly from the discreteness of the phased array. Here we plot the measured (blue circles) and predicted (blue curve) crosstalk between two addressed sites as a function of their transverse separation $d$, in units of the $1/e^2$ intensity radius $w_0^\prime$. Scaling to a $80\times 80$ array (red curve) predicts crosstalk levels below $10^{-4}$ at a separation of 13 waists.
         \textbf{Inset}: Crosstalk is calculated in the image plane by azimuthally averaging (along the dashed circle) the integrated intensity within one beam waist radius (solid circle).
         \textbf{f–h} System-wide uniformity maps across the first Brillouin zone illustrating \textbf{f}, peak intensity and \textbf{g,h}, fitted beam waists $w_x$ ($w_y$) in the $x$- ($y$-) directions. The system exhibits high uniformity, with relative standard deviations ($\sigma$) of $2.6\%$ for peak intensity and $3.1\%$ ($1.9\%$) for the $w_x$ ($w_y$).}
@@ -320,12 +321,13 @@ The $\mathrm{FSR}_1=\frac{c}{L_{\mathrm{rt,1}}}=3.19$~GHz is the free spectral r
     \centering
     \includegraphics[width=183mm]{figs/fig4.pdf}
 
-    \caption{\textbf{Dynamic operation of the RIPA spatial light modulator and time-resolved characterization.}
+    \caption{\textbf{Dynamic operation of the \ripa~spatial light modulator (RIPA-SLM) and time-resolved characterization.}
         \textbf{a}, Operational regimes of the RIPA-SLM: \emph{static} site addressing with channel spacing $f_{\mathrm{res}}$; \emph{modulation} in amplitude (phase) which broadens the spectrum up to the channel spacing; and \emph{sweeping} frequency to move the addressing site continuously in space.
         \textbf{b}, Fast random-access addressing across a four-site registry demonstrating independent amplitude modulation of individual SLM pixels. The plot displays vertically stacked line-cuts sampled every $4~\text{ns}$ using a scanning photodetector (PD).
         \textbf{c}, Temporal response of a $1~\mu\text{s}$ optical pulse demonstrating symmetric 44(1)~ns rise and fall times ($10\%$–$90\%$). The left inset zooms in on the rising edge. The three central insets depict 2D intensity distributions reconstructed from PD scans in the fully ``on'' state (top), during the transient (middle), and in the ``off'' state (bottom).
-        \textbf{d}, Independent high-speed control of two spatially separated spots demonstrating continuous motion. Each spot corresponds to a distinct RF tone; independent linear frequency ramps applied to these tones are mapped by the RIPA to the continuous, independent motion of the respective spots in the image plane (insets). The main panel shows the spatiotemporal dynamics of two spots sweeping across the image plane at discrete time slices spanning $\Delta t = 200~\text{ns}$.
-        \textbf{e}, Programmable splitting and merging of a single spot. Starting from a single addressed spot, the RF drive is shaped to split the spot into two, translate each, and then recombine, as encoded by the frequency trajectories in the inset.}
+        \textbf{d}, Independent high-speed control of two spatially separated spots demonstrating continuous motion. Each spot corresponds to a distinct radio-frequency (RF) tone; independent linear frequency ramps applied to these tones are mapped by the RIPA to the continuous, independent motion of the respective spots in the image plane (insets). The main panel shows the spatiotemporal dynamics of two spots sweeping across the image plane at discrete time slices spanning $\Delta t = 200~\text{ns}$.
+        \textbf{e}, Programmable splitting and merging of a single spot. Starting from a single addressed spot, the RF drive is shaped to split the spot into two, translate each, and then recombine, as encoded by the frequency trajectories in the inset.
+        RIPA, \ripa; SLM, spatial light modulator.}
     \label{fig:fig4}
 \end{figure*}
 
@@ -348,15 +350,15 @@ We then employ a flat-top, sharp roll-off $2^{\mathrm{nd}}$-order optical filter
 
 % [fig3e]
 In Fig.~\ref{fig:fig3}\textbf{e}, we characterize the system crosstalk in the image plane where the spots are formed, by measuring the weighted optical power located at a transverse distance $d$ from a generated spot (see Methods). Under the choice of different imaging systems, the transverse distance $d$ simultaneously scales with the spot waist $w_0^\prime$ ($1/e^2$ intensity radius), thus the crosstalk naturally depends on the normalized transverse distance $d/w_0^\prime$.
-Due to the discreteness of the phased array, the crosstalk exhibits power-law tails measured to be $c(d)\sim \left(\frac{d}{w_0^\prime}\right)^{-3.1}$ at large distances (see Supplementary Information for details), rather than the exponential decay $c(d)\sim \exp\left(-\frac{2d^2}{{w_0^\prime}^2}\right)$ of a Gaussian beam. This power-law tail is comparable to the $c(d)\sim d^{-2}$ tail expected from the Fourier transform of a clipped Gaussian beam in crossed-AOD systems~\cite{decruyenaere2026fast,goodman1969introduction}.
+Due to the discreteness of the phased array, the crosstalk exhibits power-law tails measured to be $c(d)\sim \left(\frac{d}{w_0^\prime}\right)^{-3.1}$ at large distances (see Supplementary Section 5 and Supplementary Fig. 7 for details), rather than the exponential decay $c(d)\sim \exp\left(-\frac{2d^2}{{w_0^\prime}^2}\right)$ of a Gaussian beam. This power-law tail is comparable to the $c(d)\sim d^{-2}$ tail expected from the Fourier transform of a clipped Gaussian beam in crossed-AOD systems~\cite{decruyenaere2026fast,goodman1969introduction}.
 The azimuthal average of this crosstalk reaches as low as $2.8\times 10^{-3}$ at a separation of $d/w_0^\prime=6.1$.
 These results agree well with our theoretical model, with which we project a crosstalk of $10^{-3}$ at a separation of $6.5$ waists ($d/w_0^\prime=6.5$) and $10^{-4}$ at a separation of $13.5$ waists for a future $80\times80$ RIPA modulator (see Methods).
-\review{At large separations, residual carrier leakage through the optical filter currently contributes most of the $\sim10^{-3}$ noise floor; we discuss its implications for atomic qubits and possible ways to suppress it in the Supplementary Information.}
+\review{At large separations, residual carrier leakage through the optical filter currently contributes most of the $\sim10^{-3}$ noise floor; we discuss its implications for atomic qubits and possible ways to suppress it in Supplementary Section 5.}
 
 % [fig3f-h]
 The system also exhibits high uniformity, with the interference spot shape remaining largely invariant across the tuning range. This is expected given that the operating frequency range $\mathrm{FSR}_1\approx3$~GHz is negligible compared with the frequency scale of material dispersion, and the fact that the phased array maintains a fixed optical path independent of the laser frequency $\nu$.
 Uniformity maps (Fig.~\ref{fig:fig3}\textbf{f}-\textbf{h}) confirm a peak intensity standard deviation of $2.6\%$ that could be further suppressed by finer control of RF signal amplitudes, while beam waist variations ($3.1\%$ in $x$, $1.9\%$ in $y$) remain below the camera pixel size.
-\review{The measured optical efficiency of the cascaded system is 3.7(1)\% (Ext. Data Table~\ref{tab:tabe1}), a limitation of this unoptimized prototype; the loss budget and the route to higher efficiency are detailed in Methods.}
+\review{The measured optical efficiency of the cascaded system is 3.7(1)\% (Extended Data Table~\ref{tab:tabe1}), a limitation of this unoptimized prototype; the loss budget and the route to higher efficiency are detailed in Methods.}
 
 
 \subsection*{Dynamic Operation and Characterization of the RIPA-SLM}
@@ -394,9 +396,9 @@ For atomic physics applications, these oscillations are fast compared to sub-MHz
 We demonstrate a high-speed two-dimensional optical display capable of performing fully-independent site-resolved addressing at an effective frame rate exceeding 10~MHz. The device is powered by a first-of-its-kind ultra-high-resolution spectrometer based on a novel interferometric architecture---the \ripa, which achieves its spectral sensitivity through long path lengths and stabilizes its spatial mode though re-imaging lens-guides.
 The device implements high-bandwidth single-wire electrical modulation (encoding) in the RF domain and low-crosstalk frequency-to-position mapping (decoding) in the optical domain.
 
-By minimizing round-trip power loss and adopting custom micro-fabricated optics, scaling the current system to an $80\times80$ array and beyond can be achieved without increasing the total footprint (see Methods). Specifically, at fixed per-site modulation bandwidth, the optical path length that dominates the footprint scales \emph{down} approximately as $1/N_{x,y}$. \review{A lens-free folded geometry would further shrink the optical footprint to about $10~\mathrm{cm}\times10~\mathrm{cm}$ (see Supplementary Information).} Megapixel-scale resolution can be achieved by combining multiple individually modulated wavelengths, each addressing a distinct free-spectral range of the RIPA (see Supplementary Information).
+By minimizing round-trip power loss and adopting custom micro-fabricated optics, scaling the current system to an $80\times80$ array and beyond can be achieved without increasing the total footprint (see Methods). Specifically, at fixed per-site modulation bandwidth, the optical path length that dominates the footprint scales \emph{down} approximately as $1/N_{x,y}$. \review{A lens-free folded geometry would further shrink the optical footprint to about $10~\mathrm{cm}\times10~\mathrm{cm}$ (see Supplementary Section 12 and Supplementary Fig. 15).} Megapixel-scale resolution can be achieved by combining multiple individually modulated wavelengths, each addressing a distinct free-spectral range of the RIPA (see Supplementary Section 11).
 Such a high-resolution device unlocks numerous application domains:
-Foremost among these is the realization of optical tweezer arrays with dynamically reconfigurable trapping potentials and arbitrary \emph{in-situ} gates for neutral atom quantum computing, where the RIPA-SLM provides scalable, parallel, and independent atom control (see Methods and Ext. Data Fig.~\ref{efig:fige6}) to facilitate efficient quantum error correction (QEC) schemes~\cite{guo2025towards,bravyi2024high,hong2024long}, logic qubit operation~\cite{Chen2026Transversal,horsman2012surface}, magic state cultivation~\cite{gidney2024magic,sahay2025fold},
+Foremost among these is the realization of optical tweezer arrays with dynamically reconfigurable trapping potentials and arbitrary \emph{in-situ} gates for neutral atom quantum computing, where the RIPA-SLM provides scalable, parallel, and independent atom control (see Methods and Extended Data Fig.~\ref{efig:fige6}) to facilitate efficient quantum error correction (QEC) schemes~\cite{guo2025towards,bravyi2024high,hong2024long}, logic qubit operation~\cite{chen2026transversal,horsman2012surface}, magic state cultivation~\cite{gidney2024magic,sahay2025fold},
 and continuous atom replacement~\cite{Chow2024,chiu2025continuous,li2025fastcontinuouscoherentatom}.
 Furthermore, integration with recent control techniques~\cite{guo2025acoustoopticlens3dshuttling,picard2025threedimensionalacoustoopticdeflector} will enable high-speed, collision-free atom rearrangement.
 
@@ -406,21 +408,24 @@ MHz-rate random-access volumetric microscopy~\cite{katona2012fast,yamaguchi2023m
 Note added in proof: After submission of this work, we became aware of a concurrent study on the use of a VIPA device for pattern generation~\cite{bytyqi2026devicemhzraterasteringarbitrary,deters2026ultrafast}.
 
 
-\section*{Acknowledgments}
+\section*{Acknowledgements}
 We thank Hengyun Zhou, Bichen Zhang, Bowen Li for helpful discussions and feedback during the drafting of this paper.
 We thank Marius Jürgensen for his valuable input on the geometric design.
+
+
+\section*{Funding}
 This work was supported by the Office of Naval Research (ONR) through Grant N000142512291, and by the National Science Foundation (NSF) through QLCI-HQAN grant 2016136.
 Z.L. acknowledges support from the Urbanek-Chodorow Fellowship.
 A.L.S. is supported by the Stanford Science Fellowship, and additionally by the Felix Bloch Fellowship and the Urbanek-Chodorow Fellowship.
 
 
 \section*{Author Contributions}
-X.W., Z.L., and A.V.K. performed the experiments. X.W., Z.L, A.L.S., A.V.K. contributed to data analysis. X.W, Z.L, J.S., and D.I.S. contributed to prototypes of the experimental geometry. X.W., Z.L. and J.S. wrote the manuscript with contributions and input from all authors. D.I.S. and J.S. supervised this project. X.W, and Z.L. contributed equally.
+X.W., Z.L. and A.V.K. performed the experiments. X.W., Z.L., A.L.S. and A.V.K. contributed to data analysis. X.W., Z.L., J.S. and D.I.S. contributed to prototypes of the experimental geometry. X.W., Z.L. and J.S. wrote the manuscript with contributions and input from all authors. D.I.S. and J.S. supervised this project. X.W. and Z.L. contributed equally.
 
 
 
 \section*{Competing Interests}
-J.S. acts as a consultant to and holds stock options from Atom Computing. X.W, Z.L, A.V.K, D.I.S. and J.S. hold a patent on the phased array geometry described in this work.
+J.S. acts as a consultant to and holds stock options from Atom Computing. X.W., Z.L., A.V.K., D.I.S. and J.S. hold a patent on the phased array geometry described in this work. A.L.S. declares no competing interests.
 
 
 % \clearpage
@@ -486,11 +491,13 @@ The source code for simulations and performing experiments are available from th
 % \putbib
 % \end{bibunit}
 
-\renewcommand{\theequation}{S\arabic{equation}}
+% Methods equations are numbered (1), (2), ...; the S prefix is reserved for the Supplementary Information.
+\renewcommand{\theequation}{\arabic{equation}}
 \renewcommand{\thefigure}{\arabic{figure}}
-\renewcommand{\figurename}{Ext. Data Fig.}
-\renewcommand{\figurename}{Ext. Data Fig.}
-\renewcommand{\tablename}{Ext. Data Table}
+% revtex numbers tables in Roman numerals by default; Nature uses Extended Data Table 1, 2.
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\figurename}{Extended Data Fig.}
+\renewcommand{\tablename}{Extended Data Table}
 \setcounter{figure}{0}
 \setcounter{table}{0}
 \setcounter{equation}{0}
@@ -502,6 +509,41 @@ The source code for simulations and performing experiments are available from th
 \phantomsection
 \section*{Extended Data Figures and Table}
 \FloatBarrier
+% Extended Data figures are ordered by first citation (final revision, 2026-12-04).
+% Printed number <- label: 1 <- efig:fige7 (device comparison), 2 <- efig:fige6 (quantum computer),
+% 3 <- efig:fige1 (setup), 4 <- efig:fige2 (SLM calibration), 5 <- efig:fige3 (scanning PD),
+% 6 <- efig:fige4 (simulations), 7 <- efig:fige5 (efficiency/linewidth tradeoff).
+
+% [Extended Data Fig. 1 (label efig:fige7): device comparison schematic, added in the Nature Photonics revision (Reviewer 3 and Reviewer 4); split out of the comparison table on 2026-11-08]
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figs/device_comparison.pdf}
+    \caption{\review{
+            \textbf{Schematic comparison of local optical addressing approaches.}
+            For each device the focal-plane pattern is the Fourier transform of the complex optical field at its output aperture.
+            \textbf{Top row}, a liquid-crystal-on-silicon spatial light modulator (LCoS-SLM) or a digital micromirror device (DMD) produces arbitrary intensity patterns by engineering a spatial phase and/or amplitude distribution across a common wavefront: every pixel modulates part of that wavefront. Rewriting the phase (amplitude) profile means reorienting liquid crystals or tilting micro-electromechanical systems (MEMS) mirrors, which limits the response time to $\sim1$~ms.
+            \textbf{Middle row}, crossed acousto-optic deflectors (AODs) deflect the light with a travelling acoustic grating, one deflector per axis. The beam passes through both in series, restricting the reachable patterns to the outer product of two one-dimensional patterns. The response time, $\sim1~\mu$s, is the time a phonon takes to cross the optical aperture.
+            \textbf{Bottom row}, the \ripa~spatial light modulator (RIPA-SLM) is driven by a multi-tone radio-frequency (RF) waveform and forms spots by superposing phased arrays in different optical frequency bins (color coded). At each frequency the beamlets carry a particular phase gradient (tiles) and interfere to form one spot (of matching color). Here the actuator is the propagation of the light itself: the response time, 44(1)~ns, is set by the time a photon spends in the RIPA round trips.
+            Representative metrics for the three approaches are listed in Extended Data Table~\ref{tab:comparison}.
+            RIPA, \ripa.}}
+    \label{efig:fige7}
+\end{figure*}
+
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=183mm]{figs/fige6.pdf}
+
+    \caption{
+        \textbf{A RIPA-controlled quantum computer}. The \ripa~spatial light modulator (RIPA-SLM) enables site-resolved control and coherent transport of atomic qubits on a two-dimensional grid.
+        \textbf{a}, A frequency-multiplexed phased array (red), Fourier transformed by an objective, produces local addressing beams at selected atomic sites $(x_k,y_k)$, generating site-dependent light shifts. Optical tones shifted by the hyperfine splitting (HFS), chosen to equal an integer number of RIPA free spectral ranges, address the same atoms (orange) and enable hyperfine-resolved control. The boxes on the right illustrate representative operations: scalar ac-Stark shifts for shelving, vector ac-Stark shifts for $R_z(\theta)$ rotations, and two-photon Raman transitions for $R_\varphi(\theta)$ rotations, where $\varphi$ is the quadrature angle of the rotation axis in the $xOy$ plane set by the phase difference between the two optical tones.
+        \textbf{b}, Frequency ramps translate RIPA-SLM addressing spots continuously along a row, providing a mechanism for coherent atom transport. Polarization or frequency multiplexing separates the RIPA phased array output into \emph{row} and \emph{column} channels; the \emph{column} channel is rotated by $90^\circ$ relative to the \emph{row} channel, for example, using a mirror pair or Dove prism, and the two channels are then recombined and focused onto the atom plane. The resulting transport patterns move continuously along the row and column directions, respectively.
+        \textbf{c}, Consecutive snapshots illustrate asynchronous transport on the grid, moving atoms from an ``L'' configuration into a ``line'' configuration. Atoms can be transported independently along the two directions and handed off at intersections of the grid lines.
+        EOM, electro-optic modulator; FSR$_1$, free spectral range of the first RIPA; PBS, polarizing beam splitter; RIPA, \ripa; SLM, spatial light modulator.
+    }
+    \label{efig:fige6}
+\end{figure*}
+
 
 \begin{figure*}[htbp!]
     \centering
@@ -509,8 +551,8 @@ The source code for simulations and performing experiments are available from th
 
     \caption{
         \textbf{Detailed schematic of the RIPA system.}
-        The experiment operates at a wavelength of 780~nm (red paths, including its sidebands), while an auxiliary $\lambda=785~\mathrm{nm}$ laser (pink paths) provides a reference for active path-length stabilization. Input frequency tones are generated as optical sidebands by driving an electro-optic modulator (EOM) with an arbitrary waveform generator (AWG). An optical amplifier boosts optical power after the EOM. A second-order optical filter isolates the $+1$ modulation sidebands and injects them into the first RIPA.
-        The first RIPA converts the input into a 1D beam array using a microlens array (MLA). This array is transferred via a 4f relay which contains angled elevator mirrors and a Dove prism for spatial alignment (tilt, displacement, and roll) to the second RIPA. The second RIPA employs the same MLA and V-coated 4f telescopes to generate a 2D beam array. A pellicle beamsplitter out-couples the light to a spatial light modulator (SLM) for phase calibration (see Ext. Data Fig.~\ref{efig:fige2}) and final imaging (with static phase mask).
+        The experiment operates at a wavelength of 780~nm (red paths, including its sidebands), while an auxiliary $\lambda=785~\mathrm{nm}$ laser (pink paths) provides a reference for active path-length stabilization. Input frequency tones are generated as optical sidebands by driving an electro-optic modulator (EOM) with an arbitrary waveform generator (AWG). An optical amplifier boosts optical power after the EOM. A second-order optical filter isolates the $+1$ modulation sidebands and injects them into the first \ripa~(RIPA).
+        The first RIPA converts the input into a 1D beam array using a microlens array (MLA). This array is transferred via a 4f relay which contains angled elevator mirrors and a Dove prism for spatial alignment (tilt, displacement, and roll) to the second RIPA. The second RIPA employs the same MLA and V-coated 4f telescopes to generate a 2D beam array. A pellicle beamsplitter out-couples the light to a spatial light modulator (SLM) for phase calibration (see Extended Data Fig.~\ref{efig:fige2}) and final imaging (with static phase mask).
         Active locking of the second RIPA path length is achieved via quadrant photodiodes and piezo-actuated mirrors. Pairs of mirrors mounted on translation stages allow for the independent tuning of round-trip path length (for mode matching) and beam separation (for matching to the MLA pitch).}
     \label{efig:fige1}
 \end{figure*}
@@ -521,8 +563,8 @@ The source code for simulations and performing experiments are available from th
     \includegraphics[width=183mm]{figs/fige2.pdf}
 
     \caption{
-        \textbf{Interferometric calibration of the SLM phase mask.}
-        \textbf{a}, Schematic of the phase calibration procedure. Localized blazed gratings are applied to specific sub-regions of the SLM to steer pairs of beams from the 2D beam array, causing them to interfere at the focal plane. This process compensates for \textit{static} wavefront aberrations and ensures phase uniformity across the array.
+        \textbf{Interferometric calibration of the spatial light modulator (SLM) phase mask.}
+        \textbf{a}, Schematic of the phase calibration procedure. Localized blazed gratings are applied to specific sub-regions of the SLM to steer pairs of beams from the two-dimensional (2D) beam array, causing them to interfere at the focal plane. This process compensates for \textit{static} wavefront aberrations and ensures phase uniformity across the array.
         \textbf{b}, The resulting calibrated phase mask. Each grid tile consists of $100\times100$ SLM pixels (covering an $800\times 800~\mu\mathrm{m}^2$ area), providing independent phase control for each beam in the array.
         \textbf{c}, Representative interference fringes captured at the focal plane.
         \textbf{d}, One-dimensional intensity line-cut (dots) of the fringes in \textbf{c} with a sinusoidal fit (solid line), from which the relative phase is extracted for precise compensation.}
@@ -536,10 +578,10 @@ The source code for simulations and performing experiments are available from th
 
     \caption{
         \textbf{Scanning photodetector for resolving nano-second beam dynamics.}
-        \textbf{a}, A photodetector (PD) with a $5~\mu\mathrm{m}$ diameter pinhole is mounted on a 3-axis translation stage to sample the focal plane. The AWG, which drives the EOM, is triggered synchronously with the oscilloscope, which records the PD voltage with 2~ns temporal resolution.
+        \textbf{a}, A photodetector (PD) with a $5~\mu\mathrm{m}$ diameter pinhole is mounted on a 3-axis translation stage to sample the focal plane. The arbitrary waveform generator (AWG), which drives the electro-optic modulator (EOM), is triggered synchronously with the oscilloscope, which records the PD voltage with 2~ns temporal resolution.
         \textbf{b}, Spatio-temporal reconstruction. Raw time-traces recorded at discrete spatial coordinates (inset) are synthesized into a spatio-temporal intensity distribution (data corresponding to Fig.~\ref{fig:fig4}\textbf{d}).
         Stacking these time traces yields a movie of spot dynamics with $5~\mu\mathrm{m} \times 5~\mu\mathrm{m}$ spatial and 2~ns temporal resolution.
-        \textbf{c}, Reconstructed 1D trajectories of spots showing the asynchronous motion of two independent spots following a zigzag trajectory.}
+        \textbf{c}, Reconstructed one-dimensional trajectories of spots showing the asynchronous motion of two independent spots following a zigzag trajectory.}
     \label{efig:fige3}
 \end{figure*}
 
@@ -554,9 +596,10 @@ The source code for simulations and performing experiments are available from th
         \textbf{c}, Temporal evolution of the integrated intensity for the pulse sequence described in Fig.~\ref{fig:fig4}\textbf{c}. The experimental data (solid dark blue) agrees with the simulation (dashed light blue).
         \textbf{d}, Simulated beam profile in the $xz$ plane. The axial coordinate $z$ is normalized by the Rayleigh range $z_R$. The interference pattern exhibits a localized Gaussian beam profile near the focal point.
         \textbf{e}, Transient axial focal shift during linear frequency chirping. The traces show the trajectory of the beam waist in the $xz$ plane for various sweep durations ($T=$ 200, 500, and 2000~ns) for the same transverse displacement, illustrating the dynamic lensing effect.
-        \textbf{f}, Simulated $xz$ cross-section of the scaled-up $80\times80$ RIPA configuration. The inset provides a magnified view of the beam waist, demonstrating tight confinement.}
+        \textbf{f}, Simulated $xz$ cross-section of the scaled-up $80\times80$ \ripa~(RIPA) configuration. The inset provides a magnified view of the beam waist, demonstrating tight confinement.}
     \label{efig:fige4}
 \end{figure}
+
 
 \begin{figure*}[htbp!]
     \centering
@@ -564,42 +607,16 @@ The source code for simulations and performing experiments are available from th
 
     \caption{
         \textbf{Tradeoff between power efficiency and interference linewidth.}
-        Calculated single-stage RIPA power efficiency $\eta$ (red, right axis) and the interference linewidth broadening factor $R_w$ (blue, left axis) as functions of the power out-coupling ratio $\kappa$ for the first RIPA (left), the second RIPA (center), and a single stage of the proposed $80\times80$ RIPA (right) configurations.
+        Calculated single-stage \ripa~(RIPA) power efficiency $\eta$ (red, right axis) and the interference linewidth broadening factor $R_w$ (blue, left axis) as functions of the power out-coupling ratio $\kappa$ for the first RIPA (left), the second RIPA (center), and a single stage of the proposed $80\times80$ RIPA (right) configurations.
         In the first two panels, vertical dashed lines and the black crosses denote the current experimental operating points.}
     \label{efig:fige5}
 \end{figure*}
 
-\begin{figure*}[!htbp]
-    \centering
-    \includegraphics[width=183mm]{figs/fige6.pdf}
-
-    \caption{
-        \textbf{A RIPA-controlled quantum computer}. The RIPA-SLM enables site-resolved control and coherent transport of atomic qubits on a two-dimensional grid.
-        \textbf{a}, A frequency-multiplexed phased array (red), Fourier transformed by an objective, produces local addressing beams at selected atomic sites $(x_k,y_k)$, generating site-dependent light shifts. Optical tones shifted by the hyperfine splitting (HFS), chosen to equal an integer number of RIPA free spectral ranges, address the same atoms (orange) and enable hyperfine-resolved control. The boxes on the right illustrate representative operations: scalar ac-Stark shifts for shelving, vector ac-Stark shifts for $R_z(\theta)$ rotations, and two-photon Raman transitions for $R_\varphi(\theta)$ rotations, where $\varphi$ is the quadrature angle of the rotation axis in the $xOy$ plane set by the phase difference between the two optical tones.
-        \textbf{b}, Frequency ramps translate RIPA-SLM addressing spots continuously along a row, providing a mechanism for coherent atom transport. Polarization or frequency multiplexing separates the RIPA phased array output into \emph{row} and \emph{column} channels; the \emph{column} channel is rotated by $90^\circ$ relative to the \emph{row} channel, for example, using a mirror pair or Dove prism, and the two channels are then recombined and focused onto the atom plane. The resulting transport patterns move continuously along the row and column directions, respectively.
-        \textbf{c}, Consecutive snapshots illustrate asynchronous transport on the grid, moving atoms from an ``L'' configuration into a ``line'' configuration. Atoms can be transported independently along the two directions and handed off at intersections of the grid lines.
-    }
-    \label{efig:fige6}
-\end{figure*}
-
-% [Ext. Data Fig. 7: device comparison schematic, added in the Nature Photonics revision (Reviewer 3 and Reviewer 4); split out of the comparison table on 2026-11-08]
-\begin{figure*}[!htbp]
-    \centering
-    \includegraphics[width=\textwidth]{figs/device_comparison.pdf}
-    \caption{\review{
-            \textbf{Schematic comparison of local optical addressing approaches.}
-            For each device the focal-plane pattern is the Fourier transform of the complex optical field at its output aperture.
-            \textbf{Top row}, an LCoS-SLM or a DMD produces arbitrary intensity patterns by engineering a spatial phase and/or amplitude distribution across a common wavefront: every pixel modulates part of that wavefront. Rewriting the phase (amplitude) profile means reorienting liquid crystals or tilting MEMS mirrors, which limits the response time to $\sim1$~ms.
-            \textbf{Middle row}, crossed AODs deflect the light with a travelling acoustic grating, one deflector per axis. The beam passes through both in series, restricting the reachable patterns to the outer product of two one-dimensional patterns. The response time, $\sim1~\mu$s, is the time a phonon takes to cross the optical aperture.
-            \textbf{Bottom row}, the RIPA-SLM is driven by a multi-tone RF waveform and forms spots by superposing phased arrays in different optical frequency bins (color coded). At each frequency the beamlets carry a particular phase gradient (tiles) and interfere to form one spot (of matching color). Here the actuator is the propagation of the light itself: the response time, 44(1)~ns, is set by the time a photon spends in the RIPA round trips.
-            Representative metrics for the three approaches are listed in Ext. Data Table~\ref{tab:comparison}.}}
-    \label{efig:fige7}
-\end{figure*}
-
-% [Ext. Data Table 1: device comparison metrics, added in the Nature Photonics revision (Reviewer 3 and Reviewer 4)]
+% [Extended Data Table 1: device comparison metrics, added in the Nature Photonics revision (Reviewer 3 and Reviewer 4)]
 \begin{table*}[htbp!]
     \caption{\review{\textbf{Comparison of local optical addressing approaches.}
-            Representative metrics for named devices and demonstrations; see the footnotes for definitions. The underlying actuation mechanisms are illustrated in Ext. Data Fig.~\ref{efig:fige7}.}}
+            Representative metrics for named devices and demonstrations; see the footnotes for definitions. The underlying actuation mechanisms are illustrated in Extended Data Fig.~\ref{efig:fige7}.
+            LCoS-SLM, liquid-crystal-on-silicon spatial light modulator; DMD, digital micromirror device; AOD, acousto-optic deflector; RIPA-SLM, \ripa~spatial light modulator; RF, radio frequency.}}
     \label{tab:comparison}
     \centering
     \footnotesize\renewcommand{\arraystretch}{1.25}
@@ -640,7 +657,7 @@ The source code for simulations and performing experiments are available from th
 
 
 \subsection{Description of the experiment}
-Here we describe the architecture of the experimental system, focusing on frequency tone generation, the geometry of the RIPA system, and wavefront correction via a SLM. A comprehensive schematic of the layout is provided in Ext. Data Fig.~\ref{efig:fige1}.
+Here we describe the architecture of the experimental system, focusing on frequency tone generation, the geometry of the RIPA system, and wavefront correction via a SLM. A comprehensive schematic of the layout is provided in Extended Data Fig.~\ref{efig:fige1}.
 
 
 \subsubsection*{Frequency tone generation, filtering, and amplification}
@@ -659,23 +676,23 @@ The same argument also applies to potential wavelength conversion using nonlinea
 
 
 \subsubsection*{The geometry of RIPA}
-As shown in Ext. Data Fig.~\ref{efig:fige1}, the experiment operates at a wavelength of 780~nm (red paths, including its sidebands), while an auxiliary $\lambda=785~\text{nm}$ laser (pink paths) provides a reference for path-length stabilization.
+As shown in Extended Data Fig.~\ref{efig:fige1}, the experiment operates at a wavelength of 780~nm (red paths, including its sidebands), while an auxiliary $\lambda=785~\text{nm}$ laser (pink paths) provides a reference for path-length stabilization.
 The first RIPA converts the input beam into a 1D beam array using a MLA that re-images the beams during each round trip. A 4f relay transfers this 1D beam array to the input of the second RIPA, where a pair of $45^\circ$ angled elevator mirrors controls the beam tilt and displacement, and a dove prism adjusts the roll angle.
 The second RIPA employs an identical MLA inside its round trip, supplemented by two 4f path-length extension telescopes whose lenses are V-coated for 780~nm (reflection $< 0.1\%$) to minimize loss.
 A pellicle beamsplitter (Thorlabs BP108) inside the second RIPA round trip acts as an outcoupler, directing the resulting 2D beam array at normal incidence onto a SLM for static phase compensation (as described in later sections).
 The corrected phased array is then focused onto the output camera; alternatively, a flip mirror can redirect it to a monitor camera on an equivalent Fourier plane, where the beams are of equal size and propagate in parallel.
 
 System alignment is performed by iteratively matching the beam separation to the MLA pitch ($p$) and matching the effective round-trip path length to the target round-trip length which supports the fundamental lens-guide mode. To decouple these two degrees of freedom, we utilize either mirror pairs mounted on translation stages or individual mirrors on separate motorized stages controlled via common- and differential-mode actuation.
-Further details on the alignment protocol are available in Supplementary Information.
+Further details on the alignment protocol are available in Supplementary Section 1.
 
 \subsubsection*{Stabilization of RIPA}
-As shown in Ext. Data Fig.~\ref{efig:fige1}, the $\lambda=785~\text{nm}$ auxiliary laser (pink paths) simultaneously stabilizes the optical filter cavity and the second RIPA path length. For the latter, two adjacent beams from the 2D beam array are spatially isolated and interfered at a quadrant photodiode (Thorlabs PDQ80A). The resulting error signal is fed to a piezo actuator to lock the (meter-long) round-trip path length of the second RIPA. The first RIPA is passively stabilized and no substantial mechanical noise is observed.
+As shown in Extended Data Fig.~\ref{efig:fige1}, the $\lambda=785~\text{nm}$ auxiliary laser (pink paths) simultaneously stabilizes the optical filter cavity and the second RIPA path length. For the latter, two adjacent beams from the 2D beam array are spatially isolated and interfered at a quadrant photodiode (Thorlabs PDQ80A). The resulting error signal is fed to a piezo actuator to lock the (meter-long) round-trip path length of the second RIPA. The first RIPA is passively stabilized and no substantial mechanical noise is observed.
 
 This lock also provides control over the absolute frequency-to-position mapping. In the RIPA-SLM, relative frequency differences determine the relative positions of the addressing spots. However, the \emph{absolute} mapping is set by the RIPA round-trip phase ($\varphi_x,\varphi_y$). One can bias these phases by shifting the path-length on the order of one wavelength, experimentally achieved by changing the piezo lock point. Thus, a common shift of all optical frequencies can be compensated without moving the addressing pattern.
 
 \subsubsection*{SLM phase correction}
 \label{sec:slm_correction}
-The interference pattern of the 2D beam array is highly sensitive to optical aberrations and surface roughness, which can significantly degrade its quality.
+The interference pattern of the 2D beam array is highly sensitive to optical aberrations and surface roughness, which can substantially degrade its quality.
 Since the beam array is nicely discretized in space before the focusing lens, we can compensate for these phase errors immediately after the out-coupling pellicle beamsplitter using an SLM (Meadowlark E-Series, $1920\times1200$, 8-Bit) to apply a \textit{static} phase mask.
 Once calibrated, this mask works for all operating frequencies, and remains stable throughout the operation of the RIPA-SLM.
 
@@ -686,12 +703,12 @@ Applying a blazed-grating pattern to the SLM deflects specific beams so they are
 By determining the $(x,y)_{ij}$ for a set of selected beams (e.g., $(i,j)=(0,0),(0,N_y-1),(N_x-1,0)$), the coordinates for the entire array are obtained via an affine transformation fit.
 
 Next, we calibrate the relative residual phase $\phi_{ij}$ between the beam $(i,j)$ and a reference beam $(i_R,j_R)$~\cite{zupancic2016ultra}.
-As shown in Ext. Data Fig.~\ref{efig:fige2}, the SLM isolates the reference beam $(i_R,j_R)$ and the target beam $(i,j)$ out by applying local blazed-grating masks.
-We extract the relative phase from their interference pattern in the Fourier plane (Ext. Data Fig.~\ref{efig:fige2}\textbf{c}).
-The line-cut intensity (Ext. Data Fig.~\ref{efig:fige2}\textbf{d}) is fitted to $I(x_f)=I_0\left(1+\gamma \cos\left(2 \pi f~x_f + \phi_{ij} \right)\right)$, where $\phi_{ij}$ is the phase difference relative to the reference. The origin of the coordinate axis $x_f$ is kept fixed for different $(i,j)$ beams.
+As shown in Extended Data Fig.~\ref{efig:fige2}, the SLM isolates the reference beam $(i_R,j_R)$ and the target beam $(i,j)$ out by applying local blazed-grating masks.
+We extract the relative phase from their interference pattern in the Fourier plane (Extended Data Fig.~\ref{efig:fige2}\textbf{c}).
+The line-cut intensity (Extended Data Fig.~\ref{efig:fige2}\textbf{d}) is fitted to $I(x_f)=I_0\left(1+\gamma \cos\left(2 \pi f~x_f + \phi_{ij} \right)\right)$, where $\phi_{ij}$ is the phase difference relative to the reference. The origin of the coordinate axis $x_f$ is kept fixed for different $(i,j)$ beams.
 
 During the calibration, the laser frequency and the round-trip length of the second RIPA are actively stabilized to ensure fringe stability.
-After calibration, the calibrated phase mask (Ext. Data Fig.~\ref{efig:fige2}\textbf{b}) is applied to compensate for wavefront distortions.
+After calibration, the calibrated phase mask (Extended Data Fig.~\ref{efig:fige2}\textbf{b}) is applied to compensate for wavefront distortions.
 Given the $\sim 3~\mathrm{GHz}$ spectral bandwidth, chromatic dispersion is negligible. Consequently, the calibration remains valid and maintains high interference quality across the entire operating frequency range.
 
 
@@ -703,13 +720,13 @@ Here we present the methods used to characterize the RIPA in terms of its freque
 \subsubsection*{Frequency-domain (static) characterization}
 We detail the methods used to characterize the frequency-domain response of RIPA shown in Fig.~\ref{fig:fig3}.
 
-First, we calibrate the RF frequency and amplitude responses of the system. We vary the RF modulation frequency $\nu_k^{\mathrm{mod}}$ from 9 to 13~GHz and measure the power in the $+1$ sideband ($I$) after the EOM and filter. The RF amplitude response is similarly calibrated by varying the RF output amplitude $A_k$ across the 8-Bit AWG range (0-255); see Supplementary Information for the calibration curve.
+First, we calibrate the RF frequency and amplitude responses of the system. We vary the RF modulation frequency $\nu_k^{\mathrm{mod}}$ from 9 to 13~GHz and measure the power in the $+1$ sideband ($I$) after the EOM and filter. The RF amplitude response is similarly calibrated by varying the RF output amplitude $A_k$ across the 8-Bit AWG range (0-255); see Supplementary Fig. 4 for the calibration curve.
 
 Leveraging the calibration data $I(\nu_k^{\mathrm{mod}},A_k)$, we generate highly uniform arbitrary patterns and characterize their quality.
 We drive the EOM with a single RF frequency and sweep across the first RIPA's free spectral range ($\mathrm{FSR}_1\sim 3~\mathrm{GHz}$) over an $11\times 11$ grid to characterize the interference peaks within the first Brillouin zone. Given $R=\mathrm{FSR}_1/\mathrm{FSR}_2\approx24.6$, we modulate the frequencies as $\nu_{k=(i,j)}^{\mathrm{mod}}=(2\cdot i+j/N)\cdot \mathrm{FSR}_2$ to address a quasi-squared grid.
 The RIPA-SLM routes these tones to the image plane in a near-orthogonal grid (with relative angle $\theta=\pi/2-\arctan(1/R)$).
 The resulting spacings of the ``grid'' are $d_x=\frac{f\lambda}{p}\frac{1}{N}=14.2~\mu\mathrm{m}\sim w_0^\prime$, and $d_y=\frac{f\lambda}{p}\frac{2}{R}=12.7~\mu\mathrm{m}\lesssim w_0^\prime$.
-A careful choice of $R=\mathrm{FSR}_1/\mathrm{FSR}_2=N=N_x=N_y$ and $\nu_{k=(i,j)}^{\mathrm{mod}}=(i+j/N)\cdot \frac{1}{1+1/R^2}\cdot\mathrm{FSR}_2$ will generate an orthogonal square grid $d_x=d_y\sim w_0^\prime$, achieving the optimal frequency-to-spatial mapping for 2D site-resolved addressing (see Supplementary Information).
+A careful choice of $R=\mathrm{FSR}_1/\mathrm{FSR}_2=N=N_x=N_y$ and $\nu_{k=(i,j)}^{\mathrm{mod}}=(i+j/N)\cdot \frac{1}{1+1/R^2}\cdot\mathrm{FSR}_2$ will generate an orthogonal square grid $d_x=d_y\sim w_0^\prime$, achieving the optimal frequency-to-spatial mapping for 2D site-resolved addressing (see Supplementary Section 6 and Supplementary Fig. 9).
 
 We image the RIPA-SLM focal plane using a Basler camera (a2A5060-15umBAS), which blocks the $\lambda=785~\text{nm}$ locking-path light by a $\lambda_c=780~\text{nm}$ MaxLine filter (Semrock, LL01-780).
 Using OpenCV~\cite{opencv_library}, we extract interference peak positions and apply local 2D Gaussian fits to determine the $1/e^2$ waists ($w_x$, $w_y$) and peak intensities ($I$).
@@ -723,11 +740,11 @@ To assess the system's suitability for optical site-addressing, we calibrate the
 The experimental results for an $(N_x,N_y)=(8,9)$ array align well with the theoretical model, accounting for measured power attenuation of 19.8\% (5.2\%) per $x(y)$ round trip; these values include out-coupling ratios of 6.8\% (3.0\%) per round trip.
 This suggests that for a $(N_x,N_y)=(80,80)$ array with a 1\% loss per round trip in both RIPAs (red curve, Fig.~\ref{fig:fig3}\textbf{e}), crosstalk would reach $10^{-3}$ at a separation of $6.5$ waists and $10^{-4}$ at a separation of $13.5$ waists.
 
-The multi-beam interference nature causes the second-largest interference peak to maintain an intensity of $\left(\frac{2}{3\pi}\right)^2\approx4.5\%$ relative to the main peak, regardless of the number of beams $N$. See Supplementary Information for the curves.
-These significant interference ``tails'' drive the power-law scaling of crosstalk observed in Fig.~\ref{fig:fig3}\textbf{e}.
+The multi-beam interference nature causes the second-largest interference peak to maintain an intensity of $\left(\frac{2}{3\pi}\right)^2\approx4.5\%$ relative to the main peak, regardless of the number of beams $N$. See Supplementary Fig. 3 for the curves.
+These pronounced interference ``tails'' drive the power-law scaling of crosstalk observed in Fig.~\ref{fig:fig3}\textbf{e}.
 Conversely, this enables operation in a closely-packed regime where $d_{x,y}=\frac{f\lambda}{p}\frac{1}{N_{x,y}}$; at this grid spacing, each spot coincides with a null in the field of its neighbors.
-We also report crosstalk scaling curves along the x- axis and the diagonal axis, see Supplementary Information for details.
-\review{The background of the eleven-spot pattern in Fig.~\ref{fig:fig3}\textbf{c} is higher than that of the single spot in Fig.~\ref{fig:fig3}\textbf{b} for two reasons: the background of the other tones adds in intensity, and the multi-tone drive generates weak intermodulation products in the EOM, each forming a faint ghost spot (see Supplementary Information).}
+We also report crosstalk scaling curves along the x- axis and the diagonal axis, see Supplementary Fig. 7 for details.
+\review{The background of the eleven-spot pattern in Fig.~\ref{fig:fig3}\textbf{c} is higher than that of the single spot in Fig.~\ref{fig:fig3}\textbf{b} for two reasons: the background of the other tones adds in intensity, and the multi-tone drive generates weak intermodulation products in the EOM, each forming a faint ghost spot (see Supplementary Section 5).}
 
 
 
@@ -738,17 +755,17 @@ We detail the methods used to characterize the nanosecond-scale time-domain dyna
 The measurement principle of the scanning photodetector method relies on capturing repeatable time-resolved response of the RIPA focal plane at discrete spatial coordinates.
 By physically translating the photodetector across the target region, we reconstruct the full spatiotemporal evolution of the optical field.
 
-As shown in Ext. Data Fig.~\ref{efig:fige3}\textbf{a}, we place a $5~\mu\mathrm{m}$-diameter pinhole (Thorlabs P5K) in front of an avalanche photodiode (APD, Thorlabs APD130A2), which is mounted on a three-axis translation stage.
+As shown in Extended Data Fig.~\ref{efig:fige3}\textbf{a}, we place a $5~\mu\mathrm{m}$-diameter pinhole (Thorlabs P5K) in front of an avalanche photodiode (APD, Thorlabs APD130A2), which is mounted on a three-axis translation stage.
 The detector is precisely positioned along the $z$-axis to coincide with the focal plane ($xOy$).
 At each scanning coordinate, the control PC initiates a trigger to synchronize the AWG and an oscilloscope.
-Once triggered, the AWG then generates the programmed RF pulse sequences to drive the EOM, while the oscilloscope records the APD voltage traces (Ext. Data Fig.~\ref{efig:fige3}\textbf{b}, inset) with 2~ns temporal resolution.
-By systematically acquiring time traces over a 2D grid covering the first Brillouin zone with $5~\mu\mathrm{m}$ spatial resolution, we reconstruct the complete 3D spatiotemporal intensity distribution (Ext. Data Fig.~\ref{efig:fige3}\textbf{b}).
+Once triggered, the AWG then generates the programmed RF pulse sequences to drive the EOM, while the oscilloscope records the APD voltage traces (Extended Data Fig.~\ref{efig:fige3}\textbf{b}, inset) with 2~ns temporal resolution.
+By systematically acquiring time traces over a 2D grid covering the first Brillouin zone with $5~\mu\mathrm{m}$ spatial resolution, we reconstruct the complete 3D spatiotemporal intensity distribution (Extended Data Fig.~\ref{efig:fige3}\textbf{b}).
 
-To demonstrate the versatility and reconfigurability of RIPA, we characterize the asynchronous operation of independent optical spots. We report an extra dataset showing the reconstructed dynamics of two spots following a 1D zigzag trajectory (Ext. Data Fig.~\ref{efig:fige3}\textbf{c}) exhibiting a characteristic switching time of 200~ns.
+To demonstrate the versatility and reconfigurability of RIPA, we characterize the asynchronous operation of independent optical spots. We report an extra dataset showing the reconstructed dynamics of two spots following a 1D zigzag trajectory (Extended Data Fig.~\ref{efig:fige3}\textbf{c}) exhibiting a characteristic switching time of 200~ns.
 
 These results, along with those in Fig.~\ref{fig:fig4}, are obtained with a tapered amplifier (TA) placed between the EOM and the second-order filter. The observed dynamics include contributions from the RF system, the TA, the photodetector, and the round-trip propagation within the RIPAs.
 The fact that we could still observe fast dynamics is attributed to the intrinsic high bandwidth of the TA, alleviating EOM power-handling limitations.
-Numerical simulation of the RIPA pulsed rising response is shown in Ext. Data. Fig.~\ref{efig:fige4}\textbf{c}, revealing a quantitative agreement with the experimental result.
+Numerical simulation of the RIPA pulsed rising response is shown in Extended Data Fig.~\ref{efig:fige4}\textbf{c}, revealing a quantitative agreement with the experimental result.
 
 
 
@@ -757,13 +774,13 @@ Numerical simulation of the RIPA pulsed rising response is shown in Ext. Data. F
 % [Nature Photonics revision, Reviewer 3: SLM comparison, phase control / holography; Reviewer 4: comparison table]
 \review{The RIPA-SLM and conventional SLMs differ in how they form a pattern. A conventional LCoS-SLM produces programmable intensity patterns by engineering a spatial phase and/or amplitude distribution of a common wavefront. Its pixels share the same optical frequency, allowing their fields to interfere and form three-dimensional holographic fields.
     The RIPA-SLM instead forms spots by superposing phased arrays in different optical frequency bins: at each frequency, the beamlets carry a particular phase gradient and interfere to form a spot, so programming the amplitudes and frequencies of the optical tones directly controls the brightness and location of the spots.
-    Because different frequencies do not form a stationary interference pattern, the RIPA-SLM controls the intensity pattern but \textit{does not synthesize an arbitrary hologram}. The two schemes are illustrated side by side in the Supplementary Information.}
+    Because different frequencies do not form a stationary interference pattern, the RIPA-SLM controls the intensity pattern but \textit{does not synthesize an arbitrary hologram}. The two schemes are illustrated side by side in Supplementary Fig. 5.}
 
 \review{Both devices nevertheless offer roughly the same number of control parameters: an LCoS-SLM with $N$ pixels sets $N$ phases (or amplitudes), while the RIPA-SLM with $N$ frequency channels sets $N$ complex amplitudes $A_k e^{i\phi_k}$, one per RF tone driving the EOM. What differs is \textit{how these degrees of freedom map to the pattern.} The LCoS pixels act collectively on a common wavefront: every image-plane spot depends on all pixels, and computing the phase mask for a target intensity pattern is an inverse problem, which has motivated a long line of iterative and learned algorithms~\cite{gerchberg1972practical,dileonardo2007computer,kim2019large,lin2025aiarrays}. In the RIPA-SLM, the round-trip propagation engineers a phased array for each frequency, which focuses onto one image-plane spot; the amplitude and phase of each RF tone map directly onto the amplitude and phase of one spot. No phase retrieval is required: updating one spot means updating one RF tone, which allows the pattern to be reprogrammed at $\sim10$~MHz rates without much computational overhead.}
 
 \review{The absence of stationary interference between pixels has a cost and a benefit. The cost is the loss of holographic freedom. The benefit is that crosstalk between pixels \textit{adds in intensity} rather than in field amplitude: if an addressed spot leaves a residual relative intensity $\epsilon$ at a neighboring addressed site, at a common optical frequency the residual field would interfere with the neighbor's field and change its intensity by up to $\pm2\sqrt{\epsilon}$, i.e., $\pm6\%$ for $\epsilon=10^{-3}$, whereas in the RIPA-SLM the time-averaged contribution is only $\epsilon=0.1\%$.}
 
-\review{Beyond these physical differences, Ext. Data Fig.~\ref{efig:fige7} and Ext. Data Table~\ref{tab:comparison} compare the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs not only in speed but also in pixel count, encoding, pattern geometry, and optical efficiency.}
+\review{Beyond these physical differences, Extended Data Fig.~\ref{efig:fige7} and Extended Data Table~\ref{tab:comparison} compare the RIPA-SLM with LCoS-SLMs, DMDs, and crossed AODs not only in speed but also in pixel count, encoding, pattern geometry, and optical efficiency.}
 
 
 
@@ -865,11 +882,11 @@ A lens maps the field component at spatial frequencies $k_x,k_y$ to the image-pl
     \label{equ:grating_intensity}
 \end{align}
 Here, $L=\frac{f\lambda}{p}$ is the Brillouin zone extent, and $(x_0,y_0)=(L\frac{\varphi_x}{2\pi},L\frac{\varphi_y}{2\pi})$ defines the interference peak center.
-Equation.~\ref{equ:grating_intensity} reflects a standard grating distribution arising from multi-beam interference, modulated by a Gaussian envelope $\left|G\left(x_f,y_f,\frac{f\lambda}{\pi w_0}\right)\right|^2$ with waist $w_{\mathrm{env}}=\frac{f\lambda}{\pi w_0}$, which is the Fourier transform of the common Gaussian mode (with waist $w_0$) that each beam within the 2D phased array shares.
+Equation~\ref{equ:grating_intensity} reflects a standard grating distribution arising from multi-beam interference, modulated by a Gaussian envelope $\left|G\left(x_f,y_f,\frac{f\lambda}{\pi w_0}\right)\right|^2$ with waist $w_{\mathrm{env}}=\frac{f\lambda}{\pi w_0}$, which is the Fourier transform of the common Gaussian mode (with waist $w_0$) that each beam within the 2D phased array shares.
 
 In the vicinity of the interference peak, the \textit{grating function} $g(x)\equiv\frac{\sin^2\left(N\pi x/L\right)}{\sin^2\left(\pi x/L\right)}$ can be approximated by a Gaussian $g(x)=N^2\exp\left(-\alpha(\frac{x}{L})^2\right)+o(x^4)$, where $\alpha=\frac{\pi(N^2-1)}{3}$.
 The equivalent Gaussian waist is $w_0^\prime=L\sqrt{\frac{2}{\alpha}}=\frac{f\lambda}{\pi p}\sqrt{\frac{6}{N^2-1}}$.
-As detailed in the Supplementary Information, the deviation from this approximation becomes significant only beyond one waist $w_0^\prime$ away from the peak.
+As detailed in Supplementary Section 2, the deviation from this approximation becomes appreciable only beyond one waist $w_0^\prime$ away from the peak.
 Under typical operating conditions ($p\gg w_0,\ N\gg1$), the focal-plane intensity is \emph{grating-limited}: the peak width and spacing are governed by the pitch $p$, while the Gaussian envelope remains quasi-uniform across individual interference peaks.
 \review{The field of view within one Brillouin zone, $L=f\lambda/p$, therefore contains $L/w_0^\prime=\pi\sqrt{(N^2-1)/6}\approx1.3N$ resolvable positions along each axis, independent of $f$ and $p$. The number of beamlets in the phased array thus sets the spatial resolution of the RIPA-SLM: an $N_x\times N_y$ array provides of order $N_x\times N_y$ independently addressable pixels.}
 
@@ -885,10 +902,10 @@ The resulting magnification increases clipping loss, which remains acceptable be
 
 
 \subsubsection*{Off-focal intensity distribution}
-Numerical simulations confirm that the intensity distribution beyond the focal plane approximates that of a Gaussian beam (Ext. Data Fig.~\ref{efig:fige4}\textbf{d},\textbf{f}).
+Numerical simulations confirm that the intensity distribution beyond the focal plane approximates that of a Gaussian beam (Extended Data Fig.~\ref{efig:fige4}\textbf{d},\textbf{f}).
 This behavior can be understood intuitively by treating the 2D phased array as a ``distributed'' large beam with a tilted wavefront and a quasi-continuous amplitude profile.
 Simulations at discrete frequencies demonstrate that changing the phase difference $\varphi_x$ shifts the beam ``waist'' along the $x$ direction, while its $z$-position remains fixed.
-The intensity asymmetry along the $x$ axis in Ext. Data Fig.~\ref{efig:fige4}\textbf{d},\textbf{f} results from monotonic power decay due to round-trip losses.
+The intensity asymmetry along the $x$ axis in Extended Data Fig.~\ref{efig:fige4}\textbf{d},\textbf{f} results from monotonic power decay due to round-trip losses.
 
 
 \subsubsection*{Tolerance to misalignment}
@@ -906,14 +923,14 @@ In our system, the suppression $S$ ranges between $10.7$ and $249$ for different
 
 \subsubsection*{Lensing effect compared with AOD}
 We evaluate the RIPA-equivalent acoustic lensing effect as in AODs~\cite{zhang2025leveragingerasureerrorslogical,dickson1972optical}.
-By calculating the focal shift $\delta z$ induced by frequency chirping in both RIPA and AOD, we derive the ratio (See the Supplementary Information for a detailed derivation):
+By calculating the focal shift $\delta z$ induced by frequency chirping in both RIPA and AOD, we derive the ratio (see Supplementary Section 7 for a detailed derivation):
 \begin{align}
     \left|\frac{\delta z_{\mathrm{RIPA}}}{\delta z_{\mathrm{AOD}}}\right|=\frac{1}{\sqrt{6}}\frac{\tau_{\mathrm{RIPA}}}{\tau_{\mathrm{AOD}}}
 \end{align}
 under identical sweeping speeds and focal waist size $w_0^\prime$ in the focal plane.
 Here $\tau_{\mathrm{RIPA}}=\frac{NL_{rt}}{c}$ and $\tau_{\mathrm{AOD}}=\frac{w_0}{v_s}$ denote the characteristic propagation times in RIPA and AOD, respectively.
 Consequently, our current device exhibits a suppressed lensing effect (0.027$\times$) relative to an AOD with a $\tau_{\mathrm{AOD}}\sim 1~\mu\mathrm{s}$ switching time.
-The numerical simulation results presented in Ext. Data Fig.~\ref{efig:fige4}\textbf{e} shows the lensing trajectory under linear frequency chirping of various durations ($T=$ 200, 500, and 2000~ns), confirming the fast and continuous steering of the addressing beam with a tolerable lensing effect.
+The numerical simulation results presented in Extended Data Fig.~\ref{efig:fige4}\textbf{e} shows the lensing trajectory under linear frequency chirping of various durations ($T=$ 200, 500, and 2000~ns), confirming the fast and continuous steering of the addressing beam with a tolerable lensing effect.
 
 
 
@@ -925,8 +942,8 @@ The numerical simulation results presented in Ext. Data Fig.~\ref{efig:fige4}\te
 % [DATA]: input 3.89mW, each spot in 1st 0.116mW, output of 1st stage 0.853mW, inside 2nd rt 0.602mW, lock 0.245mW(/0.85), output 0.145mW(/0.85)
 \begin{table}
     \centering
-    \caption{\textbf{Power efficiency analysis of the RIPA.}
-        Internal loss per round trip comprises absorption, clipping, and scattering into higher-order modes.}
+    \caption{\textbf{Power efficiency analysis of the \ripa~(RIPA).}
+        Internal loss per round trip (RT) comprises absorption, clipping, and scattering into higher-order modes. SLM, spatial light modulator.}
     \label{tab:tabe1}
     \begin{tabular}{lll}
         \toprule
@@ -949,13 +966,13 @@ The numerical simulation results presented in Ext. Data Fig.~\ref{efig:fige4}\te
     \end{tabular}
 \end{table}
 
-The power-efficiency analysis is detailed in Ext. Data Table~\ref{tab:tabe1}.
+The power-efficiency analysis is detailed in Extended Data Table~\ref{tab:tabe1}.
 The round-trip losses $A_1$ and $A_2$ are extracted by fitting the intensity distribution of the output 2D beam array to an exponential decay model.
 These losses comprise out-coupling and internal losses; notably, the second stage incorporates a locking-path beamsplitter ($\kappa_{2,\mathrm{lock}}$) that introduces additional loss.
 The measured total system efficiency of 3.7(1)\% is primarily limited by the out-coupling ratio (see discussion in the following section).
 
 The fundamental scalability of the RIPA is governed by internal losses (if the internal loss is high, the beams cannot make many round trips in the RIPA). Transitioning to a planar two-mirror configuration would eliminate the locking path, substantially reducing intrinsic losses.
-Currently, the round-trip loss is 2--3\%, comprising mirror losses ($\sim 1\%$, 1$\times$ Thorlabs BB1-E03, 3$\times$ Thorlabs UM10-45A), lens surface reflections ($\sim1\%$, 8$\times$ V-coated surfaces), and MLA reflections ($\sim1\%$, Edmund Optics \#21-155). Replacing the MLA with a high-reflectivity micromirror array (MMA) further reduce the surface reflection loss (see Supplementary Information).
+Currently, the round-trip loss is 2--3\%, comprising mirror losses ($\sim 1\%$, 1$\times$ Thorlabs BB1-E03, 3$\times$ Thorlabs UM10-45A), lens surface reflections ($\sim1\%$, 8$\times$ V-coated surfaces), and MLA reflections ($\sim1\%$, Edmund Optics \#21-155). Replacing the MLA with a high-reflectivity micromirror array (MMA) would further reduce the surface reflection loss (see Supplementary Section 12).
 We calculate the clipping loss at the MLA to be $\exp\left(-\frac{2(d/2)^2}{(\sqrt{2}w_0)^2}\right)=0.005\%$ which is negligible, where $d=500~\mu$m is the MLA pupil size. However, due to imperfect mode-matching or aberration-induced oscillations, the higher-order modes may experience larger clipping loss at the MLA. On the other hand, this also serves as an effective mechanism to damp higher-order modes.
 
 
@@ -967,8 +984,8 @@ We also estimate the power-handling capability of the other optics. The free-spa
 
 \subsubsection*{Footprint scaling}
 The system footprint is primarily determined by the round-trip length of the second (and long) RIPA. To maintain a similar modulation bandwidth (i.e. frequency resolution of the long RIPA $f_{\mathrm{res}}=c/(N_x L_{\mathrm{r,t2}})\sim \text{MHz}$), the round-trip length of the long RIPA in a scaled-up device (with increased $N_x, N_y$) will be, actually, \textit{shorter} than the current design.
-Under scaling, the attainable EOM aggregation bandwidth (tens of GHz) becomes the primary constraint rather than the physical footprint, which can be solved by stacking multiple EOM modules (see Supplementary Information). Numerical analysis indicates that a $80\times80$ RIPA-SLM with $1~\text{MHz}$ per-pixel bandwidth operates at a sweet point, with an aggregation bandwidth of $6.8~\text{GHz}$ and a meter-scale footprint of $L_{\mathrm{r,t2}}\sim 3.7~\text{m}$.
-We also proposed a \emph{lens-free} design which would shrink the footprint of an $80\times80$ RIPA to about $10~\text{cm}\times 10~\text{cm}$. See the Supplementary Information for details.
+Under scaling, the attainable EOM aggregation bandwidth (tens of GHz) becomes the primary constraint rather than the physical footprint, which can be solved by stacking multiple EOM modules (see Supplementary Section 11). Numerical analysis indicates that a $80\times80$ RIPA-SLM with $1~\text{MHz}$ per-pixel bandwidth operates at a sweet point, with an aggregation bandwidth of $6.8~\text{GHz}$ and a meter-scale footprint of $L_{\mathrm{r,t2}}\sim 3.7~\text{m}$.
+We also proposed a \emph{lens-free} design which would shrink the footprint of an $80\times80$ RIPA to about $10~\text{cm}\times 10~\text{cm}$. See Supplementary Section 12 and Supplementary Fig. 15 for details.
 
 To conclude, adopting a two-mirror geometry, MMAs, and nano-textured optics should reduce round-trip loss to $<1\%$.
 This improvement would support hundreds of round trips, enabling $80\times80$ beam arrays with power handling capability up to 30~W. \review{These components are custom but require no new fabrication process: commercial vendors routinely shape micromirror arrays by laser ablation and produce nano-textured anti-reflection surfaces. Custom components from such vendors are now under test.}
@@ -982,10 +999,10 @@ This establishes an inherent tradeoff between power efficiency and interference 
 We numerically simulate the $1/e^2$ waist ($w$) of the interference peak as a function of power out-coupling ratio ($\kappa$) with a certain internal loss ($l$).
 We define the linewidth broadening factor $R_w\equiv w/\lim_{\kappa\to 0,l_\to0} w$ as the ratio of $w$ to the diffraction-limited waist attained when all output beams have uniform intensity.
 
-Ext. Data Fig.~\ref{efig:fige5} illustrates this tradeoff for the first ($N_y=9$, internal loss $l_1=2.2\%$), the second RIPA ($N_x=8$, internal loss $l_2+\kappa_{2,\mathrm{lock}}=13\%$), and the single stage of the proposed $80\times80$ RIPA ($N_x=N_y=80$, internal loss $l_{80}=1\%$).
+Extended Data Fig.~\ref{efig:fige5} illustrates this tradeoff for the first ($N_y=9$, internal loss $l_1=2.2\%$), the second RIPA ($N_x=8$, internal loss $l_2+\kappa_{2,\mathrm{lock}}=13\%$), and the single stage of the proposed $80\times80$ RIPA ($N_x=N_y=80$, internal loss $l_{80}=1\%$).
 Experimentally, we operate the current device at $\kappa_1=2.9\%$ and $\kappa_2=6.8\%$ (gray dashed lines).
 Depending on the application, the system can be optimized for either power efficiency or interference quality.
-This tradeoff is remarkably favorable: with sufficiently low internal loss, one can utilize \review{$>75\%$} of the optical power without significantly interference pattern degradation ($<20\%$ linewidth increase).
+This tradeoff is remarkably favorable: with sufficiently low internal loss, one can utilize \review{$>75\%$} of the optical power without appreciable degradation of the interference pattern ($<20\%$ linewidth increase).
 
 
 
@@ -993,7 +1010,7 @@ This tradeoff is remarkably favorable: with sufficiently low internal loss, one 
 
 \subsection{Building a neutral atom processor around the RIPA-SLM}
 % [single qubit gates / moving]
-The frequency-to-position mapping of RIPA provides a natural solution for scalable local control in neutral atom arrays. This mapping supports two complementary modes of operation, as illustrated in Ext. Data Fig.~\ref{efig:fige6} \textbf{first,} static addressing: the RIPA-SLM is used to address selected atomic qubits at fixed locations for single-qubit internal-state manipulation (Ext. Data Fig~\ref{efig:fige6}\textbf{a}); \textbf{second,} reconfigurable moving: the RIPA-SLM dynamically produces moving tweezers for coherent atom transport and rearrangement (Ext. Data Fig~\ref{efig:fige6}\textbf{b-c}). Thus, the RIPA-SLM architecture combines local control and reconfiguration in a single frequency-multiplexed optical platform.
+The frequency-to-position mapping of RIPA provides a natural solution for scalable local control in neutral atom arrays. This mapping supports two complementary modes of operation, as illustrated in Extended Data Fig.~\ref{efig:fige6} \textbf{first,} static addressing: the RIPA-SLM is used to address selected atomic qubits at fixed locations for single-qubit internal-state manipulation (Extended Data Fig.~\ref{efig:fige6}\textbf{a}); \textbf{second,} reconfigurable moving: the RIPA-SLM dynamically produces moving tweezers for coherent atom transport and rearrangement (Extended Data Fig.~\ref{efig:fige6}\textbf{b-c}). Thus, the RIPA-SLM architecture combines local control and reconfiguration in a single frequency-multiplexed optical platform.
 
 % [RIPA is not a resonant device]
 Because of its frequency variation across the image plane, the RIPA-SLM is not intended for \emph{direct} resonant single-photon operations on individual atoms. Instead, it can address individual atoms through operations that are weakly dependent on the single-photon detuning, including dispersive light shifts, Raman transitions, and far-detuned trapping potentials.
@@ -1042,9 +1059,9 @@ The same frequency-to-space mapping also enables coherent atom transport. Instea
 
 
 
-To extend this motion to two dimensions, the RIPA output can be split into two independently controlled transport channels, namely \emph{row} and \emph{column} channels, as shown in Ext. Data Fig.~\ref{efig:fige6}\textbf{b}. The \emph{row} channel provides continuous sweeping motion along the horizontal direction, while the \emph{column} channel, rotated by $90^\circ$ in the image plane, provides continuous motion along the vertical direction.
+To extend this motion to two dimensions, the RIPA output can be split into two independently controlled transport channels, namely \emph{row} and \emph{column} channels, as shown in Extended Data Fig.~\ref{efig:fige6}\textbf{b}. The \emph{row} channel provides continuous sweeping motion along the horizontal direction, while the \emph{column} channel, rotated by $90^\circ$ in the image plane, provides continuous motion along the vertical direction.
 After recombination and focusing onto the atom plane, the two channels generate orthogonal families of moving traps.
-As illustrated in Ext. Data Fig.~\ref{efig:fige6}\textbf{c}, atoms can therefore be transported independently along rows and columns and transferred between the two channels at their intersections.
+As illustrated in Extended Data Fig.~\ref{efig:fige6}\textbf{c}, atoms can therefore be transported independently along rows and columns and transferred between the two channels at their intersections.
 This handoff mechanism allows asynchronous reconfiguration of an atomic register, in which different atoms move along different trajectories and at different times rather than following a globally synchronized lattice translation or deformation.
 
 

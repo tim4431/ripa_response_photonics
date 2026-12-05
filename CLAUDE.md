@@ -10,6 +10,16 @@
 | `vipa_paper/references.bib` | Shared bibliography of main text and supplement. |
 | `review_materials/` | Reviewer reports, revision plan, working scripts (e.g. `working/imd_scaling_check.py`) and draft figures. |
 | `ripa_response_Nature/` | Previous (Nature) round, read-only reference. |
+| `review_materials/final_revision/author_checklist.md` | Final revision (after acceptance): working copy of the editor's Author Checklist (`35553_1_attach_9_26071 (1).docx`, repo root). Each item has ID, type (style/format/content/author), status, draft response and the docx row index for syncing the responses back. Change log at the end. |
+| `D:\Codes\Github\ripa_data_and_code` (separate folder, no git yet) | Public data/code repository built from the paper versions in the OneDrive drawing folder: per-figure folders (paper PDF, Inkscape SVG, scripts, plotted data, README), `MANIFEST.csv` (md5 + origin of each file), `tools/run_all.py`. |
+
+## Final revision (author checklist, from 2026-12-04)
+
+- Final-revision edits are **not** wrapped in `\review{}` (the final files must be clean); they are listed in the change log of `author_checklist.md`. Existing `\review{}` marks stay until the clean-version switch.
+- Extended Data figures were renumbered by first citation (floats reordered, labels unchanged): printed 1 <- `efig:fige7` (device comparison), 2 <- `efig:fige6`, 3 <- `efig:fige1`, 4 <- `efig:fige2`, 5 <- `efig:fige3`, 6 <- `efig:fige4`, 7 <- `efig:fige5`. The editor's "Extended Data 1, 3, 7" (third-party check) are now 3, 5, 1. Tables print in Arabic numerals; "Ext. Data" -> "Extended Data"; Methods equations (1), (2), ...
+- SI sections are numbered 1-14 (was A-N) and the main text cites them as hard-coded "Supplementary Section N" / "Supplementary Fig. N" (the main file is compiled alone at the journal). Re-check these numbers whenever SI sections or figures move.
+- Data-repo folder names use the final numbering; the drawing-folder names do not (e.g. paper Fig. 4 = `20251028_fig5`, ED Fig. 7 = `20251201_fige6`).
+- Author rules for acronyms: **RIPA-SLM is one term, never split it** (captions define it as "\ripa~spatial light modulator (RIPA-SLM)"; bare RIPA/SLM go in a closing abbreviation line). Unit symbols stay in the abstract (MHz, ns); only true acronyms are spelt out there. Caption acronyms must match the artwork (e.g. IFFT, not FFT, in Supplementary Fig. 16).
 
 ## Sync rule: letter <-> manuscript
 
@@ -33,7 +43,7 @@ Last synced commit of the letter: `8a1126a` ("jon revision 2", letter state on 2
 - `vipa_paper/main.tex` must NOT load `tabularx`/`array`: revtex4-1 (and 4-2 in TeX Live 2024) throws `Extra \or` on any `>{...}` or `X` column. Table 1 therefore uses plain `p{}` columns and `\tabularnewline`. The old `\usepackage{tabularx}` line is commented out.
 - Power-efficiency table (`tab:tabe1`, now Ext. Data Table 2): `\label` was moved after `\caption` so that `\ref` resolves.
 - Do not wrap text in `\review{}` inside `\section` titles: revtex uppercases the title and turns the colour name into `REVIEWCOLOR` (undefined colour error).
-- Pre-existing: `\cite{Tim_basler}` in the supplement has no bib entry (undefined citation warning).
+- `\cite{Tim_basler}` resolved on 2026-12-04 (bib entry for github.com/tim4431/Basler_Beam_Profiler added).
 - `vipa_paper/figs/device_comparison.pdf` is a copy of `ripa_response_Nature_photonics/figs/device_comparison.pdf` (Table 1 schematic). Keep them identical.
 - `review_materials/working/imd_scaling_check.py` produces the numbers quoted in the supplement section "Intermodulation background of the multi-tone drive" (N = 64, random phases, beta_rms = 0.25/0.5/1 rad -> 4e-5 / 6e-4 / 1.2e-2).
 
@@ -68,4 +78,4 @@ Last synced commit of the letter: `8a1126a` ("jon revision 2", letter state on 2
 - Supplementary Video 1 has been rendered (`D:\Codes\vipa_exp1\exp\250812_scan_pd\movies\SupplementaryVideo1.mp4`, four parts: pulsing Fig. 4c, random access Fig. 4b, sweeping Fig. 4d, split/merge Fig. 4e; 2 ns per movie frame, 25 fps). A `_paperstyle` render with 8 ns per frame also exists; the SI text states 2 ns per frame, so adjust if the other render is submitted. The file still has to be added to the submission package.
 - Supplement figures were reordered on 2026-11-04 so that every figure environment follows the paragraph that first cites it (placement `[!htbp]`); re-check after further edits.
 - Title wording (R3.2) undecided.
-- `Tim_basler` bib entry missing.
+- Final revision: see `review_materials/final_revision/author_checklist.md` for the open items (format phase, author decisions).
