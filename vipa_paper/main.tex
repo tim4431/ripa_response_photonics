@@ -184,7 +184,7 @@ Conventional dispersive devices face intrinsic limitations: diffraction gratings
 Similarly, optical cavities offer high dispersion but only spatially resolve a single output frequency.
 
 Motivated by these considerations, we demonstrate a spatial light modulator using self-imaging VIPAs---which we call \ripa~(RIPAs)---that enable a high-speed display via programmable, frequency-encoded modulation.
-Its update rates exceeds 10~MHz, two orders of magnitude faster than AODs or the recent combined DMD-LCoS-SLM device~\cite{zhang2024scaled}. In what follows, we first outline the operating principle of the RIPA-SLM, then characterize a simplified 1D RIPA, extend it to 2D to demonstrate arbitrary pattern generation, and quantify its performance. Finally, we demonstrate sub-microsecond operation, directly confirming its ability to perform high-speed, multiplexed site addressing.
+Its update rate exceeds 10~MHz, two orders of magnitude faster than AODs or the recent combined DMD-LCoS-SLM device~\cite{zhang2024scaled}. In what follows, we first outline the operating principle of the RIPA-SLM, then characterize a simplified 1D RIPA, extend it to 2D to demonstrate arbitrary pattern generation, and quantify its performance. Finally, we demonstrate sub-microsecond operation, directly confirming its ability to perform high-speed, multiplexed site addressing.
 
 \begin{figure*}[!hbtp]
     \centering
@@ -217,7 +217,7 @@ Its update rates exceeds 10~MHz, two orders of magnitude faster than AODs or the
 \subsection*{Principle of Operation}
 
 
-At a high level, our \ripa- spatial light modulator (RIPA-SLM) operates in three steps, as shown in Fig.~\ref{fig:fig1}\textbf{a}.
+At a high level, our \ripa~spatial light modulator (RIPA-SLM) operates in three steps, as shown in Fig.~\ref{fig:fig1}\textbf{a}.
 First, an electro-optic modulator (EOM) encodes the desired spatial pattern into a set of optical frequency tones via RF sideband modulation, with each optical tone carrying the field for one location in the spatial pattern.
 Second, two cascaded RIPA devices decode each optical tone into a coherent 2D \emph{phased array} with a frequency-dependent phase gradient.
 Third, a focusing lens performs a Fourier transform of this phased array, mapping each optical tone to its corresponding location in the image plane.
@@ -393,7 +393,7 @@ For atomic physics applications, these oscillations are fast compared to sub-MHz
 
 \section*{Discussion}
 \label{sec:discussion}
-We demonstrate a high-speed two-dimensional optical display capable of performing fully-independent site-resolved addressing at an effective frame rate exceeding 10~MHz. The device is powered by a first-of-its-kind ultra-high-resolution spectrometer based on a novel interferometric architecture---the \ripa, which achieves its spectral sensitivity through long path lengths and stabilizes its spatial mode though re-imaging lens-guides.
+We demonstrate a high-speed two-dimensional optical display capable of performing fully-independent site-resolved addressing at an effective frame rate exceeding 10~MHz. The device is powered by a first-of-its-kind ultra-high-resolution spectrometer based on a novel interferometric architecture---the \ripa, which achieves its spectral sensitivity through long path lengths and stabilizes its spatial mode through re-imaging lens-guides.
 The device implements high-bandwidth single-wire electrical modulation (encoding) in the RF domain and low-crosstalk frequency-to-position mapping (decoding) in the optical domain.
 
 By minimizing round-trip power loss and adopting custom micro-fabricated optics, scaling the current system to an $80\times80$ array and beyond can be achieved without increasing the total footprint (see Methods). Specifically, at fixed per-site modulation bandwidth, the optical path length that dominates the footprint scales \emph{down} approximately as $1/N_{x,y}$. \review{A lens-free folded geometry would further shrink the optical footprint to about $10~\mathrm{cm}\times10~\mathrm{cm}$ (see Supplementary Section 12 and Supplementary Fig. 15).} Megapixel-scale resolution can be achieved by combining multiple individually modulated wavelengths, each addressing a distinct free-spectral range of the RIPA (see Supplementary Section 11).
@@ -552,7 +552,7 @@ The source code for simulations and performing experiments are available from th
     \caption{
         \textbf{Detailed schematic of the RIPA system.}
         The experiment operates at a wavelength of 780~nm (red paths, including its sidebands), while an auxiliary $\lambda=785~\mathrm{nm}$ laser (pink paths) provides a reference for active path-length stabilization. Input frequency tones are generated as optical sidebands by driving an electro-optic modulator (EOM) with an arbitrary waveform generator (AWG). An optical amplifier boosts optical power after the EOM. A second-order optical filter isolates the $+1$ modulation sidebands and injects them into the first \ripa~(RIPA).
-        The first RIPA converts the input into a 1D beam array using a microlens array (MLA). This array is transferred via a 4f relay which contains angled elevator mirrors and a Dove prism for spatial alignment (tilt, displacement, and roll) to the second RIPA. The second RIPA employs the same MLA and V-coated 4f telescopes to generate a 2D beam array. A pellicle beamsplitter out-couples the light to a spatial light modulator (SLM) for phase calibration (see Extended Data Fig.~\ref{efig:fige2}) and final imaging (with static phase mask).
+        The first RIPA converts the input into a one-dimensional beam array using a microlens array (MLA). This array is transferred via a 4f relay which contains angled elevator mirrors and a Dove prism for spatial alignment (tilt, displacement, and roll) to the second RIPA. The second RIPA employs the same MLA and V-coated 4f telescopes to generate a two-dimensional beam array. A pellicle beamsplitter out-couples the light to a spatial light modulator (SLM) for phase calibration (see Extended Data Fig.~\ref{efig:fige2}) and final imaging (with static phase mask).
         Active locking of the second RIPA path length is achieved via quadrant photodiodes and piezo-actuated mirrors. Pairs of mirrors mounted on translation stages allow for the independent tuning of round-trip path length (for mode matching) and beam separation (for matching to the MLA pitch).}
     \label{efig:fige1}
 \end{figure*}
@@ -577,7 +577,7 @@ The source code for simulations and performing experiments are available from th
     \includegraphics[width=183mm]{figs/fige3.pdf}
 
     \caption{
-        \textbf{Scanning photodetector for resolving nano-second beam dynamics.}
+        \textbf{Scanning photodetector for resolving nanosecond beam dynamics.}
         \textbf{a}, A photodetector (PD) with a $5~\mu\mathrm{m}$ diameter pinhole is mounted on a 3-axis translation stage to sample the focal plane. The arbitrary waveform generator (AWG), which drives the electro-optic modulator (EOM), is triggered synchronously with the oscilloscope, which records the PD voltage with 2~ns temporal resolution.
         \textbf{b}, Spatio-temporal reconstruction. Raw time-traces recorded at discrete spatial coordinates (inset) are synthesized into a spatio-temporal intensity distribution (data corresponding to Fig.~\ref{fig:fig4}\textbf{d}).
         Stacking these time traces yields a movie of spot dynamics with $5~\mu\mathrm{m} \times 5~\mu\mathrm{m}$ spatial and 2~ns temporal resolution.
@@ -731,7 +731,7 @@ A careful choice of $R=\mathrm{FSR}_1/\mathrm{FSR}_2=N=N_x=N_y$ and $\nu_{k=(i,j
 We image the RIPA-SLM focal plane using a Basler camera (a2A5060-15umBAS), which blocks the $\lambda=785~\text{nm}$ locking-path light by a $\lambda_c=780~\text{nm}$ MaxLine filter (Semrock, LL01-780).
 Using OpenCV~\cite{opencv_library}, we extract interference peak positions and apply local 2D Gaussian fits to determine the $1/e^2$ waists ($w_x$, $w_y$) and peak intensities ($I$).
 This fitting is valid because the interference pattern locally resembles a 2D Gaussian (details in later sections).
-Site-resolved heatmaps of (Fig.~\ref{fig:fig3}\textbf{g}-\textbf{h}) show standard deviations of $\sigma=3.1\%$ for $w_x$ and $\sigma=1.9\%$ for $w_y$, respectively.
+Site-resolved heatmaps (Fig.~\ref{fig:fig3}\textbf{g},\textbf{h}) show standard deviations of $\sigma=3.1\%$ for $w_x$ and $\sigma=1.9\%$ for $w_y$, respectively.
 
 Despite RF system calibration, the intensities $I$ are modulated by a Gaussian envelope which is the Fourier transform of the individual beams' common spatial mode.
 By extracting and compensating for this envelope using the camera data, we achieve an intensity homogeneity of $\sigma=2.6\%$ (Fig.~\ref{fig:fig3}\textbf{f}).
@@ -839,7 +839,7 @@ The resulting mode waist is $w_0=\sqrt{\lambda\,\mathrm{Im}(q)/\pi}$.
 To achieve the maximum alignment stability against mode-mismatch, we operate at $L_\mathrm{rt}=2f_{\mathrm{MLA}}$ and $w_0=\sqrt{f_{\mathrm{MLA}}\lambda/\pi}\sim108~\mu\text{m}$. This configuration corresponds to a Gouy phase $\phi_\mathrm{gouy}=2\arctan(L_\mathrm{rt}/2/\mathrm{Im}(q))=2\arctan(1)=\pi/2$, which is exactly half of the Gouy phase obtained in a confocal cavity.
 We denote this the ``half confocal'' regime.
 Operating in this regime guarantees maximal mode overlap across the 2D phased array in the presence of input mode mismatch or aberration-induced distortions, maintaining high-quality interference.
-Additionally, this condition minimizes the spot size on the MLA pupil ($w_\mathrm{MLA}=\sqrt{2} w_0=\sqrt{2\lambda f/\pi}$) similar to an optical cavity~\cite{jaffe2022understanding,shadmany2025cavity}, therby minimizing the clipping loss.
+Additionally, this condition minimizes the spot size on the MLA pupil ($w_\mathrm{MLA}=\sqrt{2} w_0=\sqrt{2\lambda f/\pi}$) similar to an optical cavity~\cite{jaffe2022understanding,shadmany2025cavity}, thereby minimizing the clipping loss.
 
 
 \subsubsection*{Ray tracing simulations}
@@ -930,7 +930,7 @@ By calculating the focal shift $\delta z$ induced by frequency chirping in both 
 under identical sweeping speeds and focal waist size $w_0^\prime$ in the focal plane.
 Here $\tau_{\mathrm{RIPA}}=\frac{NL_{rt}}{c}$ and $\tau_{\mathrm{AOD}}=\frac{w_0}{v_s}$ denote the characteristic propagation times in RIPA and AOD, respectively.
 Consequently, our current device exhibits a suppressed lensing effect (0.027$\times$) relative to an AOD with a $\tau_{\mathrm{AOD}}\sim 1~\mu\mathrm{s}$ switching time.
-The numerical simulation results presented in Extended Data Fig.~\ref{efig:fige4}\textbf{e} shows the lensing trajectory under linear frequency chirping of various durations ($T=$ 200, 500, and 2000~ns), confirming the fast and continuous steering of the addressing beam with a tolerable lensing effect.
+The numerical simulation results presented in Extended Data Fig.~\ref{efig:fige4}\textbf{e} show the lensing trajectory under linear frequency chirping of various durations ($T=$ 200, 500, and 2000~ns), confirming the fast and continuous steering of the addressing beam with a tolerable lensing effect.
 
 
 
@@ -961,7 +961,7 @@ The numerical simulation results presented in Extended Data Fig.~\ref{efig:fige4
         $2^{\mathrm{nd}}$ RIPA efficiency & $\eta_2=\kappa_2\cdot\sum_{i=0}^{N_x-1} (1-A_2)^i$                & 28.3(5)             \\[3pt] %28.33
         SLM+imaging efficiency            & $\eta_{\mathrm{im}}$                                              & 85(5)               \\[3pt]
         \midrule
-        \textbf{Total system efficiency}  & $\eta=\eta_1\cdot \eta_{\mathrm{rel}}\cdot \eta_2\cdot \eta_{im}$ & \textbf{3.7(1)}     \\
+        \textbf{Total system efficiency}  & $\eta=\eta_1\cdot \eta_{\mathrm{rel}}\cdot \eta_2\cdot \eta_{\mathrm{im}}$ & \textbf{3.7(1)}     \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -969,7 +969,7 @@ The numerical simulation results presented in Extended Data Fig.~\ref{efig:fige4
 The power-efficiency analysis is detailed in Extended Data Table~\ref{tab:tabe1}.
 The round-trip losses $A_1$ and $A_2$ are extracted by fitting the intensity distribution of the output 2D beam array to an exponential decay model.
 These losses comprise out-coupling and internal losses; notably, the second stage incorporates a locking-path beamsplitter ($\kappa_{2,\mathrm{lock}}$) that introduces additional loss.
-The measured total system efficiency of 3.7(1)\% is primarily limited by the out-coupling ratio (see discussion in the following section).
+The measured total system efficiency of 3.7(1)\% is primarily limited by the out-coupling ratio (see ``Tradeoff between power efficiency and linewidth'' below).
 
 The fundamental scalability of the RIPA is governed by internal losses (if the internal loss is high, the beams cannot make many round trips in the RIPA). Transitioning to a planar two-mirror configuration would eliminate the locking path, substantially reducing intrinsic losses.
 Currently, the round-trip loss is 2--3\%, comprising mirror losses ($\sim 1\%$, 1$\times$ Thorlabs BB1-E03, 3$\times$ Thorlabs UM10-45A), lens surface reflections ($\sim1\%$, 8$\times$ V-coated surfaces), and MLA reflections ($\sim1\%$, Edmund Optics \#21-155). Replacing the MLA with a high-reflectivity micromirror array (MMA) would further reduce the surface reflection loss (see Supplementary Section 12).
@@ -1010,7 +1010,7 @@ This tradeoff is remarkably favorable: with sufficiently low internal loss, one 
 
 \subsection{Building a neutral atom processor around the RIPA-SLM}
 % [single qubit gates / moving]
-The frequency-to-position mapping of RIPA provides a natural solution for scalable local control in neutral atom arrays. This mapping supports two complementary modes of operation, as illustrated in Extended Data Fig.~\ref{efig:fige6} \textbf{first,} static addressing: the RIPA-SLM is used to address selected atomic qubits at fixed locations for single-qubit internal-state manipulation (Extended Data Fig.~\ref{efig:fige6}\textbf{a}); \textbf{second,} reconfigurable moving: the RIPA-SLM dynamically produces moving tweezers for coherent atom transport and rearrangement (Extended Data Fig.~\ref{efig:fige6}\textbf{b-c}). Thus, the RIPA-SLM architecture combines local control and reconfiguration in a single frequency-multiplexed optical platform.
+The frequency-to-position mapping of RIPA provides a natural solution for scalable local control in neutral atom arrays. This mapping supports two complementary modes of operation, as illustrated in Extended Data Fig.~\ref{efig:fige6}: \textbf{first,} static addressing: the RIPA-SLM is used to address selected atomic qubits at fixed locations for single-qubit internal-state manipulation (Extended Data Fig.~\ref{efig:fige6}\textbf{a}); \textbf{second,} reconfigurable moving: the RIPA-SLM dynamically produces moving tweezers for coherent atom transport and rearrangement (Extended Data Fig.~\ref{efig:fige6}\textbf{b-c}). Thus, the RIPA-SLM architecture combines local control and reconfiguration in a single frequency-multiplexed optical platform.
 
 % [RIPA is not a resonant device]
 Because of its frequency variation across the image plane, the RIPA-SLM is not intended for \emph{direct} resonant single-photon operations on individual atoms. Instead, it can address individual atoms through operations that are weakly dependent on the single-photon detuning, including dispersive light shifts, Raman transitions, and far-detuned trapping potentials.

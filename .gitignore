@@ -27,3 +27,6 @@ tmp/
 .DS_Store
 Thumbs.db
 .env
+
+# generated final-submission package (review_materials/final_revision/tools/build_submission.py)
+submission/

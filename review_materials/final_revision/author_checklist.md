@@ -31,31 +31,31 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | C2 | Define all acronyms used in figures (in the figure or its caption) | style | done |
 | C3 | Extended Data Figure numbering starts at 1 | style | done |
 | C4 | Main text at most 3000 words | content | on hold |
-| C5 | Section order of the main file | format | todo |
-| C6 | Source Data files for all graphs (Figures and Extended Data) | format | todo |
-| C7 | Raw data underlying the figures as source data | format | todo |
-| C8 | Source Data format notes | format | todo |
+| C5 | Section order of the main file | format | done |
+| C6 | Source Data files for all graphs (Figures and Extended Data) | format | done |
+| C7 | Raw data underlying the figures as source data | format | needs author |
+| C8 | Source Data format notes | format | done |
 | D1 | Refer to specific Supplementary Information items | style | done |
-| D2 | Extended Data images and legends out of the main file | format | todo |
+| D2 | Extended Data images and legends out of the main file | format | done |
 | D3 | "significant" only in the statistical sense | style | done |
-| E1 | Final artwork guidelines | format | todo |
+| E1 | Final artwork guidelines | format | needs author |
 | E2 | All figures, tables and Extended Data cited in numerical order | style | done |
 | E3 | Shadings/symbols defined by a key in the image, no coloured symbols in captions | style + format | in progress |
 | F1 | Data and code in a public repository | format | in progress |
-| F2 | Data Availability statement (Methods), repository DOIs in the reference list | format | todo |
+| F2 | Data Availability statement (Methods), repository DOIs in the reference list | format | needs author |
 | G1 | References in numerical order and complete | style | needs author |
-| G2 | Single .tex file with the .bbl pasted in | format | todo |
+| G2 | Single .tex file with the .bbl pasted in | format | done |
 | H1 | Competing interests statement | style + author | needs author |
 | H2 | Funding statement separate from the Acknowledgements | style | done |
 | I1 | Supplementary Figures: data points, n, axes/error bars/scale bars, statistics | style | needs author |
-| J1 | File sizes ~30 MB | format | todo |
-| J2 | Main file in LaTeX | format | todo |
-| J3 | Figures as individual vector files with editable text | format | todo |
-| J4 | Extended Data figures as individual files, legends in the Inventory | format | todo |
-| J5 | Extended Data tables as individual .xlsx/.csv/.docx files | format | todo |
+| J1 | File sizes ~30 MB | format | done |
+| J2 | Main file in LaTeX | format | done |
+| J3 | Figures as individual vector files with editable text | format | needs author |
+| J4 | Extended Data figures as individual files, legends in the Inventory | format | done |
+| J5 | Extended Data tables as individual .xlsx/.csv/.docx files | format | done |
 | J6 | Supplementary Information: no title page, table of contents on page 1 | style | done |
 | J7 | Third-party rights (check Extended Data 1, 3, 7) | author | needs author |
-| K1 | Inventory of Supporting Information | format | todo |
+| K1 | Inventory of Supporting Information | format | done |
 | K2 | Upload list | format | todo |
 
 ---
@@ -147,30 +147,32 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 >
 > *Title, Author list, Affiliations, Abstract, Main text, Acknowledgements, Funding Statement, Author Contributions Statement, Competing Interests Statement, Tables, Figure Legends/Captions (for main text figures), References, Methods, Data Availability, Code Availability (if relevant), Methods-only references*
 
-- Type: `format` · Status: `todo`
-- Notes: Current order: ... Competing Interests, References, Data Availability, Code Availability, Extended Data figures and tables, Methods. Funding is inside the Acknowledgements (see H2).
-- Response:
+- Type: `format` · Status: `done`
+- Notes: Current order: ... Competing Interests, References, Data Availability, Code Availability, Extended Data figures and tables, Methods. Funding is inside the Acknowledgements (see H2). Done 2026-12-05 by review_materials/final_revision/tools/build_submission.py, which generates submission/main.tex from the working vipa_paper/main.tex (the working file keeps its layout). No tables in the main text.
+- Response: The main manuscript file now follows the required order: title, author list, affiliations, abstract, main text, Acknowledgements, Funding, Author Contributions, Competing Interests, figure legends (Figs. 1-4), references, Methods (ending with Data Availability and Code Availability) and the Methods-only references.
 
 ### C6. Source Data for all graphs (docx row 28)
 
 > Please supply Source Data files for all data presented in graphs within the Figures and Extended Data.
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Notes: Built 2026-12-05 in the data repository (source_data/, generators source_data/scripts/, tools/make_source_data.py): the numbers are captured from the plotting scripts at draw time; each zip independently re-verified against the published panels; byte-reproducible. Open figure questions found while building them are listed under 'Open author questions (Source Data checks)' at the end of this file.
+- Response: Source Data are supplied for every figure that shows data in graphs: Figs. 2-4 and Extended Data Figs. 4-7 (Fig. 1 and Extended Data Figs. 1-3 are schematics). Each Source Data file is a .zip of .csv files with a README that gives, for every file, the panel, content, columns and units; all are listed in the Inventory of Supporting Information.
 
 ### C7. Raw data as source data (docx row 29)
 
 > Please consider making the raw data underlying your figures available to readers as source data files.
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `needs author`
+- Notes: Depends on the Zenodo DOI (F1/F2).
+- Response: The data plotted in all figures, the plotting scripts and the figure source files are deposited at Zenodo [DOI]; the raw camera and photodetector files (proprietary formats, ~9 GB) are available from the corresponding author on request.
 
 ### C8. Source Data format (docx row 30)
 
 > Notes on Source Data format: - Numerical source data files may be supplied in .xls(x), .csv, .txt or .zip format - Image source data files may be supplied in .tif, .jpg, .pdf or .zip format. - Separate files should be supplied for each Figure. - Source Data files must be listed in the Inventory of Supporting Information - Source Data files may be provided for Figures and Extended Data only. For Supplementary Information items, please supply source data as Supplementary Data files (or for image data such as uncropped, unprocessed scans of blots and gels, at the end of the Supplementary Information file).
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Response: The Source Data files are .zip archives of .csv files, one per figure, and are listed in the Inventory of Supporting Information. No Source Data are supplied for Supplementary Information items.
 
 ## D. Main text
 
@@ -186,8 +188,9 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 > Please remove the extended data images and legends/captions from the main article file, and supply them as separate figure files. Legends/Captions for the Extended Data items should be supplied in the Inventory of Supporting Information
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Notes: Done 2026-12-05 (build_submission.py; tables and Inventory by make_extended_data_tables.py / make_inventory.py). References cited only in Extended Data Table 1 (three datasheets) are kept at the end of the Methods reference list.
+- Response: The Extended Data figures and tables and their legends have been removed from the main article file. Extended Data Figs. 1-7 are supplied as separate PDF files and Extended Data Tables 1 and 2 as .docx files; their legends are given in the Inventory of Supporting Information.
 
 ### D3. "significant" (docx row 36)
 
@@ -205,8 +208,9 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 >
 > https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `needs author`
+- Notes: 2026-12-05: artwork typo 'Dichoric' fixed. Verification found: Extended Data Fig. 7 is 188 mm wide (max 183 mm); Extended Data Fig. 1 uses 10.5-14 pt text; Extended Data Fig. 2 has text below 5 pt (2.9 pt glyph, 4.5 pt atom numbers in panel c); Extended Data Figs. 6 and 7 (raw Matplotlib PDFs) give a pdffonts font-type mismatch warning. See Q14.
+- Response: The figures follow the final artwork guidelines (vector PDF, embedded fonts, at most 183 mm wide, 5-7 pt text). [pending the author decision on Q14]
 
 ### E2. Cited in numerical order (docx row 42)
 
@@ -250,9 +254,9 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 >
 > For clinical datasets or third party data, please ensure that the statement adheres to our policy (https://www.nature.com/nature-research/editorial-policies/reporting-standards#availability-of-data)
 
-- Type: `format` · Status: `todo`
-- Notes: Current statement says data are available on request "due to the proprietary file formats". To be rewritten once the repository and its DOI exist.
-- Response:
+- Type: `format` · Status: `needs author`
+- Notes: Current statement says data are available on request "due to the proprietary file formats". To be rewritten once the repository and its DOI exist. 2026-12-05: the author will write the statement. Requirements: DOI in the statement and in the reference list; mention Source Data; raw data on request is fine.
+- Response: [Authors are writing the Data Availability statement: it must cite the Zenodo DOI (also as an entry in the reference list: authors, title, Zenodo, identifier, year) and mention the Source Data files.]
 
 ## G. References
 
@@ -270,8 +274,9 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 > Please ensure your LaTeX file is submitted as a single, complete file rather than separate bibliography or style files. If you wish to use BibTeX, please copy the reference list from the .bbl file, paste it into the main manuscript .tex file, and delete the associated \bibliography and \bibliographystyle commands. Before submission, please ensure that the complete .tex file compiles successfully on your own system with no errors or warnings.
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Notes: Done 2026-12-05: submission/main.tex compiles alone (pdflatex x3) with 0 warnings. For the upload file only, the float, placeins and hyperref packages are dropped (revtex4-1 warns about them); url.sty is loaded instead. Main-text references 1-64, Methods/Extended Data references 65-86 in a second list with continued numbering.
+- Response: The manuscript is supplied as a single LaTeX file with the reference list pasted from the .bbl file (the bibliography and bibliography-style commands were removed). It compiles on its own without errors or warnings.
 
 ## H. End matter
 
@@ -318,36 +323,38 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 > Unless otherwise stated please limit individual file sizes to approximately 30MB. We strongly encourage the use of repositories for large datasets or source data due to size considerations.
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Response: All files are below 30 MB (largest: Supplementary Video 1, 10.3 MB; Fig. 1, 6.1 MB).
 
 ### J2. Main file format (docx row 70)
 
 > Please supply the main manuscript file in either Microsoft Word or LaTeX format
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Response: The main manuscript file is supplied in LaTeX format.
 
 ### J3. Vector figures (docx row 71)
 
 > Please provide figures as individual vector files with editable text. Acceptable file types for figures are .ai, .eps, .pdf, .ppt or Chem Draw for fully editable vector-based art. For detailed guidance on figure preparation, see https://www.nature.com/documents/aj-artworkguidelines.pdf
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `needs author`
+- Notes: Verification 2026-12-05: the axis/tick/legend text of Fig. 3b,c,e-h, Fig. 4b-e and Extended Data Fig. 5b,c is part of 600-ppi PNG panels embedded in the Inkscape figures, so it is not editable text. Fix = re-export those panels from the data-repo scripts as vector (pdf.fonttype 42) and re-place them in the SVGs (question Q14).
+- Response: All figures are supplied as individual vector PDF files with embedded fonts. [Panels whose labels are still embedded as images: to be re-exported as vector art, or keep as is - author decision.]
 
 ### J4. Extended Data figure files (docx row 72)
 
 > Please provide Extended Data figures as individual files in .tiff, .jpg, .pdf, .png, or .eps format, and provide legends/captions for each in the Inventory of Supporting Information. Please also ensure that each Extended Data figure is cited within the main manuscript text.
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Response: Extended Data Figs. 1-7 are supplied as individual PDF files, their legends are in the Inventory of Supporting Information, and each is cited in the main text in numerical order.
 
 ### J5. Extended Data table files (docx row 73)
 
 > Please provide Extended Data tables as individual files in .xlsx, .csv, or .docx format, or if this is not possible in .jpg, .tif, or .eps format, and provide legends/captions for each in the Inventory of Supporting Information. Please also ensure that each Extended Data table is cited within the main manuscript text.
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Notes: Table 1 citation numbers follow the upload file's reference numbering (from the final .aux).
+- Response: Extended Data Tables 1 and 2 are supplied as individual .docx files, their legends are in the Inventory of Supporting Information, and both are cited in the main text.
 
 ### J6. Supplementary Information front page (docx row 74)
 
@@ -381,8 +388,9 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 >
 > The inventory must be completed with details of all Supplementary Information, Extended Data and Source Data files. Please download from: http://www.nature.com/documents/Inventory_of_Supporting_Information_2021.docx
 
-- Type: `format` · Status: `todo`
-- Response:
+- Type: `format` · Status: `done`
+- Notes: Generated 2026-12-05 from Nature's 2021 template by make_inventory.py (rerun after caption/title changes).
+- Response: The Inventory of Supporting Information lists the Supplementary Information PDF, Supplementary Video 1, Extended Data Figs. 1-7 and Tables 1-2 with their legends, and all Source Data files.
 
 ### K2. Upload list (docx rows 90-99)
 
@@ -411,3 +419,34 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | 2026-12-04 | A4, C2 | main.tex | Author request: RIPA-SLM kept as one term. Captions of Figs. 1, 4 and Extended Data Figs. 1, 2 now read "\ripa~spatial light modulator (RIPA-SLM)" (was split into "(RIPA) ... (SLM), or RIPA-SLM"); bare RIPA/SLM defined in a closing abbreviation line. Missed "2D" in the abstract spelt out. |
 | 2026-12-04 | A4 | main.tex | Author decision: "megahertz-rate" reverted to "MHz-rate" (unit symbol, not an acronym). |
 | 2026-12-04 | I1 | supplement.tex | Supplementary Fig. 16 caption: the acronym is IFFT (as in the artwork), not FFT; panel c restored to "4096-point IFFT on the field-programmable gate array (FPGA)". SI text of the RF tone synthesis section: IFFT, DAC and FPGA defined at first use. |
+| 2026-12-05 | C5, D2, G2, J1-J5, K1 | submission/ (generated) | `review_materials/final_revision/tools/build_submission.py` writes the upload package from the working files: single clean `main.tex` (no `\review`, no line numbers, no comments; journal section order; Extended Data floats removed with their references hard-coded; .bbl pasted as two lists, 64 + 22 references), `main.pdf` (check copy), Fig1-4.pdf, Extended_Data_Fig1-7.pdf, clean Supplementary_Information.pdf, Source Data, Supplementary Video 1, Extended Data Tables 1-2 (.docx) and the Inventory (`--docs`). Compiles alone with 0 warnings. |
+| 2026-12-05 | E1 | figs/fige1.pdf, figs/fige6.pdf (+ OneDrive SVG/PDF originals, data repo) | Artwork typo 'Dichoric' -> 'Dichroic' (Extended Data Figs. 2 and 3): text edited in the SVGs; in the PDFs the glyph order was swapped in the content stream (incremental save), so nothing else in the files changed (render diff confined to the word). Originals backed up in the session scratchpad. |
+| 2026-12-05 | G1 | references.bib | Four datasheet entries (Meadowlark, TI DLP7000, AA DTS, O/E Land FBG) printed no URL (it was hidden in `\href`): URL moved to the `url` field, so the reference list now shows it, as for the code repositories. |
+| 2026-12-05 | C2 | main.tex | Extended Data Fig. 3 legend: '1D'/'2D' beam array spelt out; Extended Data Fig. 5 title 'nano-second' -> 'nanosecond'; Extended Data Table 2: eta_im subscript upright. |
+| 2026-12-05 | J6 | supplement.tex | Section title 'Scaling the RIPA to 80x80': math wrapped in `\texorpdfstring` (removes the hyperref bookmark warnings; printed text unchanged). |
+| 2026-12-05 | C6-C8, F1 | data repo | Source Data zips (Figs. 2-4, Extended Data Figs. 4-7) with generators, `tools/capture_plot_data.py`, `tools/source_data_io.py`, `tools/make_source_data.py`; `supplementary_video_1/` (2 ns render matching the SI text, frame data, renderer, export script); MANIFEST, README, requirements updated. |
+| 2026-12-05 | G1 | references.bib | Reference formatting (all cited entries): 16 arXiv preprints normalized to Nature's 'Preprint at https://arxiv.org/abs/ID (year)' (they printed a bare number, a duplicated URL+number, or 'arXiv preprint arXiv:ID'); 2 broken page ranges (60--67, 1075--1080); proper nouns/acronyms protected from BibTeX lowercasing in 21 titles (MHz, 2D, 3D, QED, Ising, Hubbard, Hawking, Bose-Einstein, Airy, Yb, Butterworth, Fabry-Perot, NA, Fourier, Raman, Clifford, RSA, Rydberg, T, CNOT); 8 journal names in title case (Nature Photonics, Science, Optics Express, ...). 0 BibTeX warnings. Before-copy in the session scratchpad. |
+| 2026-12-05 | style | main.tex, supplement.tex | Copy-edit typos found by the verification: 'update rates exceeds' -> 'update rate exceeds'; stray hyphen in '\ripa- spatial light modulator (RIPA-SLM)'; 'though' -> 'through'; 'therby' -> 'thereby'; 'results ... shows' -> 'show'; 'heatmaps of (Fig. 3g-h)' -> 'heatmaps (Fig. 3g,h)'; colon after 'as illustrated in Extended Data Fig. 2'; Methods cross-reference 'see discussion in the following section' (pointed at 'Power handling') -> names 'Tradeoff between power efficiency and linewidth'. SI: removed the leftover sentence 'The above discussion is also available in the Supplementary Information.' (Section 12). |
+| 2026-12-05 | K2 | build_submission.py | Package layout: `submission/upload/` holds exactly the files to upload; `main_check.pdf`, `PACKAGE.md` and `build/` stay outside. Upload file: `\date{}` (no 'Dated' line), 'References' heading on the main list, guard against losing text in the Extended Data block. Independent verification (3 agents): text fidelity pass (all paragraphs identical), numbering pass (64 + 22 references, Extended Data refs, Supplementary Section/Fig. numbers), compliance issues -> Q13, Q14. |
+
+## Open author questions (Source Data and package checks, 2026-12-05)
+
+Found while building and independently verifying the Source Data and Supplementary Video 1. None is changed in the
+manuscript or figures; the Source Data describe what is plotted.
+
+| # | Item | Question |
+| --- | --- | --- |
+| Q1 | Fig. 3f, caption + Methods | The caption/Methods say "peak intensities (I)" from 2D Gaussian fits, but the plotted map (and its 2.6 % spread) is the box-integrated spot intensity; the Gaussian-fit peak amplitudes of the same scan spread by 5.9 %. Change the wording to "integrated spot intensity", or confirm otherwise. |
+| Q2 | Methods (envelope compensation) | Methods says the Gaussian envelope is "extracted and compensated using the camera data"; no correction is applied in the analysis of the plotted values (scan series 9_0 -> 9_3 suggests the RF amplitudes were pre-compensated). Confirm the wording. |
+| Q3 | Fig. 4b, 4e, Extended Data Fig. 5c (x axis) | x is drawn at 2.0 um per line-cut point, but the photodetector scan step is 2.526 um (no binning), so the x axes are about 0.8x too short. Confirm the scale. |
+| Q4 | Extended Data Fig. 5b (axes), Fig. 4d | Pixels are 2x2 bins of the 2.526 um scan grid (5.05 um), but ED Fig. 5b is drawn at 2.5 um per pixel (axes 2x too small); the caption's 5 um resolution and the spot size support 5.05 um. |
+| Q5 | Extended Data Fig. 4d | The solid "sinusoidal fit" uses guessed amplitude/frequency/offset (frequency scaled by 0.97); only the phase is fitted. Keep "fit" in the caption or redraw with fitted parameters. |
+| Q6 | Extended Data Fig. 6e | Colour bar labelled t/T (0-1), but the colours span t = 0 to 2T. Relabel t/(2T) or change the mapping. |
+| Q7 | Extended Data Fig. 6c vs Fig. 4c | ED Fig. 6c normalizes the same trace to 0.99 x the on level, so its shaded 10-90 % interval is 42 ns while Fig. 4c (and the text) give 44(1) ns. Remove the 0.99 factor? |
+| Q8 | Extended Data Fig. 6d | Simulation file ripa_params_10_xa.npz: are these the parameters of the 8x9 device of this work? |
+| Q9 | Fig. 2c | Line-cuts are each normalized and scaled to a Gaussian envelope (sigma 175 um) that differs from panel b's envelope (sigma 230 um, w = 460 um); the caption does not say so. Acceptable? |
+| Q10 | Supplementary Video 1 | Both renders in vipa_exp1/.../movies are 8 ns per frame; the SI says 2 ns. A 2 ns render (96 s, 10.3 MB, identical to make_paper_movie.py --dt-ns 2) is now in the data repo and the package. Submit that one? SI "~10^7" -> exact "2 x 10^7"? Part 2 starts with a 1.8 s freeze (window starts before the data). |
+| Q11 | Main text | Supplementary Video 1 is not cited in the main text (pointer removed in the earlier round). Add a citation (e.g. Fig. 4 caption or Dynamic Operation)? |
+| Q12 | Inventory | Reporting Summary set to "No" (not requested by the checklist). Correct? Video legend title "Measured dynamics of the RIPA-SLM" OK? |
+| Q13 | Fig. 3 legend vs text | The Fig. 3 legend says the 80x80 array reaches 10^-4 crosstalk 'at a separation of 13 waists'; the main text and Methods say 13.5 waists. Which value? |
+| Q14 | Artwork (J3, E1) | (a) The text inside Fig. 3b,c,e-h, Fig. 4b-e and Extended Data Fig. 5b,c is part of embedded 600-ppi PNG panels (not editable). Re-export those panels as vector from the data-repo scripts and re-place them in the SVGs, or accept? (b) Extended Data Fig. 7 is 188 mm wide (max 183); Extended Data Fig. 1 text is 10.5-14 pt (guideline 5-7 pt); Extended Data Fig. 2 has 2.9-4.5 pt text. Fix in the artwork? |
