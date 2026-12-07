@@ -512,6 +512,12 @@ def main():
         run(py + [str(TOOLS / "make_inventory.py")] + extra, REPO)
         report.append("Extended Data tables and Inventory rebuilt (Table 1 citation numbers from the final main.aux)")
 
+    # 7b. Third Party Rights Table (filled by make_third_party_table.py from Nature's template; checklist J7)
+    tprt = REPO / "review_materials" / "final_revision" / "Third_Party_Rights_Table.docx"
+    if tprt.exists():
+        shutil.copy2(tprt, UPLOAD / tprt.name)
+        report.append("Third Party Rights Table copied (%s)" % tprt.name)
+
     # 8. inventory of the package
     rows = []
     for f in sorted(UPLOAD.iterdir()):

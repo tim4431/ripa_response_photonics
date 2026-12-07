@@ -77,6 +77,43 @@ THIRD_PARTY = {"figures/extended_data/ed_fig2_ripa_quantum_computer", "figures/e
                "figures/supplementary/sfig01_alignment_toolbox", "figures/supplementary/sfig02_ripa_alignment",
                "figures/supplementary/sfig13_polarization_phase_correction", "figures/supplementary/sfig14_scaling_up"}
 
+# files changed for a reason other than the path adjustment (default note below)
+CHANGE_NOTE = {
+    "figures/extended_data/ed_fig7_efficiency_linewidth_tradeoff/fige6_0.py":
+        "final revision, 2026-12-07: saves the tight bounding box without Matplotlib's 0.1 in white margin, so that "
+        "the figure is 183 mm wide; the plot itself is unchanged",
+}
+_VEC = ("The plot panels ({panels}) were exported from the scripts as 600-dpi PNGs and placed in the Inkscape file. "
+        "For the final version of the paper the PNG panels inside `{pdf}` were replaced by vector PDFs of the same panels "
+        "(editable text), made from the same scripts; position, size and appearance are unchanged (checked at 600 dpi). "
+        "The `.svg` still contains the PNG panels. To redo this step, export the `.svg` to PDF in Inkscape and run "
+        "`tools/vector_panels/vectorize_figures.py` (instructions in that file).")
+_FONT = ("The Myriad Pro fonts that Matplotlib embedded in `{pdf}` were converted to TrueType outlines with "
+         "`tools/fix_cff_fonts.py` (text and positions unchanged); a fresh script output differs from `{pdf}` only in this "
+         "font encoding.")
+# how the final PDF differs from a plain Inkscape export of the .svg / from the script output
+FINAL_PDF_NOTE = {
+    "figures/main/fig3_2d_image_synthesis": _VEC.format(pdf="fig3.pdf", panels="b, c and e-h"),
+    "figures/main/fig4_dynamic_operation": _VEC.format(pdf="fig4.pdf", panels="b-e"),
+    "figures/extended_data/ed_fig5_scanning_photodetector": _VEC.format(pdf="ed_fig5.pdf", panels="b and c"),
+    "figures/extended_data/ed_fig2_ripa_quantum_computer":
+        "For the final version of the paper, text smaller than 5 pt in `ed_fig2.pdf` was enlarged in the PDF itself: "
+        "atom numbers, kets and subscripts to 5 pt in place; in e^{i Delta_ac t} the exponent to 6 pt and its subscript "
+        "'ac' to 5 pt, with the expression and the following |e><e| re-centred in their box (moved by less than 1 mm). "
+        "Nothing else moved. The `.svg` keeps the original sizes.",
+    "figures/extended_data/ed_fig6_simulations": _FONT.format(pdf="ed_fig6.pdf"),
+    "figures/extended_data/ed_fig7_efficiency_linewidth_tradeoff": _FONT.format(pdf="ed_fig7.pdf"),
+    "figures/supplementary/sfig03_grating_gaussian": _FONT.format(pdf="sfig03.pdf"),
+    "figures/supplementary/sfig04_rf_eom_filter_calibration": _FONT.format(pdf="sfig04.pdf"),
+    "figures/supplementary/sfig07_crosstalk_directions": _FONT.format(pdf="sfig07.pdf"),
+    "figures/supplementary/sfig09_lattice_configurations": _FONT.format(pdf="sfig09.pdf"),
+    "figures/supplementary/sfig16_rf_tone_synthesis": _FONT.format(pdf="sfig16.pdf"),
+}
+for _f, _p in [("figures/main/fig3_2d_image_synthesis", "fig3.pdf"), ("figures/main/fig4_dynamic_operation", "fig4.pdf"),
+               ("figures/extended_data/ed_fig5_scanning_photodetector", "ed_fig5.pdf")]:
+    FINAL_PDF_NOTE[_f] += " " + _FONT.format(pdf=_p).replace("a fresh script output differs from `%s` only in this "
+                                                              "font encoding." % _p, "this is part of `vectorize_figures.py`.")
+
 for folder, (label, title, panels) in INFO.items():
     files = [r for r in rows if r["path"].startswith(folder + "/")]
     lines = ["# %s: %s" % (label, title), ""]
@@ -90,10 +127,13 @@ for folder, (label, title, panels) in INFO.items():
         lines += ["", "## Reproduce", "", "Run each script from its own folder (scripts read their data with paths relative to that folder; Python environment: see the top-level README):", "", "```"]
         lines += [("(cd %s && python %s)" % (os.path.dirname(x), os.path.basename(x)) if os.path.dirname(x) else "python %s" % x) for x in [os.path.relpath(r["path"], folder).replace("\\", "/") for r in scripts]]
         lines += ["```", "", "Each script writes its panel next to itself; the panels were then assembled into the final figure in Inkscape (`.svg`) where applicable."]
+    if folder in FINAL_PDF_NOTE:
+        lines += ["", FINAL_PDF_NOTE[folder]]
     mod = [r for r in files if r["modified_from_source"] == "yes"]
     if mod:
         lines += ["", "**Changed from the original working copy:** " + "; ".join(
-            "`%s` (only the input/output path was adjusted for this repository)" % os.path.basename(r["path"]) for r in mod) + "."]
+            "`%s` (%s)" % (os.path.basename(r["path"]), CHANGE_NOTE.get(r["path"], "only the input/output path was adjusted for this repository"))
+            for r in mod) + "."]
     lines += ["", "## Files", "", "| File | Role | Size |", "| --- | --- | --- |"]
     for r in files:
         size = int(r["bytes"])
@@ -101,7 +141,7 @@ for folder, (label, title, panels) in INFO.items():
         lines += ["| `%s` | %s | %s |" % (os.path.relpath(r["path"], folder).replace("\\", "/"), r["role"], s)]
     if folder in THIRD_PARTY:
         lines += ["", "## Third-party material", "",
-                  "Some optics symbols in the `.svg` are taken from the ComponentLibrary by Alvise Vianello (CC BY-NC 4.0), "
+                  "Some optics symbols in the `.svg` and `.pdf` are taken from the ComponentLibrary by Alvise Vianello (CC BY-NC 4.0), "
                   "derived from the gwoptics ComponentLibrary by Alexander Franzen (CC BY-NC 3.0); see `LICENSE-DATA.md`."]
     open(os.path.join(OUT, folder, "README.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print("wrote", len(INFO), "READMEs")

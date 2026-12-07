@@ -19,5 +19,5 @@ if note:
         sec2 = sec2.replace("- Response:", "- Notes: " + note + "\n- Response:", 1)
 sec2 = re.sub(r"- Response:[^\n]*", lambda mm: "- Response: " + resp, sec2, count=1)
 t = t.replace(sec, sec2)
-open(md, "w", encoding="utf-8").write(t)
+open(md, "w", encoding="utf-8", newline="\n").write(t)
 print("updated", iid, status)
