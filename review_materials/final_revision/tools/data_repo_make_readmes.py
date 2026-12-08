@@ -38,7 +38,7 @@ INFO = {
         ("b", "calibrated phase mask", "`fige2a_0.py`", "`slm_cal_phase_6.npz`"),
         ("c, d", "interference fringes and line-cut with sinusoidal fit", "`fige2cd_0.py`", "`demo_data/slm_cal_phase_fit_demo_(7, 5).npz`")]),
     "figures/extended_data/ed_fig5_scanning_photodetector": ("Extended Data Fig. 5", "Scanning photodetector for resolving nanosecond beam dynamics", [
-        ("a", SCHEM, "`ed_fig5.svg`", "-"),
+        ("a", "CAD render of the scanning photodetector (Autodesk Fusion), annotated in Inkscape; no numerical data", "`ed_fig5.svg`", "-"),
         ("b", "spatio-temporal reconstruction", "`fige3b_2.py`", "`fig5_data4_crossing_2_dense.npz`"),
         ("c", "reconstructed 1D trajectories", "`fige3cd_0.py`", "`data12_random_access_1_column_linecuts.npz`, `data3_cont_0_column_linecuts.npz`, `data8_zigzag_2_column_linecuts.npz`")]),
     "figures/extended_data/ed_fig6_simulations": ("Extended Data Fig. 6", "Simulated interference patterns and experimental validation", [
@@ -82,6 +82,18 @@ CHANGE_NOTE = {
     "figures/extended_data/ed_fig7_efficiency_linewidth_tradeoff/fige6_0.py":
         "final revision, 2026-12-07: saves the tight bounding box without Matplotlib's 0.1 in white margin, so that "
         "the figure is 183 mm wide; the plot itself is unchanged",
+    "figures/extended_data/ed_fig5_scanning_photodetector/ed_fig5.svg":
+        "final revision, 2026-12-07: the manufacturer's logos, web address and part numbers were painted over in both "
+        "copies of the embedded CAD render, as in `ed_fig5.pdf`",
+    "figures/supplementary/sfig05_pattern_formation_concept/draw_intensity_pattern_concept.py":
+        "the output path was adjusted and the header comment rewritten for this repository",
+    "figures/supplementary/sfig16_rf_tone_synthesis/draw_rf_tone_synthesis.py":
+        "the output path was adjusted and the header comment rewritten for this repository",
+    "analysis/intermodulation_check/imd_scaling_check.py":
+        "the header comment was rewritten for this repository; the calculation is unchanged",
+    "figures/extended_data/ed_fig1_device_comparison/ed_fig1.svg":
+        "final revision, 2026-12-07: a leftover document title from an earlier slide was removed from the metadata, "
+        "as in `ed_fig1.pdf`; the drawing is unchanged",
 }
 _VEC = ("The plot panels ({panels}) were exported from the scripts as 600-dpi PNGs and placed in the Inkscape file. "
         "For the final version of the paper the PNG panels inside `{pdf}` were replaced by vector PDFs of the same panels "
@@ -113,6 +125,12 @@ for _f, _p in [("figures/main/fig3_2d_image_synthesis", "fig3.pdf"), ("figures/m
                ("figures/extended_data/ed_fig5_scanning_photodetector", "ed_fig5.pdf")]:
     FINAL_PDF_NOTE[_f] += " " + _FONT.format(pdf=_p).replace("a fresh script output differs from `%s` only in this "
                                                               "font encoding." % _p, "this is part of `vectorize_figures.py`.")
+FINAL_PDF_NOTE["figures/extended_data/ed_fig5_scanning_photodetector"] += (
+    " In the CAD render of panel a, the manufacturer's logos and web address (on the photodetector's label and on the "
+    "pinhole cap and its rim) and the part numbers (on the label, below the pinhole and on the rim) were painted over "
+    "with the colour of the surface they sit on (on the shaded right part of the rim, with the shading of the rows "
+    "above and below); nothing else in the render changed. The `.svg` carries the same change, so an export of it "
+    "needs no further step for this.")
 
 for folder, (label, title, panels) in INFO.items():
     files = [r for r in rows if r["path"].startswith(folder + "/")]

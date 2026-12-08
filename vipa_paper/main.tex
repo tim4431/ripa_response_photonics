@@ -84,13 +84,9 @@
 \newcommand{\Harvard}{Department of Physics, Harvard University, Boston, MA}
 \newcommand{\Chicago}{Department of Physics, The University of Chicago, Chicago, IL}
 
-% \newcommand{\review}[1]{\textcolor{purple}{#1}}
 \definecolor{reviewcolor}{HTML}{9381FF}
-% \review{} marks the changes of the Nature Photonics revision round (purple); use the plain definition for the clean version.
 \newcommand{\review}[1]{\textcolor{reviewcolor}{#1}}
-% \newcommand{\review}[1]{#1}
-% \newcommand{\review}[1]{{\color{RoyalBlue}{#1}}}
-% \newcommand{\review}[1]{\textcolor{orange!90!black}{#1}}
+
 
 \newcommand{\expect}[1]{\langle{#1}\rangle}
 \newcommand{\bra}[1]{\langle{#1}|}
@@ -102,7 +98,8 @@
 
 \begin{document}
 % \bibliographyunit[\chapter]
-\title{A 10 Megahertz Spatial Light Modulator}
+\def\ripa{Re-Imaging Phased Array}
+\title{A 10 Megahertz Spatial Light Modulator via a \ripa}
 
 \author{Xin Wei}\thanks{These authors contributed equally.}
 \affiliation{\Applied}
@@ -122,7 +119,6 @@
 
 % \begin{bibunit}
 
-\def\ripa{Re-Imaging Phased Array}
 
 % \begin{abstract}
 % Rapid and programmable shaping of light fields is central to modern microscopy~\cite{Hell2007,Vettenburg2014,fahrbach2010microscopy}, display technologies, optical communications and sensing~\cite{takeda1982fourier,richardson2013space,bozinovic2013terabit}, quantum engineering~\cite{steinhauer2016observation,clark2017collective,Chiu2018,Yan2023,Yamazaki2010,baum2022optical,Orsi2024,marsh2025multimode}, and quantum information processing~\cite{graham2022multi,radnaev2025universal,manetsch2025tweezer,endres2016atom,lam2021demonstration,chiu2025continuous,li2025fastcontinuouscoherentatom,Chow2024,bluvstein2024logical,guo2025towards}.
@@ -140,20 +136,20 @@
 
 % \end{abstract}
 
-
+% [nature photonics version, with no citation]
 \begin{abstract}
-    Rapid and programmable shaping of light fields is central to modern microscopy, display technologies, optical communications and sensing, quantum engineering, and quantum information processing.
+    Rapid, programmable shaping of light fields is central to modern microscopy, display, sensing, optical communications, and quantum information processing.
     % [Current technologies]
-    Current wavefront shaping technologies face a fundamental dichotomy: liquid-crystal-on-silicon spatial light modulators offer high pixel count but suffer from low refresh rates, while acousto-optic deflectors provide moderate speed with restricted optical beam geometries. Though recent advances in photonic integrated circuits achieve fast switching, there is currently no tool that provides MHz-rate, continuous motion, and arbitrarily reconfigurable control over a set of diffraction-limited spots.
+    Current wavefront shaping technologies face a fundamental dichotomy: liquid-crystal-on-silicon spatial light modulators offer high pixel count but low refresh rates, while acousto-optic deflectors provide moderate speed but with restricted beam geometries. Though recent photonic integrated circuits achieve fast switching, no current tool provides MHz-rate, continuous motion, and arbitrarily reconfigurable control over a set of diffraction-limited spots.
     % [Here we ...]
-    Here we introduce a new class of spatial light modulator that provides both two-dimensional pixel geometry and high speed.
-    The device operates by encoding spatial information in frequency bins via a broadband optical phase modulator, and decoding them via a first-of-its-kind, high-resolution two-dimensional spectrometer.
+    Here we introduce a new class of spatial light modulator combining two-dimensional pixel geometry with high speed.
+    The device encodes spatial information in frequency bins via a broadband optical phase modulator, and decodes them via a first-of-its-kind, high-resolution two-dimensional spectrometer.
     % [For Specialist]
-    The spectrometer, based on the architecture which we call the \ripa, achieves its sensitivity through long path-lengths, enabled by intra-spectrometer re-imaging lens-guides.
+    The spectrometer, using an architecture which we call the \ripa, achieves its sensitivity through long path-lengths, enabled by intra-spectrometer re-imaging lens-guides.
     % [We demonstrate]
-    We demonstrate site-resolved optical pulsing with a 44(1)~ns rise time, corresponding to frame rates exceeding 10 million frames per second, as well as arbitrary, reconfigurable two-dimensional addressing and multi-site operations, including asynchronous, independent beam motion, splitting, and recombination.
+    We demonstrate site-resolved optical pulsing with a 44(1)~ns rise time (exceeding 10 million frames per second), alongside arbitrary, reconfigurable two-dimensional addressing and multi-site operations, including asynchronous, independent beam motion, splitting, and recombination.
     % [Broader perspective]
-    Leveraging these tools opens new horizons in rapid optical manipulation of matter across science, from fast, scalable control that approaches the inertial and radiation limits of atoms in quantum processors, to dynamically programmable, microsecond-resolved illumination in microscopy and neuro-biological imaging.
+    These tools open new horizons in rapid optical manipulation of matter, from fast, scalable control approaching the inertial limits of atoms in quantum processors, to programmable, microsecond-resolved illumination in microscopy and neuro-biological imaging.
 
 \end{abstract}
 
@@ -411,7 +407,7 @@ Note added in proof: After submission of this work, we became aware of a concurr
 \section*{Acknowledgements}
 We thank Hengyun Zhou, Bichen Zhang and Bowen Li for helpful discussions and feedback during the drafting of this paper.
 We thank Marius Jürgensen for his valuable input on the geometric design.
-The optical component symbols in our schematics are adapted from the ComponentLibrary by Alvise Vianello, based on the gwoptics ComponentLibrary by Alexander Franzen (\url{http://www.gwoptics.org/ComponentLibrary/}).
+Optics symbols are adapted from the gwoptics ComponentLibrary (A. Franzen) and its extension by A. Vianello.
 
 
 \section*{Funding}
@@ -948,19 +944,19 @@ The numerical simulation results presented in Extended Data Fig.~\ref{efig:fige4
     \label{tab:tabe1}
     \begin{tabular}{lll}
         \toprule
-        \textbf{Quantity}                 & \textbf{Symbol}                                                   & \textbf{Value (\%)} \\
+        \textbf{Quantity}                 & \textbf{Symbol}                                                            & \textbf{Value (\%)} \\
         \midrule
-        $1^{\mathrm{st}}$ RIPA RT loss    & $A_1=\kappa_1+l_1$                                                & 5.1(9)              \\ %5.14
-        \quad - Out-coupling              & $\kappa_1$                                                        & 2.9(7)              \\ %2.98
-        \quad - Internal loss             & $l_1$                                                             & 2.2(1.1)            \\ %2.16
-        $1^{\mathrm{st}}$ RIPA efficiency & $\eta_1=\kappa_1\cdot\sum_{j=0}^{N_y-1} (1-A_1)^j$                & 21.9(2)             \\[3pt]
-        Relay system efficiency           & $\eta_{\mathrm{rel}}$                                             & 70.6(4)             \\[3pt]
-        $2^{\mathrm{nd}}$ RIPA RT loss    & $A_2=\kappa_{2,\mathrm{lock}}+\kappa_2+l_2$                       & 19.8(1.8)           \\
-        \quad - Locking path              & $\kappa_{2,\mathrm{lock}}$                                        & 9.7(9)              \\ %9.72
-        \quad - Out-coupling              & $\kappa_{2}$                                                      & 6.8(7)              \\ %6.76
-        \quad - Internal loss             & $l_2$                                                             & 3.3(2.2)            \\ %3.31
-        $2^{\mathrm{nd}}$ RIPA efficiency & $\eta_2=\kappa_2\cdot\sum_{i=0}^{N_x-1} (1-A_2)^i$                & 28.3(5)             \\[3pt] %28.33
-        SLM+imaging efficiency            & $\eta_{\mathrm{im}}$                                              & 85(5)               \\[3pt]
+        $1^{\mathrm{st}}$ RIPA RT loss    & $A_1=\kappa_1+l_1$                                                         & 5.1(9)              \\ %5.14
+        \quad - Out-coupling              & $\kappa_1$                                                                 & 2.9(7)              \\ %2.98
+        \quad - Internal loss             & $l_1$                                                                      & 2.2(1.1)            \\ %2.16
+        $1^{\mathrm{st}}$ RIPA efficiency & $\eta_1=\kappa_1\cdot\sum_{j=0}^{N_y-1} (1-A_1)^j$                         & 21.9(2)             \\[3pt]
+        Relay system efficiency           & $\eta_{\mathrm{rel}}$                                                      & 70.6(4)             \\[3pt]
+        $2^{\mathrm{nd}}$ RIPA RT loss    & $A_2=\kappa_{2,\mathrm{lock}}+\kappa_2+l_2$                                & 19.8(1.8)           \\
+        \quad - Locking path              & $\kappa_{2,\mathrm{lock}}$                                                 & 9.7(9)              \\ %9.72
+        \quad - Out-coupling              & $\kappa_{2}$                                                               & 6.8(7)              \\ %6.76
+        \quad - Internal loss             & $l_2$                                                                      & 3.3(2.2)            \\ %3.31
+        $2^{\mathrm{nd}}$ RIPA efficiency & $\eta_2=\kappa_2\cdot\sum_{i=0}^{N_x-1} (1-A_2)^i$                         & 28.3(5)             \\[3pt] %28.33
+        SLM+imaging efficiency            & $\eta_{\mathrm{im}}$                                                       & 85(5)               \\[3pt]
         \midrule
         \textbf{Total system efficiency}  & $\eta=\eta_1\cdot \eta_{\mathrm{rel}}\cdot \eta_2\cdot \eta_{\mathrm{im}}$ & \textbf{3.7(1)}     \\
         \bottomrule

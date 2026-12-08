@@ -3,7 +3,8 @@
 The paper figures were assembled in Inkscape from 600-dpi PNG panels, so their axis labels are not
 editable text. This script re-runs the panel scripts of the data repository, exports each panel as a
 vector PDF that matches the PNG (export_vector_panel.py), swaps the PNGs inside the paper PDFs for
-those panels (swap_panels.py) and compares old and new at 600 dpi (compare_figures.py).
+those panels (swap_panels.py), converts the fonts (fix_cff_fonts.py), removes the Thorlabs logos from
+the render in fige3.pdf (ed_fig5_hide_brand.py) and compares old and new at 600 dpi (compare_figures.py).
 Everything else in the figure PDFs (schematics, photos, layout) is left as it is.
 
 usage: python make_vector_figures.py <out_dir> [--data-repo D:/Codes/Github/ripa_data_and_code]
@@ -66,6 +67,8 @@ def main():
         run([py, "-I", HERE / "swap_panels.py", FIGS_IN / (fig + ".pdf"), d / svg, a.out / (fig + ".pdf")] + pairs)
         # Matplotlib embeds the CFF-based Myriad Pro as a TrueType font; make it valid (see fix_cff_fonts.py)
         run([py, "-I", HERE.parent / "fix_cff_fonts.py", a.out / (fig + ".pdf"), a.out / (fig + ".pdf")])
+        if fig == "fige3":  # Extended Data Fig. 5a: remove the manufacturer's logos from the CAD render
+            run([py, "-I", HERE.parent / "ed_fig5_hide_brand.py", a.out / "fige3.pdf", a.out / "fige3.pdf"])
         run([py, "-I", HERE / "compare_figures.py", FIGS_IN / (fig + ".pdf"), a.out / (fig + ".pdf"), fig, a.out])
 
 

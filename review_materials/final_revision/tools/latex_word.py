@@ -161,6 +161,10 @@ def label_numbers(aux_labels: dict[str, str], warn=print) -> dict[str, str]:
 
 def main_tex_metadata(tex: str) -> dict[str, str]:
     title, _ = read_group(tex, tex.index('\\title') + len('\\title'))
+    # expand argument-free macros defined in the file, e.g. \def\ripa{Re-Imaging Phased Array}
+    for d in re.finditer(r'^[ \t]*\\def\\([A-Za-z]+)(?=\{)', tex, re.M):
+        body, _ = read_group(tex, d.end())
+        title = re.sub(r'\\%s(?![A-Za-z])(?:\{\})?' % d.group(1), lambda _m: body, title)
     m = re.search(r'\\author\{([^}]*)\}\s*(?:\\thanks\{[^}]*\}\s*)?\\email\{([^}]*)\}', tex)
     return {'title': ' '.join(title.split()),
             'corresponding_author': m.group(1).strip() if m else '',
