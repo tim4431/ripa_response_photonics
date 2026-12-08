@@ -264,7 +264,7 @@ where $P_k$ is the power in tone $k$, and the carrier-leakage and detector backg
     	\textbf{Anisotropic scaling of crosstalk along different spatial directions.} 
          Crosstalk as a function of normalized distance $d/w_0^\prime$ for $8 \times 9$ (blue) and $100 \times 100$ (red) phased arrays.
          Markers representing experimental data for the $8 \times 9$ device agrees with theory (solid and dashed curves).
-         The scaling is highly anisotropic: the x-axis exhibits the slowest decay ($\sim d^{-1.9}$), while the diagonal direction shows the steepest decay ($\sim d^{-3.8}$); the azimuthal average (radial) yields an intermediate scaling of $\sim d^{-3.0}$. The deviation of experimental diagonal data at large distances is attributed to the system noise floor ($10^{-3}$) stemming from carrier leakage.}
+         The scaling is highly anisotropic: the x-axis exhibits the slowest decay ($\sim d^{-2.0}$), while the diagonal direction shows the steepest decay ($\sim d^{-4.0}$); the azimuthal average (radial) yields an intermediate scaling of $\sim d^{-3.1}$. The deviation of experimental diagonal data at large distances is attributed to the system noise floor ($10^{-3}$) stemming from carrier leakage.}
 	\label{sfig:figs4}
 \end{figure*}
 
@@ -286,7 +286,7 @@ Classical Monte Carlo simulations~\cite{Tim_atom_classical_mc} of atom dynamics 
     	\textbf{Crosstalk from RIPA and its impact on non-targeted (spectator) qubits.} 
          \textbf{a}, Local optical addressing of selected atomic qubits inevitably exposes spectator qubits to residual light, which can drive unintended rotations and thereby introduce Pauli errors. 
          \textbf{b}, During RIPA transport passing static spatial light modulator (SLM) traps, crosstalk can cause heating and atom loss, as well as additional AC Stark shifts, for atoms in the static trap.
-         \textbf{c-d}, Classical Monte Carlo simulations of the transport geometry in \textbf{b} show the average heating versus transverse separation $d/w$, where w is the fitted Gaussian waist of the passing trap. Both acousto-optic deflector (AOD) traps (\textbf{c}) and RIPA traps (\textbf{d}) simulation results reveal that the heating decreases rapidly with increasing separation and becomes negligible beyond a threshold distance (about $1.5~w$). The static SLM trap depth is $500~\mu\text{K}$, data are averaged over a wide range of trap-moving speeds, and error bars denote $\pm 1\sigma$.
+         \textbf{c-d}, Classical Monte Carlo simulations of the transport geometry in \textbf{b} show the average heating versus transverse separation $d/w$, where w is the fitted Gaussian waist of the passing trap. Both acousto-optic deflector (AOD) traps (\textbf{c}) and RIPA traps (\textbf{d}) simulation results reveal that the heating decreases rapidly with increasing separation and becomes negligible beyond a threshold distance (about $1.5~w$). The static SLM trap depth is $500~\mu\text{K}$. Each point is the mean over $n=100$ trap speeds, logarithmically spaced from 8 to $128~\text{mm}~\text{s}^{-1}$; at each speed, the heating is the kinetic-temperature gain of an ensemble of 100 simulated atoms. Error bars denote one standard deviation over the $n=100$ speeds.
          }
 	\label{sfig:crosstalk_demo}
 \end{figure*}
@@ -392,7 +392,7 @@ In Panels \textbf{b}-\textbf{c}, we replot the splitting dynamics shown in Fig.~
 
 
 \section{\review{Supplementary Video 1}}
-\review{Supplementary Video~1 shows the measured dynamics of the RIPA-SLM reconstructed from the scanning-photodetector data (Methods, ``Time-domain (transient) characterization'') at the native 2~ns temporal and $5~\mu\mathrm{m}$ spatial resolution. Each movie frame shows the intensity distribution in the image plane at one instant, with the elapsed time indicated; one movie frame corresponds to 2~ns of real time, so the playback is slowed down by a factor of $\sim10^{7}$. The video consists of four parts, which correspond to the panels of Fig.~4 of the main text:}
+\review{Supplementary Video~1 shows the measured dynamics of the RIPA-SLM reconstructed from the scanning-photodetector data (Methods, ``Time-domain (transient) characterization''), which have 2~ns temporal and $5~\mu\mathrm{m}$ spatial resolution. Each movie frame shows the intensity distribution in the image plane at one instant, with the elapsed time indicated; consecutive movie frames are 8~ns apart in real time, so the playback is slowed down by a factor of $5\times10^{6}$. The video consists of four parts, which correspond to the panels of Fig.~4 of the main text:}
 \begin{enumerate}[label=\arabic*.]
     \item \review{\textbf{Pulsing} (Fig.~4\textbf{c}): a single spot switched on for $1~\mu$s, showing the 44~ns rising and falling edges.}
     \item \review{\textbf{Random access} (Fig.~4\textbf{b}): random-access addressing across a four-site registry, with a new frame every 200~ns.}

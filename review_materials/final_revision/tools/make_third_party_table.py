@@ -1,19 +1,28 @@
 """Fill Nature's Third Party Rights Table (thirdpartyrights-origres.docx) for the ComponentLibrary symbols.
 
 usage: python make_third_party_table.py <template.docx> <out.docx>
-(python-docx needed; the template is https://www.nature.com/documents/thirdpartyrights-origres.docx)
+(python-docx needed; the template is https://www.nature.com/documents/thirdpartyrights-origres.docx. The
+filled table can also serve as the template: every filled cell is overwritten.)
 
-Only the author columns 1-6 are filled. The figures are those whose SVG shares path geometry with the
-ComponentLibrary files in the drawing folder (checked 2026-12-04, see author_checklist.md J7).
+Only the author columns 1-6 are filled. The corresponding author is read from \\email in main.tex. The figures
+are those whose SVG shares path geometry with the ComponentLibrary files in the drawing folder (checked
+2026-12-04, see author_checklist.md J7).
 """
 import sys
+from pathlib import Path
 
-import docx
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import latex_word as lw  # noqa: E402
+
+docx = lw.import_docx()
 
 template, out = sys.argv[1:3]
+meta = lw.main_tex_metadata(lw.read_tex(lw.PAPER / "main.tex"))
+if not meta["corresponding_author"]:
+    sys.exit("main.tex: no \\author{...}\\email{...} found")
 d = docx.Document(template)
 head, table = d.tables[1], d.tables[2]
-head.rows[0].cells[1].text = "Jonathan Simon"
+head.rows[0].cells[1].text = meta["corresponding_author"]
 head.rows[1].cells[1].text = "NPHOT-2026-07-01753A"
 
 HOLDER = ("Alvise Vianello (ComponentLibrary, https://github.com/amv213/ComponentLibrary), based on the gwoptics "

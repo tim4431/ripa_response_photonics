@@ -30,3 +30,6 @@ Thumbs.db
 
 # generated final-submission package (review_materials/final_revision/tools/build_submission.py)
 submission/
+
+# python-docx for the final-revision tools (filled with: python -m pip install --target .pylib python-docx)
+.pylib/
