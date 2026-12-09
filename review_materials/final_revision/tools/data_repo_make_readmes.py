@@ -101,7 +101,8 @@ CHANGE_NOTE = {
     "figures/supplementary/sfig07_crosstalk_directions/figs4.py":
         "2026-12-08: the power laws are fitted over the whole 100x100 theory curves (as for the -3.1 quoted in the "
         "main text) instead of skipping the first five points, so the labels read -2.0 / -3.1 / -4.0 instead of "
-        "-1.9 / -3.0 / -3.8; the curves are unchanged",
+        "-1.9 / -3.0 / -3.8, and the y axis reads Crosstalk instead of Crosstalk (Azimuthal Avg.), since the panel also "
+        "shows the diagonal and x-axis cuts; the curves are unchanged",
     "figures/extended_data/ed_fig6_simulations/fige4_d.py":
         "2026-12-08: panel e is coloured by the time since the start of the chirp, (t - T/2)/T "
         "clipped to 0-1 (the chirp runs from T/2 to 3T/2 in the simulated window 0-2T; before, the colour spanned the "
@@ -115,6 +116,12 @@ CHANGE_NOTE = {
     "figures/extended_data/ed_fig1_device_comparison/ed_fig1.svg":
         "2026-12-07: a leftover document title from an earlier slide was removed from the metadata, "
         "as in `ed_fig1.pdf`; the drawing is unchanged",
+    "figures/supplementary/sfig08_crosstalk_spectator_qubits/sfig08.svg":
+        "2026-12-08: the panel b legend reads moving traps instead of AOD traps (the moving trap is an AOD or a "
+        "RIPA trap), and the legend box and the page are 3.3 mm wider for the longer label, as in `sfig08.pdf`",
+    "figures/supplementary/sfig14_scaling_up/sfig14.svg":
+        "2026-12-08: text fixes, as in `sfig14.pdf`: 1D/2D phased array (was 1d/2d), (no aberr.) (was (no abbr.)), "
+        "eliminates (was elminates), footprint. (was footprint !) and rot 90° (was a superscript o)",
 }
 _VEC = ("The plot panels ({panels}) were exported from the scripts as 600-dpi PNGs and placed in the Inkscape file. "
         "For the final version of the paper the PNG panels inside `{pdf}` were replaced by vector PDFs of the same panels "
@@ -142,6 +149,11 @@ FINAL_PDF_NOTE = {
     "figures/supplementary/sfig09_lattice_configurations": _FONT.format(pdf="sfig09.pdf"),
     "figures/supplementary/sfig16_rf_tone_synthesis": _FONT.format(pdf="sfig16.pdf"),
 }
+_TXT = ("For the final version of the paper, the text changes listed below were made in `{pdf}` itself (only the "
+        "affected text changed; glyphs missing from the embedded font subset were added from Myriad Pro) and repeated "
+        "in the `.svg`, so an Inkscape export of the `.svg` gives the same drawing.")
+FINAL_PDF_NOTE["figures/supplementary/sfig08_crosstalk_spectator_qubits"] = _TXT.format(pdf="sfig08.pdf")
+FINAL_PDF_NOTE["figures/supplementary/sfig14_scaling_up"] = _TXT.format(pdf="sfig14.pdf")
 for _f, _p in [("figures/main/fig3_2d_image_synthesis", "fig3.pdf"), ("figures/main/fig4_dynamic_operation", "fig4.pdf"),
                ("figures/extended_data/ed_fig5_scanning_photodetector", "ed_fig5.pdf")]:
     FINAL_PDF_NOTE[_f] += " " + _FONT.format(pdf=_p).replace("a fresh script output differs from `%s` only in this "

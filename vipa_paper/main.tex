@@ -722,7 +722,7 @@ Here we present the methods used to characterize the RIPA in terms of its freque
 \subsubsection*{Frequency-domain (static) characterization}
 We detail the methods used to characterize the frequency-domain response of RIPA shown in Fig.~\ref{fig:fig3}.
 
-First, we calibrate the RF frequency and amplitude responses of the system. We vary the RF modulation frequency $\nu_k^{\mathrm{mod}}$ from 9 to 13~GHz and measure the power in the $+1$ sideband ($I$) after the EOM and filter. The RF amplitude response is similarly calibrated by varying the RF output amplitude $A_k$ across the 8-Bit AWG range (0-255); see Supplementary Fig. 4 for the calibration curve.
+First, we calibrate the RF frequency and amplitude responses of the system. We vary the RF modulation frequency $\nu_k^{\mathrm{mod}}$ from 9 to 13.5~GHz and measure the power in the $+1$ sideband ($I$) after the EOM and filter. The RF amplitude response is similarly calibrated by varying the RF output amplitude $A_k$ across the 8-Bit AWG range (0-255); see Supplementary Fig. 4 for the calibration curve.
 
 Leveraging the calibration data $I(\nu_k^{\mathrm{mod}},A_k)$, we generate highly uniform arbitrary patterns and characterize their quality.
 We drive the EOM with a single RF frequency and sweep across the first RIPA's free spectral range ($\mathrm{FSR}_1\sim 3~\mathrm{GHz}$) over an $11\times 11$ grid to characterize the interference peaks within the first Brillouin zone. Given $R=\mathrm{FSR}_1/\mathrm{FSR}_2\approx24.6$, we modulate the frequencies as $\nu_{k=(i,j)}^{\mathrm{mod}}=(2\cdot i+j/N)\cdot \mathrm{FSR}_2$ to address a quasi-squared grid.
@@ -733,7 +733,7 @@ A careful choice of $R=\mathrm{FSR}_1/\mathrm{FSR}_2=N=N_x=N_y$ and $\nu_{k=(i,j
 We image the RIPA-SLM focal plane using a Basler camera (a2A5060-15umBAS), which blocks the $\lambda=785~\text{nm}$ locking-path light by a $\lambda_c=780~\text{nm}$ MaxLine filter (Semrock, LL01-780).
 Using OpenCV~\cite{opencv_library}, we extract interference peak positions and apply local 2D Gaussian fits to determine the $1/e^2$ waists ($w_x$, $w_y$).
 This fitting is valid because the interference pattern locally resembles a 2D Gaussian (details in later sections). The spot intensity $I$ is the camera signal integrated over a square region of about $120~\mu$m around each spot.
-Site-resolved heatmaps (Fig.~\ref{fig:fig3}\textbf{g},\textbf{h}) show standard deviations of $\sigma=3.1\%$ for $w_x$ and $\sigma=1.9\%$ for $w_y$, respectively.
+Site-resolved heatmaps (Fig.~\ref{fig:fig3}\textbf{g,h}) show standard deviations of $\sigma=3.1\%$ for $w_x$ and $\sigma=1.9\%$ for $w_y$, respectively.
 
 Despite RF system calibration, the intensities $I$ are modulated by a Gaussian envelope which is the Fourier transform of the individual beams' common spatial mode.
 By extracting and compensating for this envelope using the camera data, we achieve an intensity homogeneity of $\sigma=2.6\%$ (Fig.~\ref{fig:fig3}\textbf{f}).
@@ -904,10 +904,10 @@ The resulting magnification increases clipping loss, which remains acceptable be
 
 
 \subsubsection*{Off-focal intensity distribution}
-Numerical simulations confirm that the intensity distribution beyond the focal plane approximates that of a Gaussian beam (Extended Data Fig.~\ref{efig:fige4}\textbf{d},\textbf{f}).
+Numerical simulations confirm that the intensity distribution beyond the focal plane approximates that of a Gaussian beam (Extended Data Fig.~\ref{efig:fige4}\textbf{d,f}).
 This behavior can be understood intuitively by treating the 2D phased array as a ``distributed'' large beam with a tilted wavefront and a quasi-continuous amplitude profile.
 Simulations at discrete frequencies demonstrate that changing the phase difference $\varphi_x$ shifts the beam ``waist'' along the $x$ direction, while its $z$-position remains fixed.
-The intensity asymmetry along the $x$ axis in Extended Data Fig.~\ref{efig:fige4}\textbf{d},\textbf{f} results from monotonic power decay due to round-trip losses.
+The intensity asymmetry along the $x$ axis in Extended Data Fig.~\ref{efig:fige4}\textbf{d,f} results from monotonic power decay due to round-trip losses.
 
 
 \subsubsection*{Tolerance to misalignment}
@@ -1012,7 +1012,7 @@ This tradeoff is remarkably favorable: with sufficiently low internal loss, one 
 
 \subsection{Building a neutral atom processor around the RIPA-SLM}
 % [single qubit gates / moving]
-The frequency-to-position mapping of RIPA provides a natural solution for scalable local control in neutral atom arrays. This mapping supports two complementary modes of operation, as illustrated in Extended Data Fig.~\ref{efig:fige6}: \textbf{first,} static addressing: the RIPA-SLM is used to address selected atomic qubits at fixed locations for single-qubit internal-state manipulation (Extended Data Fig.~\ref{efig:fige6}\textbf{a}); \textbf{second,} reconfigurable moving: the RIPA-SLM dynamically produces moving tweezers for coherent atom transport and rearrangement (Extended Data Fig.~\ref{efig:fige6}\textbf{b-c}). Thus, the RIPA-SLM architecture combines local control and reconfiguration in a single frequency-multiplexed optical platform.
+The frequency-to-position mapping of RIPA provides a natural solution for scalable local control in neutral atom arrays. This mapping supports two complementary modes of operation, as illustrated in Extended Data Fig.~\ref{efig:fige6}: \textbf{first,} static addressing: the RIPA-SLM is used to address selected atomic qubits at fixed locations for single-qubit internal-state manipulation (Extended Data Fig.~\ref{efig:fige6}\textbf{a}); \textbf{second,} reconfigurable moving: the RIPA-SLM dynamically produces moving tweezers for coherent atom transport and rearrangement (Extended Data Fig.~\ref{efig:fige6}\textbf{b,c}). Thus, the RIPA-SLM architecture combines local control and reconfiguration in a single frequency-multiplexed optical platform.
 
 % [RIPA is not a resonant device]
 Because of its frequency variation across the image plane, the RIPA-SLM is not intended for \emph{direct} resonant single-photon operations on individual atoms. Instead, it can address individual atoms through operations that are weakly dependent on the single-photon detuning, including dispersive light shifts, Raman transitions, and far-detuned trapping potentials.

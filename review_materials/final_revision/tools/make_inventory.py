@@ -13,7 +13,7 @@ Filled in, following the template's own instructions:
     legends are converted from the captions in main.tex (bold panel letters,
     italics, Unicode symbols, sub/superscripts, \\ref -> printed numbers);
   * Supplementary Information PDF: present, file name, numerical description
-    (counted from supplement.toc/.aux/.bbl); Reporting Summary: No;
+    (counted from the clean SI build, submission/build/si, or from supplement.toc/.aux/.bbl); Reporting Summary: No;
   * Additional Supplementary Files: Supplementary Video 1 with the description
     of the SI section "Supplementary Video 1";
   * Source Data: one row per Source Data file.
@@ -243,13 +243,21 @@ def video_legend(supp_tex: str, conv: lw.Converter):
 
 
 def si_description(paper: Path) -> str:
-    toc = (paper / 'supplement.toc').read_text(encoding='utf-8')
+    # the clean SI compiled by build_submission.py (always fresh when the build calls this script); otherwise
+    # the auxiliary files of a compile of the working supplement.tex
+    build = paper.parent / 'submission' / 'build' / 'si'
+    d, stem = (build, 'si_clean') if (build / 'si_clean.toc').exists() else (paper, 'supplement')
+    for ext in ('toc', 'aux', 'bbl'):
+        if not (d / ('%s.%s' % (stem, ext))).exists():
+            raise SystemExit('%s.%s not found in %s: compile the supplement (or run build_submission.py) first'
+                             % (stem, ext, d))
+    toc = (d / ('%s.toc' % stem)).read_text(encoding='utf-8')
     secs = re.findall(r'\\contentsline \{section\}\{\\numberline \{(\d+)\}', toc)
     video = re.search(r'\\numberline \{(\d+)\}[^\n]*Supplementary Video 1', toc)
-    aux = (paper / 'supplement.aux').read_text(encoding='utf-8')
+    aux = (d / ('%s.aux' % stem)).read_text(encoding='utf-8')
     figs = sorted({int(n) for lab, n in re.findall(r'\\newlabel\{(sfig:[^}]*)\}\{\{(\d+)\}', aux)})
     tabs = sorted({int(n) for lab, n in re.findall(r'\\newlabel\{(stab:[^}]*)\}\{\{(\d+)\}', aux)})
-    bbl = (paper / 'supplement.bbl').read_text(encoding='utf-8')
+    bbl = (d / ('%s.bbl' % stem)).read_text(encoding='utf-8')
     nref = len(re.findall(r'\\bibitem', bbl))
     parts = ['Supplementary Sections %s–%s' % (secs[0], secs[-1])]
     if video:
