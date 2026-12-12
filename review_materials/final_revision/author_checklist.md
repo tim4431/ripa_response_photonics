@@ -446,9 +446,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | 2026-12-07 | F2 | main.tex | Data Availability: 'The experimental data ... upon request, due to the proprietary file formats ...' -> 'Source data are provided with this paper. Other data that support the findings of this study are available from the corresponding author upon request.' (author: Zenodo later). |
 | 2026-12-07 | J7 | figs/fige3.pdf, data repo ed_fig5.pdf/.svg, tools/ed_fig5_hide_brand.py, vector_panels/make_vector_figures.py | Extended Data Fig. 5a: Thorlabs logos and web address painted over in the CAD render (author request); make_vector_figures.py now applies it after the panel swap. Data-repo README: panel a described as a Fusion CAD render; note on the removal. |
 | 2026-12-07 | J7 | main.tex | Acknowledgements: credit sentence shortened to 'Optics symbols are adapted from the gwoptics ComponentLibrary (A. Franzen) and its extension by A. Vianello.' (author). |
-| 2026-12-07 | A2, A3 | main.tex | Title -> 'A 10 Megahertz Spatial Light Modulator via a Re-Imaging Phased Array' (
-ipa defined before 	itle); abstract shortened to 204 words; commented 
-eview variants removed (author's own edits). |
+| 2026-12-07 | A2, A3 | main.tex | Title -> 'A 10 Megahertz Spatial Light Modulator via a Re-Imaging Phased Array' (`\ripa` defined before `\title`); abstract shortened to 204 words; commented `\review` variants removed (author's own edits). |
 | 2026-12-07 | J7 | figs/fige3.pdf, data repo ed_fig5.pdf/.svg, tools/ed_fig5_hide_brand.py | Extended Data Fig. 5a: part numbers APD130A2, P5K and SM1M05 removed from the CAD render as well (author request). |
 | 2026-12-07 | style | figs/device_comparison.pdf (both copies), data repo ed_fig1.pdf/.svg | Extended Data Fig. 1: leftover PDF/SVG document title 'Slide 13 ...' removed; drawing unchanged (render identical at 600 dpi). |
 | 2026-12-07 | F1 | data repo | Script headers rewritten without review-process wording (Figure R1, annotation P3.1, R3 reply, response TeX) and without the private ripa_rfsoc repository name: sfig05, sfig16, analysis/intermodulation_check. |
