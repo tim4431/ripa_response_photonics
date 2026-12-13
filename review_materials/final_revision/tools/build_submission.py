@@ -127,11 +127,12 @@ def unwrap(s, macro):
 
 
 def remove_review_definition(s):
+    """Drop the \\review colour definition if it is still there (removed from main.tex on 2026-12-12)."""
     for pat in (r"\\definecolor\{reviewcolor\}\{HTML\}\{[0-9A-Fa-f]+\}[ \t]*\n",
                 r"\\newcommand\{\\review\}\[1\]\{\\textcolor\{reviewcolor\}\{#1\}\}[ \t]*\n"):
         s, k = re.subn(pat, "", s)
-        if k != 1:
-            die("expected one match of %r in the preamble, found %d" % (pat, k))
+        if k > 1:
+            die("expected at most one match of %r in the preamble, found %d" % (pat, k))
     return s
 
 
