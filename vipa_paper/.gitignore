@@ -4,3 +4,5 @@ main.bbl
 main.pdf
 supplement.pdf
 supplement.bbl
+.gamma/
+.gammaignore
