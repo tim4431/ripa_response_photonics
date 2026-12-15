@@ -551,7 +551,7 @@ The source code for simulations and performing experiments is available from the
     \caption{
         \textbf{Detailed schematic of the RIPA system.}
         The experiment operates at a wavelength of 780~nm (red paths, including the modulation sidebands), while an auxiliary $\lambda=785~\mathrm{nm}$ laser (pink paths) provides a reference for active path-length stabilization. Input frequency tones are generated as optical sidebands by driving an electro-optic modulator (EOM) with an arbitrary waveform generator (AWG). An optical amplifier boosts optical power after the EOM. A second-order optical filter isolates the $+1$ modulation sidebands and injects them into the first \ripa~(RIPA).
-        The first RIPA converts the input into a one-dimensional beam array using a microlens array (MLA). This array is transferred via a 4f relay which contains angled elevator mirrors and a Dove prism for spatial alignment (tilt, displacement, and roll) to the second RIPA. The second RIPA employs the same MLA and V-coated 4f telescopes to generate a two-dimensional beam array. A pellicle beamsplitter out-couples the light to a spatial light modulator (SLM) for phase calibration (see Extended Data Fig.~\ref{efig:fige2}) and final imaging (with a static phase mask).
+        The first RIPA converts the input into a one-dimensional beam array using a microlens array (MLA). This array is transferred via a 4f relay which contains angled elevator mirrors and a Dove prism for spatial alignment (tilt, displacement, and roll) to the second RIPA. The second RIPA employs an identical MLA and V-coated 4f telescopes to generate a two-dimensional beam array. A pellicle beamsplitter out-couples the light to a spatial light modulator (SLM) for phase calibration (see Extended Data Fig.~\ref{efig:fige2}) and final imaging (with a static phase mask).
         Active locking of the second RIPA path length is achieved via quadrant photodiodes and piezo-actuated mirrors. Pairs of mirrors mounted on translation stages allow for the independent tuning of round-trip path length (for mode matching) and beam separation (for matching to the MLA pitch).}
     \label{efig:fige1}
 \end{figure*}
@@ -627,7 +627,7 @@ The source code for simulations and performing experiments is available from the
                                  & \textbf{LCoS-SLM}                                                            & \textbf{DMD}                              & \textbf{Crossed AODs}                                     & \textbf{RIPA-SLM (This work)}                              \tabularnewline
         \midrule
         Pixel count$^{a}$        & \raggedright $\bf{1024\times1024}$~\cite{meadowlark1024datasheet}            & $1024\times768$~\cite{tiDLP7000datasheet} & $\sim450\times450$~\cite{aaDTSdatasheet}                  & \raggedright $8\times9$ (present); $80\times80$ (proposed) \tabularnewline
-        Response time$^{b}$      & $\sim1$~ms~\cite{meadowlark1024datasheet}                                    & $12.5~\mu$s~\cite{tiDLP7000datasheet}     & $\sim7.5~\mu$s~\cite{aaDTSdatasheet}                      & $\bf{44(1)~\text{ns}}$                                     \tabularnewline
+        Response time$^{b}$      & $\sim1$~ms~\cite{meadowlark1024datasheet}                                    & $12.5~\mu$s~\cite{tiDLP7000datasheet}     & $\sim7.5~\mu$s~\cite{aaDTSdatasheet}                      & \textbf{44(1)~ns}                                     \tabularnewline
         Speed set by             & \raggedright Liquid-crystal dynamics                                         & Mirror mechanics                          & \raggedright Speed of acoustic wave                       & \textbf{Speed of light}                                    \tabularnewline
         Encoding                 & \raggedright Computed hologram~\cite{gerchberg1972practical,lin2025aiarrays} & Computed hologram                         & \raggedright \textbf{RF frequency $\rightarrow$ position} & \raggedright \textbf{RF frequency $\rightarrow$ position}      \tabularnewline
         Pattern geometry         & \textbf{Arbitrary}                                                           & \textbf{Arbitrary}                        & Outer-product grid                                        & \textbf{Arbitrary}                                         \tabularnewline
@@ -698,7 +698,7 @@ Once calibrated, this mask works for all operating frequencies, and remains stab
 The calibration procedure is performed as follows.
 First, we map the 2D beam array indexed with $(i,j)$ onto the SLM pixel coordinates $(x,y)$.
 To achieve this, we employ a 4f imaging system to image the $N_x\times N_y$ array reflected from the SLM, with an iris in the Fourier plane for spatial filtering.
-Applying a blazed-grating pattern to the SLM deflects specific beams so they are blocked by the iris. By narrowing the grating region via binary search and sliding-window procedures, we precisely determine the coordinate $(x,y)_{ij}$ for each beam $(i,j)$.
+Applying a blazed-grating pattern to the SLM deflects specific beams so they are blocked by the iris. By narrowing the grating region via binary search and sliding-window procedures, we precisely determine the coordinate $(x,y)_{ij}$ for a given beam $(i,j)$.
 From the $(x,y)_{ij}$ of a set of selected beams (e.g., $(i,j)=(0,0),(0,N_y-1),(N_x-1,0)$), the coordinates for the entire array are obtained via an affine transformation fit.
 
 Next, we calibrate the relative residual phase $\phi_{ij}$ between the beam $(i,j)$ and a reference beam $(i_R,j_R)$~\cite{zupancic2016ultra}.
@@ -725,7 +725,7 @@ Leveraging the calibration data $I(\nu_k^{\mathrm{mod}},A_k)$, we generate highl
 We drive the EOM with a single RF frequency and sweep across the first RIPA's free spectral range ($\mathrm{FSR}_1\sim 3~\mathrm{GHz}$) over an $11\times 11$ grid to characterize the interference peaks within the first Brillouin zone. Given $R=\mathrm{FSR}_1/\mathrm{FSR}_2\approx24.6$, we modulate the frequencies as $\nu_{k=(i,j)}^{\mathrm{mod}}=(2\cdot i+j/N)\cdot \mathrm{FSR}_2$ to address a quasi-square grid.
 The RIPA-SLM routes these tones to the image plane in a near-orthogonal grid (with relative angle $\theta=\pi/2-\arctan(1/R)$).
 The resulting spacings of the ``grid'' are $d_x=\frac{f\lambda}{p}\frac{1}{N}=14.2~\mu\mathrm{m}\sim w_0^\prime$, and $d_y=\frac{f\lambda}{p}\frac{2}{R}=12.7~\mu\mathrm{m}\lesssim w_0^\prime$.
-A careful choice of $R=\mathrm{FSR}_1/\mathrm{FSR}_2=N=N_x=N_y$ and $\nu_{k=(i,j)}^{\mathrm{mod}}=(i+j/N)\cdot \frac{1}{1+1/R^2}\cdot\mathrm{FSR}_2$ will generate an orthogonal square grid $d_x=d_y\sim w_0^\prime$, achieving the optimal frequency-to-spatial mapping for 2D site-resolved addressing (see Supplementary Section 6 and Supplementary Fig. 9).
+A careful choice of $R=\mathrm{FSR}_1/\mathrm{FSR}_2=N=N_x=N_y$ and $\nu_{k=(i,j)}^{\mathrm{mod}}=(i+j/N)\cdot \frac{1}{1+1/R^2}\cdot\mathrm{FSR}_2$ will generate an orthogonal square grid $d_x=d_y\sim w_0^\prime$, achieving the optimal frequency-to-position mapping for 2D site-resolved addressing (see Supplementary Section 6 and Supplementary Fig. 9).
 
 We image the RIPA-SLM focal plane using a Basler camera (a2A5060-15umBAS), which blocks the $\lambda=785~\text{nm}$ locking-path light with a $\lambda_c=780~\text{nm}$ MaxLine filter (Semrock, LL01-780). The focusing lens has a focal length of $f=20$~cm, chosen so that the focused spot spans several camera pixels~\cite{zhang2024scaled}.
 Using OpenCV, we extract interference peak positions and apply local 2D Gaussian fits to determine the $1/e^2$ waists ($w_x$, $w_y$).
@@ -752,7 +752,7 @@ The background of the eleven-spot pattern in Fig.~\ref{fig:fig3}\textbf{c} is hi
 We detail the methods used to characterize the nanosecond-scale time-domain dynamics of the RIPA-SLM using a scanning photodetector, as presented in Fig.~\ref{fig:fig4}.
 
 The measurement principle of the scanning photodetector method relies on capturing the repeatable time-resolved response of the RIPA focal plane at discrete spatial coordinates.
-By physically translating the photodetector across the target region, we reconstruct the full spatiotemporal evolution of the optical field.
+By physically translating the photodetector across the target region, we reconstruct the full spatiotemporal evolution of the optical intensity.
 
 As shown in Extended Data Fig.~\ref{efig:fige3}\textbf{a}, we place a $5~\mu\mathrm{m}$-diameter pinhole (Thorlabs P5K) in front of an avalanche photodiode (APD, Thorlabs APD130A2), which is mounted on a three-axis translation stage.
 The detector is precisely positioned along the $z$-axis to coincide with the focal plane ($xOy$).
