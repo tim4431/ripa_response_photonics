@@ -30,7 +30,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | C1 | Display items (6 main, 10 Extended Data), cited in order, fit A4 | style | done |
 | C2 | Define all acronyms used in figures (in the figure or its caption) | style | done |
 | C3 | Extended Data Figure numbering starts at 1 | style | done |
-| C4 | Main text at most 3000 words | content | on hold |
+| C4 | Main text at most 3000 words | content | needs author |
 | C5 | Section order of the main file | format | done |
 | C6 | Source Data files for all graphs (Figures and Extended Data) | format | done |
 | C7 | Raw data underlying the figures as source data | format | needs author |
@@ -138,9 +138,9 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 > Please ensure that your revised manuscript does not exceed 3000 words.
 
-- Type: `content` · Status: `on hold`
-- Notes: 2026-12-12: counted with tools/word_count.py: main text (Introduction + Results + Discussion, no headings, legends, citations) 3,441 words (+18 in 6 headings); independent recount 3,441; TeXcount 3,347 text words + 111 formulas; compiled PDF 3,475. Journal definition (https://www.nature.com/nphoton/content, Article): 'Main text - up to 3,000 words, excluding abstract, Methods, references and figure legends'; no softening wording; the checklist says 'does not exceed 3000 words'. About 440 words over: cut, or raise with the editor (author decision).
-- Response: 
+- Type: `content` · Status: `needs author`
+- Notes: 2026-12-12: counted with tools/word_count.py: main text (Introduction + Results + Discussion, no headings, legends, citations) 3,441 words (+18 in 6 headings); independent recount 3,441; TeXcount 3,347 text words + 111 formulas; compiled PDF 3,475. Journal definition (https://www.nature.com/nphoton/content, Article): 'Main text - up to 3,000 words, excluding abstract, Methods, references and figure legends'; no softening wording; the checklist says 'does not exceed 3000 words'. 2026-12-14: all 131 edits of main_text_cuts_proposal.md (round 2, light touch: concise wording, 6 redundant phrases deleted, one clause moved to the Methods) applied at the author's request: main text 2,955 words (+18 in headings); compiled PDF 2,985. The figure and Extended Data citation order and the reference numbering are unchanged. 2026-12-14 (later): the author's manual edits restored part of the original wording (and changed 'spectrometer' to 'RIPA' in the f_res sentence, 'a novel interferometric architecture', 'myriad applications', 'concurrent studies'): main text 3,057 words (+18 in headings), 57 over.
+- Response: Done. The main text (Introduction, Results and Discussion) now has [N] words. We shortened it by tightening the wording throughout and removing repeated statements; one technical detail (the choice of the 20 cm focusing lens) moved to the Methods. No results or conclusions changed.
 
 ### C5. Section order of the main file (docx rows 26-27)
 
@@ -488,6 +488,8 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | 2026-12-12 | - | HANDOFF.md, CLAUDE.md | HANDOFF.md deleted; its lasting notes (backups folder, Syncthing, stale vipa_paper repo, ripa_rfsoc, .pylib, fonts, smoke test) moved to CLAUDE.md. |
 | 2026-12-12 | G1 | references.bib | tara2026complex back to the arXiv preprint entry (author): its Nature Communications version is early access only (no volume or article number). Nine references now cite journal versions. |
 | 2026-12-12 | F1 | drawing folder lib/pubstyle | Author approval: the drawing-folder pubstyle clone fast-forwarded from b3981cb + uncommitted core.py to c92c19d (identical code, black-formatted); old core.py backed up in D:/Codes/Github/ripa_revision_backups. Myriad Pro files kept in the public pubstyle repository (author). |
+| 2026-12-14 | C4 | main.tex | All 131 light-touch edits of main_text_cuts_proposal.md applied (author: "apply all"): main text 3,441 -> 2,955 words. Methods "Frequency-domain (static) characterization" gains one sentence after the MaxLine filter: "The focusing lens has a focal length of $f=20$~cm, chosen so that the focused spot spans several camera pixels~\cite{zhang2024scaled}." (moved from the Results). The comment-stripped file equals the verified scratch copy; package rebuilt (0 warnings, 2 known overfull boxes, 85 references, Extended Data Table 1 citations unchanged). |
+| 2026-12-14 | C4 | main.tex | Author's manual edits on top of the cuts (part of the original wording restored, a few new words): main text 3,057 words. Committed together with the cuts. |
 
 ## Open author questions (Source Data and package checks, 2026-12-05)
 
