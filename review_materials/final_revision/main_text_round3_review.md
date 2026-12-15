@@ -1,6 +1,6 @@
 # Main text after the manual edits: grammar, referee text, length (2026-12-14)
 
-Working copy: `vipa_paper/main.tex` at commit 596a24e. **Applied on 2026-12-14: Set A of Section 6 (main text now 2,949 words).** Sections 2, 4 and 5 are not applied yet; their line numbers refer to 596a24e.
+Working copy: `vipa_paper/main.tex` at commit 596a24e. **Applied on 2026-12-14: Set A of Section 6, then (after a second author round) Sections 2, 4 and 5.** Not applied: the title hyphen, the abstract '(exceeding ...)' fix, the 'By simultaneously injecting' rewrite, 'novel', 'the RIPA' in the f_res sentence, 'as well as'; '(CRT)' kept. Main text now 3,002 words. Line numbers refer to 596a24e.
 
 How this was made:
 
