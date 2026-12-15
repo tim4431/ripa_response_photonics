@@ -154,6 +154,7 @@ The data repo has no version control, so keep a copy of any file before changing
 | `latex_word.py` | shared LaTeX-to-Word helpers (title/author metadata, captions) |
 | `checklist_update.py` | sets one checklist item's status/response |
 | `word_count.py` | word count of `main.tex` part by part (main text, abstract, legends, Methods, ...); `--texcount` and `--pdf` cross-checks |
+| `make_main_diff.py` | latexdiff PDF of `main.tex` against a base commit (default 52aae5a, the manuscript as revised for the referees, before the final revision); base `eview` marks unwrapped; writes `review_materials/final_revision/diff/` (git-ignored) |
 | `data_repo_make_readmes.py` | writes the figure READMEs of the data repo from its `MANIFEST.csv` |
 | `vector_panels/` | vector plot panels for Figs. 3, 4 and Extended Data Fig. 5 |
 | `fix_cff_fonts.py`, `ed_fig2_min5pt.py`, `ed_fig5_hide_brand.py` | figure post-processing (see above) |
