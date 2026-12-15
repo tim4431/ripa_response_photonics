@@ -5,8 +5,9 @@ usage (vipa env python, from the repository root):
 
 Default base 52aae5a (2026-11-09) is the manuscript as revised for the referees, i.e. the last state
 before the final revision started (a38b32d, 2026-12-04). Both versions are comment-stripped and the
-base's \\review{} marks are unwrapped, so the diff shows only the final-revision changes (blue =
-added, red struck-through = removed). Writes DIR/old.tex, DIR/new.tex, DIR/main_diff.tex and
+base's \\review{} marks are unwrapped, so the diff shows only the final-revision changes (green =
+added, light red struck-through = removed; no wavy underline). Writes DIR/old.tex, DIR/new.tex,
+DIR/main_diff.tex and
 DIR/main_diff_<base>_to_<head>.pdf (default DIR: review_materials/final_revision/diff).
 The PDF is compiled with the working figures and references.bib from vipa_paper/.
 """
@@ -60,7 +61,35 @@ cmd = ["latexdiff", "--encoding=utf8", "--math-markup=whole", "--disable-citatio
 res = subprocess.run(cmd, cwd=out, capture_output=True, text=True, encoding="utf-8")
 if res.returncode != 0:
     sys.exit("latexdiff failed:\n" + res.stderr[-2000:])
-(out / "main_diff.tex").write_text(res.stdout, encoding="utf-8", newline="\n")
+
+
+def recolor(tex):
+    """Author's style (2026-12-14): added text in green, removed text in light red with a straight
+    strike-through; no wavy underline. Only the %DIF PREAMBLE lines are changed."""
+    lines = tex.split("\n")
+    for k, ln in enumerate(lines):
+        if not ln.rstrip().endswith("%DIF PREAMBLE"):
+            continue
+        ln = ln.replace(r"\color{blue}\uwave{#1}", r"\color{DIFaddcolor}#1")
+        ln = ln.replace(r"[\color{blue}\uwave]", r"[\color{DIFaddcolor}]")
+        ln = ln.replace(r"\color{blue}", r"\color{DIFaddcolor}")
+        ln = ln.replace(r"\color{red}", r"\color{DIFdelcolor}")
+        ln = ln.replace(r"\color[rgb]{1,0,0}", r"\color{DIFdelcolor}")
+        if r"\definecolor{BLUE}" in ln:
+            # revtex uppercases section titles, colour names included: define both spellings
+            for c in (ADD_COLOR, DEL_COLOR, ADD_COLOR.replace("DIFaddcolor", "DIFADDCOLOR"),
+                      DEL_COLOR.replace("DIFdelcolor", "DIFDELCOLOR")):
+                ln += "\n" + c + " %DIF PREAMBLE"
+        lines[k] = ln
+    out = "\n".join(lines)
+    if "DIFaddcolor}{rgb}" not in out or r"\uwave{#1}" in out:
+        sys.exit("recolor: latexdiff preamble not as expected")
+    return out
+
+
+ADD_COLOR = r"\definecolor{DIFaddcolor}{rgb}{0.10,0.60,0.25}"   # green
+DEL_COLOR = r"\definecolor{DIFdelcolor}{rgb}{0.93,0.42,0.42}"   # light red
+(out / "main_diff.tex").write_text(recolor(res.stdout), encoding="utf-8", newline="\n")
 
 env = dict(os.environ)
 paper = str(REPO / "vipa_paper")
