@@ -254,7 +254,7 @@ By simultaneously injecting multiple optical tones at frequencies $\{\nu_k\}$ in
 Generating these tones via a high-bandwidth EOM with spectral filtering~\cite{Li2025Filter} (see Methods) allows independent amplitude control to produce arbitrary intensity patterns (Fig.~\ref{fig:fig1}\textbf{c}).
 % [Nature Photonics revision, Reviewer 3: SLM terminology; the phase/holography discussion is in Methods, ``Electric field in the focal plane'']
 Unlike a conventional SLM, which shapes the spatial phase or amplitude of an incident wavefront, the RIPA-SLM forms an intensity pattern from spots at distinct optical frequencies, each set by the frequency and amplitude of one RF tone (see Methods).
-Despite the limited power handling of typical high-bandwidth EOMs, we can inject the spatially single-mode output of the modulator into a high-power optical amplifier, providing essentially unlimited power-handling capabilities for the RIPA-SLM (see Methods).
+Despite the limited power handling of typical high-bandwidth EOMs, we can inject the modulated light into a high-power optical amplifier, providing essentially unlimited power-handling capabilities for the RIPA-SLM (see Methods).
 
 
 \begin{figure}[!ht]
@@ -304,7 +304,7 @@ Depending on the application, the ratio $p/w_0$ can be tuned (see Methods) to di
 Hereafter, we only consider the lowest Brillouin zone (unshaded in Fig.~\ref{fig:fig2}\textbf{a--c}).
 
 % [fig2b]
-In Fig.~\ref{fig:fig2}\textbf{b}, the interference of the phased array ($N_y=9$ beams) produces a central feature whose $1/e^2$ intensity radius is reduced from the Gaussian envelope width, $w_{\mathrm{env}}=\frac{\lambda f}{\pi w_0}=460~\mu$m, to $w_0^\prime=\frac{\lambda f}{\pi p}\sqrt{\frac{6}{(N_y^2-1)}}=14~\mu$m (see Methods). We choose a focal length $f=20$~cm for camera-based characterization (see Methods). The diffraction peaks are separated by $L=\frac{\lambda f}{p}=156~\mu$m, consistent with the MLA pitch $p=1~$mm.
+In Fig.~\ref{fig:fig2}\textbf{b}, the interference of the phased array ($N_y=9$ beams) produces a central feature whose $1/e^2$ intensity radius is reduced from the Gaussian envelope width, $w_{\mathrm{env}}=\frac{\lambda f}{\pi w_0}=460~\mu$m, to $w_0^\prime=\frac{\lambda f}{\pi p}\sqrt{\frac{6}{(N_y^2-1)}}=14~\mu$m (see Methods). We choose a focal length $f=20$~cm for camera-based characterization. The diffraction peaks are separated by $L=\frac{\lambda f}{p}=156~\mu$m, consistent with the MLA pitch $p=1~$mm.
 
 % [fig2c]
 We probe the frequency response of the RIPA in Fig.~\ref{fig:fig2}\textbf{c}.
@@ -360,7 +360,7 @@ The measured optical efficiency of the cascaded system is 3.7(1)\% (Extended Dat
 \subsection*{Dynamic Operation and Characterization of the RIPA-SLM}
 As illustrated in Fig.~\ref{fig:fig4}\textbf{a}, we can move beyond \emph{static} operation by encoding arbitrary amplitude or phase \emph{modulation} onto the frequency tones, which the RIPA-SLM directly maps onto modulation of the corresponding spots.
 Such dynamic operations leverage frequency-bin encoding, which is intrinsically crosstalk-free (up to the Fourier limit) and supports parallel, independent control.
-The RIPA-SLM thus promises a modulation bandwidth up to the frequency-channel spacing, governed by the spectral resolution of the RIPA, $f_{\mathrm{res}}=c/(N_x L_{\mathrm{rt,2}})=16~\mathrm{MHz}$.
+The RIPA-SLM thus promises a modulation bandwidth up to the frequency-channel spacing, governed by the spectral resolution of the second RIPA, $f_{\mathrm{res}}=c/(N_x L_{\mathrm{rt,2}})=16~\mathrm{MHz}$.
 Each RIPA-SLM ``frame'' consists of RF tones combined into a single waveform that drives the EOM. Because all tones are modulated in parallel, the frame rate is set solely by the RIPA's optical response time (44~ns; Fig.~\ref{fig:fig4}\textbf{c}), independent of the number of tones.
 Beyond discrete addressing, continuous frequency \textit{sweeping} smoothly moves the corresponding spots along the fast raster axis.
 
