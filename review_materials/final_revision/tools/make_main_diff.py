@@ -39,10 +39,12 @@ new = bs.strip_comments((REPO / "vipa_paper/main.tex").read_text(encoding="utf-8
 
 def defs_to_preamble(s):
     """Move \\def / \\newcommand lines that sit after \\begin{document} into the preamble: latexdiff
-    otherwise marks them up as text (it garbled \\def\\ripa, which moved between the versions)."""
+    otherwise marks them up as text (it garbled \\def\\ripa, which moved between the versions).
+    \\renewcommand lines stay where they are: they are position-dependent (e.g. the switch to
+    'Extended Data Fig.' before the Extended Data section; moving it labelled the main figures too)."""
     i = s.index("\\begin{document}")
     pre, body = s[:i], s[i:]
-    moved = re.findall(r"^[ \t]*\\(?:def\\[A-Za-z@]+|(?:re)?newcommand\{?\\[A-Za-z@]+\}?)[^\n]*\n", body, re.M)
+    moved = re.findall(r"^[ \t]*\\(?:def\\[A-Za-z@]+|newcommand\{?\\[A-Za-z@]+\}?)[^\n]*\n", body, re.M)
     for m in moved:
         body = body.replace(m, "", 1)
     return pre + "".join(m.strip() + "\n" for m in moved) + body
