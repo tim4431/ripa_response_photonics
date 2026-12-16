@@ -36,3 +36,6 @@ submission/
 
 # latexdiff output of tools/make_main_diff.py (PDF ~22 MB)
 review_materials/final_revision/diff/
+
+# Word lock files
+~$*

@@ -7,7 +7,9 @@ The render of the scanning photodetector (embedded 3036 x 1676 RGB image, 620 pp
 marks: the THORLABS logo and 'www.thorlabs.com' on the detector's label plate, the THORLABS logo on the
 pinhole cap and 'THORLABS' engraved on the left of the cap's rim; and three part numbers: 'APD130A2' on
 the label plate, 'P5K' on the pinhole cap face and 'SM1M05' engraved on the right of the rim. All seven
-are removed (author requests of 2026-12-07). The rest of the label text ('Si Avalanche Photodetector',
+are removed (author requests of 2026-12-07), and so is the product marking '(2)5 SERIES' engraved on the
+translation stage at the lower left (author request of 2026-12-15; see _stage: that face is shaded, so it is
+repainted from a plane fit of its shading, and only the engraving's pixels change). The rest of the label text ('Si Avalanche Photodetector',
 'UV Enhanced', '200 - 1000 nm'), the CE mark, the pinhole size '5 um' and the '8-32' thread marks stay.
 
 Six of the marks sit on flat-shaded faces (one RGB value each), so they are painted with that face's
@@ -55,6 +57,12 @@ MODEL = [(1960, 760), (1986, 760), (1986, 917), (1960, 917)]   # 'APD130A2' on t
 PINHOLE_NO = [(1659, 989), (1704, 989), (1704, 1010), (1686, 1013), (1678, 1015), (1659, 1015)]
 # ^ 'P5K' on the cap face, below the pinhole; the lower edge slants to pass between the 'K' and the
 #   'm' of '5 um' (which stays)
+STAGE = [(667, 1305), (695, 1305), (752, 1352), (752, 1374), (688, 1374), (688, 1338), (667, 1338)]
+# ^ '(2)5 SERIES' engraved on a shaded face of the translation stage (lower left; author request 2026-12-15).
+#   The diagonal side runs 4 px inside the face's upper edge line (inner boundary x = 700 + 1.233 (y - 1306);
+#   its dark fringe covers the 1-2 px next to it, the engraving keeps >= 5 px away); the region stays left of
+#   the vertical line at x = 760, above and right of the screw hole (y >= 1342, x <= 684) and below the
+#   block edge line (rows 1301-1304; the top of the 5 touches it in row 1305). Measured glyph extent: rows 1305-1370.
 RIM2_ROWS = (884, 943)                           # rows of the 'SM1M05' engraving (right rim band)
 RIM2_FIT = ((860, 883, 1809), (944, 974, 1817))  # clean rows that fit the two lines: (first, last, seed x in the band)
 RIM2_REF = ((878, 883), (944, 949))              # clean rows the band is interpolated from (above, below)
@@ -138,6 +146,34 @@ def _rim2(rgb, lum):
     return (seed | _ring(seed)) & inside, np.round(rebuilt).astype(np.uint8)
 
 
+def _stage(rgb, lum):
+    """'(2)5 SERIES' on the stage: the face is shaded (a smooth gradient), so it is modelled per channel as a
+    plane a + b x + c y fitted to the face pixels of the region's outer ring (line and glyph pixels, which
+    deviate by more than 6 levels from the ring's median, are left out). The fit must reproduce those face
+    pixels within 3 levels, else the script stops. Inside the region only the engraving is painted: pixels
+    deviating from the plane by more than 4 levels, grown by 1 px for the anti-aliased rim."""
+    m = _poly_mask(STAGE)
+    ring = _ring(m)
+    face = ring & (np.abs(lum - np.median(lum[ring])) < 6)
+    ys, xs = np.nonzero(face)
+    A = np.column_stack([np.ones(len(xs)), xs, ys])
+    yy, xx = np.nonzero(m)
+    plane = np.zeros_like(rgb)
+    worst = 0
+    for ch in range(3):
+        coef, *_ = np.linalg.lstsq(A, rgb[ys, xs, ch].astype(float), rcond=None)
+        worst = max(worst, np.abs(A @ coef - rgb[ys, xs, ch]).max())
+        plane[yy, xx, ch] = np.clip(np.round(coef[0] + coef[1] * xx + coef[2] * yy), 0, 255).astype(np.uint8)
+    if worst > 3:
+        sys.exit("stage engraving: the plane fit misses the face by %.1f levels" % worst)
+    dev = np.zeros(m.shape, bool)
+    dev[m] = np.abs(rgb[m].astype(int) - plane[m].astype(int)).max(1) > 4
+    grown = dev.copy()
+    grown[1:] |= dev[:-1]; grown[:-1] |= dev[1:]; grown[:, 1:] |= dev[:, :-1]; grown[:, :-1] |= dev[:, 1:]
+    grown &= m
+    return grown, plane, "%d of %d ring pixels on the face, fit within %.1f levels" % (face.sum(), ring.sum(), worst)
+
+
 def patch(rgb):
     """rgb: H x W x 3 uint8 (modified copy returned) -> (patched, changed-pixel mask, report)."""
     out = rgb.copy()
@@ -190,6 +226,9 @@ def patch(rgb):
     out[m2] = rebuilt[m2]
     report.append("right rim band: rebuilt from rows %d-%d and %d-%d, %d px painted, rows %d-%d"
                   % (*RIM2_REF[0], *RIM2_REF[1], m2.sum(), *RIM2_ROWS))
+    m3, plane, info = _stage(rgb, lum)
+    out[m3] = plane[m3]
+    report.append("stage engraving: %d px painted from a plane fit (%s)" % (m3.sum(), info))
     changed = np.any(out != rgb, axis=2)
     return out, changed, report
 
@@ -255,7 +294,7 @@ def patch_svg(src, dst, old_rgb, new_rgb, changed):
 def previews(old, new, changed, outdir):
     os.makedirs(outdir, exist_ok=True)
     for name, (x0, y0, x1, y1) in {"label": (1930, 600, 2060, 930), "cap": (1530, 830, 1760, 1040),
-                                   "rim_right": (1780, 860, 1850, 970)}.items():
+                                   "rim_right": (1780, 860, 1850, 970), "stage": (655, 1290, 770, 1380)}.items():
         a = Image.fromarray(old[y0:y1, x0:x1]); b = Image.fromarray(new[y0:y1, x0:x1])
         s = 3
         canvas = Image.new("RGB", ((x1 - x0) * s * 2 + 10, (y1 - y0) * s), "white")

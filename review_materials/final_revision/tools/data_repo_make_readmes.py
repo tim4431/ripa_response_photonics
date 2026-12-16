@@ -85,7 +85,8 @@ CHANGE_NOTE = {
     "figures/extended_data/ed_fig5_scanning_photodetector/ed_fig5.svg":
         "2026-12-07: the manufacturer's logos, web address and part numbers were painted over in both "
         "copies of the embedded CAD render, as in `ed_fig5.pdf`; 2026-12-08: the PNG panels b and c replaced by the "
-        "re-exported panels with the corrected x and y scales",
+        "re-exported panels with the corrected x and y scales; 2026-12-15: the product marking engraved on the "
+        "translation stage painted over as well",
     "figures/main/fig4_dynamic_operation/fig4.svg":
         "2026-12-08: the PNG panel b replaced by the re-exported panel with the corrected x scale",
     "figures/main/fig4_dynamic_operation/fig5d_2.py":
@@ -162,7 +163,7 @@ FINAL_PDF_NOTE["figures/extended_data/ed_fig5_scanning_photodetector"] += (
     " In the CAD render of panel a, the manufacturer's logos and web address (on the photodetector's label and on the "
     "pinhole cap and its rim) and the part numbers (on the label, below the pinhole and on the rim) were painted over "
     "with the colour of the surface they sit on (on the shaded right part of the rim, with the shading of the rows "
-    "above and below); nothing else in the render changed. The `.svg` carries the same change, so an export of it "
+    "above and below), and the product marking engraved on the translation stage was painted with a smooth fit of that face's shading; nothing else in the render changed. The `.svg` carries the same change, so an export of it "
     "needs no further step for this.")
 
 # data files that only feed alternative plotting functions which the published figure does not call
