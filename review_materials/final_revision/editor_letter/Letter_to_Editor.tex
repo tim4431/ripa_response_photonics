@@ -1,0 +1,76 @@
+% Cover letter for the final revision (after acceptance in principle), NPHOT-2026-07-01753A.
+% Compile from this folder with the referee-round letter's class and signatures on the path:
+%   set TEXINPUTS=..\..\..\ripa_response_Nature_photonics//;   then   latexmk -pdf Letter_to_Editor.tex
+% (review_materials/final_revision/README.md has the exact command.) Text marked \fillin{} must be completed
+% before the letter is sent.
+\documentclass[11pt,nofootinbib]{StanfordLetterhead}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage[top=1.0in, bottom=1.0in, left=0.7in, right=0.7in]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=3pt, leftmargin=1.4em}
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\begin{letter}{
+    \vspace{-.3in}\\
+    Dr. Anastasiia Vasylchenkova\\
+    \emph{Nature Photonics}\\
+    4 Crinan Street\\
+    London N1 9XW\\
+}
+
+\date{\vspace*{0.0in}Palo Alto, \today}
+
+\opening{\vspace*{-0.1in}Dear Dr. Vasylchenkova,}
+% the letterhead pushes the first page's text area past the paper edge: keep the last lines on the page
+\enlargethispage{-6\baselineskip}
+
+Thank you for accepting in principle our manuscript NPHOT-2026-07-01753A, now titled ``A 10 Megahertz Spatial Light Modulator via Frequency Multiplexing''. We have prepared the final version following the Author Checklist. The enclosed checklist gives our response to every item; this letter summarizes the main changes and lists the corrections we made beyond the checklist.
+
+\textbf{Changes requested in the Author Checklist}
+\begin{itemize}
+    \item \textbf{Title.} We added the key enabler for the speed: ``\ldots via Frequency Multiplexing''.
+    \item \textbf{Length.} The main text (Introduction, Results and Discussion, counted without headings, figure legends and citations) is shortened from 3,414 to 3,001 words by tightening the wording and removing repeated statements; one technical detail (the reason for the choice of the focusing lens) moved to the Methods. No results or conclusions changed. The abstract has 207 words and no acronyms.
+    \item \textbf{Format.} A single LaTeX file in the journal's section order, with a separate Funding section; Extended Data figures renumbered by first citation and supplied, with the Extended Data tables, as separate files whose legends are in the Inventory of Supporting Information; every acronym defined in each figure legend; vector figure files; Source Data for every figure with graphs (Figs.~2--4, Extended Data Figs.~4--7); Supplementary Information sections numbered 1--14 and cited specifically.
+\end{itemize}
+
+\textbf{Corrections beyond the checklist.} We found these while preparing the final files and the Source Data; none changes a result or a conclusion.
+\begin{itemize}
+    \item \textbf{Axis scales.} The position axes of Fig.~4b and Extended Data Fig.~5c were drawn with an assumed step of 2.0\,$\mu$m per point and now use the scan step recorded with the data (2.52\,$\mu$m), so true distances are about 1.25 times those shown by the old tick labels. Extended Data Fig.~5b now uses 5.05\,$\mu$m per pixel (2$\times$2-binned scan points) instead of 2.5\,$\mu$m. Only the tick values change; the data, the drawings and all quoted numbers are unchanged, and the Source Data were rebuilt.
+    \item \textbf{Fig.~3f.} The legend, the Results and the Methods now call the mapped quantity the integrated spot intensity (the camera signal summed over about 120\,$\mu$m around each spot), which is what the map and its 2.6\% spread show; they previously said ``peak intensity''.
+    \item \textbf{Extended Data Fig.~6e.} The colour now shows the time since the start of the frequency chirp, as the colour bar (0--1 in units of $T$) states; it previously spanned a window of length $2T$.
+    \item \textbf{Crosstalk exponents.} The power laws in Supplementary Fig.~7 are now fitted over the whole simulated curves ($-2.0$, $-3.1$, $-4.0$; previously $-1.9$, $-3.0$, $-3.8$), consistent with the $-3.1$ in the main text, which now calls this tail exponent ``predicted'', since it comes from the model.
+    \item \textbf{Numbers in the Methods and legends.} The Methods and Extended Data Table~2 now give the same first-RIPA values: round-trip loss 5.1\% (previously 5.2\% in the Methods) and out-coupling ratio 3.0\% (previously 2.9\% in the table and in the efficiency--linewidth section; measured 2.98\%). The Fig.~3 legend gives 13.5 waists, as the text does. The Methods give the RF calibration sweep as 9--13.5\,GHz (previously 9--13\,GHz), as the Supplementary Information does. A typographical error in the Gaussian approximation of the grating function is corrected ($\alpha=\pi^2(N^2-1)/3$; the waist formula that follows was already correct), together with minor notation fixes.
+    \item \textbf{Supplementary Information.} The intermodulation ratio at 1\,rad in Supplementary Section~5 is $1.2\times10^{-2}$ (previously $1\times10^{-2}$), and the legend of Supplementary Fig.~8b reads ``moving traps'' (previously ``AOD traps''), as its caption does.
+    \item \textbf{Supplementary Video~1.} The Supplementary Information now states the correct frame interval (8\,ns between frames), and the video is cited in the main text.
+    \item \textbf{Extended Data Fig.~5a.} Manufacturer logos and part numbers were removed from our CAD rendering of the setup; the photodetector and pinhole are named in the Methods.
+    \item \textbf{References.} Nine references cited as preprints have since been published and now cite the journal versions; an incomplete software reference (OpenCV) was removed.
+    \item \textbf{Author information.} The reviewed manuscript file gave Jonathan Simon's e-mail address; it now gives that of Xin Wei, who has been the corresponding author in the submission system since the original submission, so this is not a change of corresponding author. The equal contribution of Xin Wei and Zeyang Li is now stated in a single footnote. The Competing Interests statement now says that X.W., Z.L., A.V.K., D.I.S. and J.S. are inventors on a pending patent application filed by Stanford University (PCT/US2025/048283), where it previously said that they hold a patent, and it adds that A.L.S. declares no competing interests; the identical statement is entered in the submission system.
+\end{itemize}
+
+\textbf{Third-party material.} The optics symbols in our schematics (Extended Data Figs.~2 and 3; Supplementary Figs.~1, 2, 13 and 14) are adapted from the ComponentLibrary (A.~Vianello, based on the gwoptics library by A.~Franzen; CC BY-NC licences, whose authors waive attribution for illustrations in research papers). We credit it in the Acknowledgements and list it in the enclosed Third Party Rights Table. Extended Data Fig.~5a is our rendering of the CAD model of our setup, which includes manufacturers' models of the photodetector, the pinhole and the translation stage.
+
+\textbf{Data and code.} Source Data accompany the paper. Our ray-tracing, interference-pattern simulation and atom-transport comparison codes are on GitHub, and other code is available on request (Code Availability). The data and code underlying every figure (figure source files, plotting scripts and plotted data) will be deposited at Zenodo (reserved DOI \fillin{10.5281/zenodo.XXXXXXX}) and become public on publication; we will add the DOI to the Data Availability statement at the proof stage.
+
+\textbf{Manuscript statistics.} Title 9 words; abstract 207 words; main text 3,001 words; main figure legends 1,012 words; Methods 5,679 words; 85 references (64 in the main text, 21 cited only in the Methods and Extended Data). Four figures (largest 180\,$\times$\,119\,mm), seven Extended Data figures, two Extended Data tables, Supplementary Information (20 pages, 18 Supplementary Figures), one Supplementary Video and seven Source Data files.
+
+Thank you for your help in bringing this work to publication.
+
+\vspace*{0.05in}
+Sincerely,
+
+\vspace*{0.1in}
+\begin{tabular}{@{} p{0.45\textwidth} p{0.45\textwidth} @{}}
+    \includegraphics[height=0.55in, width=0.4\textwidth, keepaspectratio]{assets/xin_signature.jpg} &
+    \includegraphics[height=0.55in, width=0.4\textwidth, keepaspectratio]{assets/JonSig.png} \\
+    \texttt{Xin Wei} (corresponding author) & \texttt{Jon Simon} \\
+\end{tabular}
+
+\vspace*{0.05in}
+On behalf of all authors.
+
+\end{letter}
+\end{document}

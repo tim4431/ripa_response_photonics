@@ -49,7 +49,7 @@ SOURCE_DATA = [
     ('Source Data Fig. 3', 'Source Data Fig. 3', 'Source_Data_Fig3.zip',
      'Numerical source data for Fig. 3b–h: measured intensity distributions of the single spot (b) '
      'and of the “S” pattern (c); tone assignment of the 11 spots (d); measured and predicted '
-     'crosstalk versus separation (e); uniformity maps of peak intensity and fitted beam waists (f–h).'),
+     'crosstalk versus separation (e); uniformity maps of integrated spot intensity and fitted beam waists (f–h).'),
     ('Source Data Fig. 4', 'Source Data Fig. 4', 'Source_Data_Fig4.zip',
      'Numerical source data for Fig. 4b–e: scanning-photodetector line-cuts and reconstructed '
      'intensity distributions for random-access addressing (b), the 1 μs pulse (c), two sweeping '
