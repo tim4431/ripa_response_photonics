@@ -33,7 +33,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | C4 | Main text at most 3000 words | content | done |
 | C5 | Section order of the main file | format | done |
 | C6 | Source Data files for all graphs (Figures and Extended Data) | format | done |
-| C7 | Raw data underlying the figures as source data | format | needs author |
+| C7 | Raw data underlying the figures as source data | format | done |
 | C8 | Source Data format notes | format | done |
 | D1 | Refer to specific Supplementary Information items | style | done |
 | D2 | Extended Data images and legends out of the main file | format | done |
@@ -41,7 +41,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | E1 | Final artwork guidelines | format | done |
 | E2 | All figures, tables and Extended Data cited in numerical order | style | done |
 | E3 | Shadings/symbols defined by a key in the image, no coloured symbols in captions | style + format | done |
-| F1 | Data and code in a public repository | format | needs author |
+| F1 | Data and code in a public repository | format | done |
 | F2 | Data Availability statement (Methods), repository DOIs in the reference list | format | done |
 | G1 | References in numerical order and complete | style | done |
 | G2 | Single .tex file with the .bbl pasted in | format | done |
@@ -164,9 +164,9 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 > Please consider making the raw data underlying your figures available to readers as source data files.
 
-- Type: `format` · Status: `needs author`
+- Type: `format` · Status: `done`
 - Notes: Depends on the Zenodo DOI (F1/F2). 2026-12-07: raw-data-on-request sentence dropped to match the Data Availability statement (author).
-- Response: Source Data are provided; the data plotted in all figures, the scripts and the figure files will be public on Zenodo at publication (reserved DOI: [Zenodo DOI]).
+- Response: Source Data are provided; the data plotted in all figures, the scripts and the figure files are deposited at Zenodo (doi:10.5281/zenodo.25269975; public on publication) and cited in the Data Availability statement.
 
 ### C8. Source Data format (docx row 30)
 
@@ -237,9 +237,9 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 >
 > Please note that for some data types, deposition in a public repository is mandatory. Any restrictions on sharing of these data types must be clearly indicated in the statement and discussed with the editor. More information on our data deposition policies and available repositories can be found here: https://www.nature.com/nature-research/editorial-policies/reporting-standards#availability-of-data
 
-- Type: `format` · Status: `needs author`
+- Type: `format` · Status: `done`
 - Notes: Paper figures, scripts and plotted data are being collected into `D:\Codes\Github\ripa_data_and_code` (no git yet). Repository assembled 2026-12-04 at D:\Codes\Github\ripa_data_and_code (no git yet): 30 figure/analysis folders, 133 data/code/figure files (441 MB) + README per folder, MANIFEST.csv (md5 + origin of each file), MIT (code) / CC BY 4.0 (data) licences, CITATION.cff, requirements.txt, tools/run_all.py. Paper versions identified by byte-identical final PDFs, Inkscape export targets inside the SVGs, and visual comparison of candidate panels; all 24 plotting scripts re-run from the repository and reproduce the panels. Remaining: git init + push to GitHub (Git LFS for the 140 MB data1_blink_1.npz), Zenodo release -> DOI. 2026-12-07: policy check - deposition is mandatory only for listed data types (sequences, structures, ...), not for optics data; Source Data plus a clear statement suffice. Springer Nature's code policy says code should get a permanent identifier ('a GitHub link only is not sufficient'), which the GitHub repositories in Code Availability do not have yet. Raw-data-on-request sentence dropped (author). Third round: the earlier no-Zenodo fallback overclaimed - Source Data cover only Figs. 2-4 and Extended Data Figs. 4-7, not the Supplementary figures. Without Zenodo, an on-request sentence is needed for the rest. Author 2026-12-07: Zenodo later. Response switched to the no-Zenodo wording; the Zenodo wording stays in brackets for when the DOI exists.
-- Response: Source Data are provided and code is on GitHub (Code Availability). The data and code behind every figure will be public on Zenodo at publication (reserved DOI: [Zenodo DOI]); we will add the DOI to the Data Availability statement at the proof stage.
+- Response: Source Data are provided and code is on GitHub (Code Availability); the data and code behind every figure are deposited at Zenodo (doi:10.5281/zenodo.25269975; public on publication) and cited in the Data Availability statement.
 
 ### F2. Data Availability statement (docx row 49)
 
@@ -257,7 +257,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: Current statement says data are available on request "due to the proprietary file formats". To be rewritten once the repository and its DOI exist. 2026-12-05: the author will write the statement. Requirements: DOI in the statement and in the reference list; mention Source Data; raw data on request is fine. 2026-12-07: draft statement sent to the author (Source Data sentence + Zenodo DOI as a reference + raw files on request). 2026-12-07: author dropped the 'raw files on request' sentence; asked whether Zenodo is required (answer in the session: not mandatory for this kind of data, see policy check). 2026-12-07: two drafts sent to the author; Zenodo not mandatory (policy check). Third round: main.tex still has the old statement ('available ... upon request, due to the proprietary file formats'), which does not mention Source Data; it must be replaced before upload (author decision: Zenodo or not). Author 2026-12-07: Zenodo later -> the no-Zenodo statement is now in main.tex (replaces the 'proprietary file formats' statement). When the Zenodo DOI exists (e.g. at proof stage), swap in: 'Source data are provided with this paper. The plotted data and the scripts that produce every figure, including the Supplementary figures, are archived on Zenodo (https://doi.org/10.5281/zenodo.XXXXXXX)[ref].' and add the dataset to the reference list.
-- Response: Source data are provided with this paper. Other data that support the findings of this study are available from the corresponding author upon request.
+- Response: Source data are provided with this paper. The plotted data and the scripts that produce every figure, including the Supplementary figures, are archived on Zenodo (https://doi.org/10.5281/zenodo.25269975, ref. 82). Other data that support the findings of this study are available from the corresponding author upon request.
 
 ## G. References
 
@@ -501,6 +501,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | 2026-12-15 | J7 | figs/fige3.pdf, data repo ed_fig5.pdf/.svg/README, MANIFEST.csv, tools/ed_fig5_hide_brand.py, data_repo_make_readmes.py | Extended Data Fig. 5a: the '(2)5 SERIES' marking engraved on the translation stage painted over (author request): plane fit of the shaded face (within 1.9 levels), 1,424 pixels, nothing else changed; both SVG render copies patched; MANIFEST md5/bytes refreshed; READMEs regenerated (the Fig. 3 README also caught up with the generator: s08.npy listed as not used for the published figure). Backups in ripa_revision_backups/datarepo_before_stage_engraving_2026-12-15. J7 response and the letter: 'logos, part numbers and product markings'. |
 | 2026-12-15 | all | author_checklist.md, Author_Checklist_NPHOT-2026-07-01753A.docx, Letter_to_Editor | Checklist responses shortened (author request): one short sentence each, statements (H1, F2) kept verbatim; checked against the files and the editor's requests by an agent, which restored the old-to-new Extended Data mapping (J7), 'without errors or warnings' (G2), the axes/colour-scale confirmation (I1), the proof-stage DOI clause (F1) and the main-text citation of the tables (J5). Letter statistics: Extended Data legends added. |
 | 2026-12-15 | C4 | main.tex | Results (crosstalk): 'tails predicted to be ... at large distances (Supplementary Section 5 ...)' -> without 'at large distances' (author: P19 suggestion): main text 2,998 words; C4 response and the letter updated. |
+| 2026-12-15 | C7, F1, F2, A1 | main.tex, references.bib, letter, data repo README.md + CITATION.cff | Zenodo DOI 10.5281/zenodo.25269975 reserved by the author (record public on publication): Data Availability now cites the deposit (the drafted Zenodo sentence; 'Other data ... upon request' kept) with the new reference wei2026ripadata (Methods list; references 64 + 22); C7/F1/F2 done; letter updated. Methods 'Power handling': clipping loss '0.005%, which is negligible' -> '~0.5%, small compared with the round-trip loss above' (author: 0.5% is correct). Author: the acceptance e-mail came with no marked-up manuscript file (checklist row 4). |
 
 ## Open author questions (Source Data and package checks, 2026-12-05)
 
