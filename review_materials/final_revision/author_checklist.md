@@ -68,7 +68,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `author` · Status: `done`
 - Notes: All three numbers match the manuscript (44(1) ns rise time, >10 MHz frame rate, independent beam motion in Fig. 4). Authors to confirm. Author confirmed 2026-12-08. A second opinion from the agy (Antigravity) CLI was requested but the CLI refused to run (the signed-in Google Workspace account is not eligible).
-- Response: We have checked the editor's summary and it is accurate.
+- Response: Checked; the summary is accurate.
 
 ### A2. Abstract length, references, "Here we show" (docx row 11)
 
@@ -76,7 +76,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` (references, phrase) + `content` (length) · Status: `done`
 - Notes: The abstract has no `\cite{}` (the cited version is commented out, `main.tex` l.127-141) and uses "Here we introduce". Length is 235 words (target ~200); trimming is a content change and is on hold. References and phrase checked 2026-12-04 (compliant). After A4 the abstract is ~230 words; trimming waits for the content pass. Author 2026-12-07: abstract shortened by the author (234 -> 204 words, no new acronyms; MHz and ns stay as units).
-- Response: The abstract has 207 words, contains no references and introduces the main result with 'Here we introduce ...'.
+- Response: Done: 207 words, no references, main result introduced with 'Here we introduce'.
 
 ### A3. Key enabler in the title (docx row 12)
 
@@ -84,7 +84,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `content` · Status: `done`
 - Notes: Title wording (R3.2) was already undecided in the revision round. Current title: "A 10 Megahertz Spatial Light Modulator". Author 2026-12-07: title changed by the author to 'A 10 Megahertz Spatial Light Modulator via a Re-Imaging Phased Array' (the editor's example was '... via Broadband Optical Phase Modulation'). The data repo's README.md and CITATION.cff still carry the old title. Author 2026-12-14: title changed to 'A 10 Megahertz Spatial Light Modulator via Frequency Multiplexing' (main.tex, SI title and PDF metadata, data-repo README.md and CITATION.cff; the Inventory is regenerated from main.tex; the Third Party Rights Table has no title).
-- Response: We added the key enabler to the title, which is now 'A 10 Megahertz Spatial Light Modulator via Frequency Multiplexing'.
+- Response: Done. New title: 'A 10 Megahertz Spatial Light Modulator via Frequency Multiplexing'.
 
 ### A4. No acronyms in the abstract (docx row 13)
 
@@ -92,7 +92,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Current abstract uses LCoS-SLMs, AODs, RIPA, 2D, MHz. Done 2026-12-04: LCoS-SLMs, AODs, 2D (three times) and (RIPA) spelt out or removed; MHz-rate and 44(1) ns kept (unit symbol, as in the editor's summary).
-- Response: Done. The abstract no longer contains acronyms: liquid-crystal-on-silicon spatial light modulators, acousto-optic deflectors, two-dimensional and Re-Imaging Phased Array are now written out, and the bracketed acronym definitions were removed. Units (MHz, ns) are kept as symbols.
+- Response: Done. All acronyms in the abstract are spelt out; units (MHz, ns) stay as symbols.
 
 ## B. Author information
 
@@ -102,7 +102,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` (affiliation format) + `author` (coauthor confirmation) · Status: `done`
 - Notes: Affiliation macros now read 'Stanford, CA 94305, USA' (2026-12-04). Authors still to confirm names/affiliations. 2026-12-08: the corresponding author in the submission system is Xin Wei and has been since the original submission (author's check of the system); main.tex had \email on Jonathan Simon. \email{xwtim@stanford.edu} moved to Xin Wei so that the manuscript matches the journal's record (no change of corresponding author from the journal's side). If Jonathan Simon should also be listed as a corresponding author, that is a one-line addition. Author 2026-12-12: names and affiliations correct; Xin Wei is the corresponding author (Jonathan Simon not added).
-- Response: All coauthors have checked their names, affiliations and the author order. The affiliations now include the postcode and country. Xin Wei is the corresponding author, as in the submission system.
+- Response: Checked by all coauthors; affiliations now include postcode and country. Xin Wei is the corresponding author, as in the submission system.
 
 ## C. Article structure
 
@@ -114,7 +114,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Main text: Figs. 1-4. Extended Data: Figs. 1-7 and Tables 1-2 (9 items). Checked 2026-12-04: artwork sizes 89-188 mm wide, at most 119 mm tall.
-- Response: Done. The main article has 4 display items (Figs. 1-4) and there are 9 Extended Data items (Extended Data Figs. 1-7, Extended Data Tables 1-2). All are cited in numerical order and each fits within an A4 page (largest: Fig. 4, 180 x 119 mm).
+- Response: Done. Four figures and nine Extended Data items (seven figures, two tables), all cited in order and each fitting an A4 page.
 
 ### C2. Acronyms in figures (docx rows 22-23)
 
@@ -124,7 +124,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Done 2026-12-04: artwork text scanned with pymupdf; 27 caption edits (also 'Mega-FPS' in the Fig. 1 title spelt out). Artwork typo 'Dichoric' (should be 'Dichroic') in Extended Data Figs. 2 and 3 (old 6 and 1) to fix in the format phase. Author rule (2026-12-04): RIPA-SLM is one term and must not be split; captions define it as "Re-Imaging Phased Array spatial light modulator (RIPA-SLM)", and bare RIPA / SLM (artwork or caption) are defined in a closing abbreviation line (Figs. 1, 4; Extended Data Figs. 1, 2).
-- Response: Done. Every acronym that appears in a figure (artwork or legend) is now defined in that figure's legend, at its first appearance there, so each figure is self-contained (e.g. RIPA-SLM, EOM, MLA, RF and 2D in Figs. 1-4; LCoS-SLM, DMD, MEMS, AOD, AWG, PD and RIPA-SLM in the Extended Data figures; the full name 'Re-Imaging Phased Array spatial light modulator (RIPA-SLM)' also spells out RIPA and SLM). Abbreviations that appear only in the artwork are listed at the end of the legend (EOM, FSR1 and PBS in Extended Data Fig. 2; PID in Extended Data Fig. 3). Extended Data Tables 1 and 2 define their abbreviations in the caption. The standard physics term 'AC Stark shift' (Extended Data Fig. 2) is kept as is.
+- Response: Done. Each legend defines every acronym of its figure at first use; artwork-only abbreviations are listed at the end of the legend ('AC Stark shift' kept as a standard term).
 
 ### C3. Extended Data Figure numbering starts with 1 (docx row 24)
 
@@ -132,7 +132,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Done 2026-12-04: \thetable set to Arabic; 'Ext. Data' renamed to 'Extended Data' everywhere (incl. the 'Ext. Data. Fig.' typo).
-- Response: Done. Extended Data figures are numbered 1-7 and Extended Data tables 1-2 (Arabic numerals; the LaTeX class previously printed the tables as I and II), all labelled 'Extended Data Fig.'/'Extended Data Table'.
+- Response: Done. Extended Data Figs. 1-7 and Extended Data Tables 1-2, in Arabic numerals.
 
 ### C4. At most 3000 words (docx row 25)
 
@@ -140,7 +140,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `content` · Status: `done`
 - Notes: 2026-12-12: counted with tools/word_count.py: main text (Introduction + Results + Discussion, no headings, legends, citations) 3,441 words (+18 in 6 headings); independent recount 3,441; TeXcount 3,347 text words + 111 formulas; compiled PDF 3,475. Journal definition (https://www.nature.com/nphoton/content, Article): 'Main text - up to 3,000 words, excluding abstract, Methods, references and figure legends'; no softening wording; the checklist says 'does not exceed 3000 words'. 2026-12-14: all 131 edits of main_text_cuts_proposal.md (round 2, light touch: concise wording, 6 redundant phrases deleted, one clause moved to the Methods) applied at the author's request: main text 2,955 words (+18 in headings); compiled PDF 2,985. The figure and Extended Data citation order and the reference numbering are unchanged. 2026-12-14 (later): the author's manual edits restored part of the original wording (and changed 'spectrometer' to 'RIPA' in the f_res sentence, 'a novel interferometric architecture', 'myriad applications', 'concurrent studies'): main text 3,057 words (+18 in headings), 57 over. 2026-12-14 (round 3, main_text_round3_review.md): set A of the verified suggestions (52 low-risk edits; Claude and Codex proposals checked against the author's restored wording and the referee passages) applied at the author's request: main text 2,949 words (+18 in headings). One clause moved to the Methods (finer RF amplitude control, after the sigma = 2.6% homogeneity sentence). Then a second manual round by the author (part of set A reverted, e.g. 'faster in-situ gates', the liquid-crystal/MEMS examples, 'corresponding', 'incident', the RF-amplitude clause back in the Results): main text 2,982 words (+18 in headings). Then the verified grammar fixes of main_text_round3_review.md (Sections 2, 4, 5): main text 3,002 words, 2 over; most of the increase is hyphens removed ('row by row', 'narrowly spaced frequency bins') and spaced alternatives ('$x$ ($y$)'), which the counter (like Word) counts as more words. Options to cut 3-10 words: Set B items S065, S052, S073, S078, S080, S082 (author to choose). Third author round (commit 847184b): five grammar fixes reverted (hyphenated 'narrowly-spaced frequency-bins', 'row-by-row' in the Fig. 3a legend, 'ray-tracing', 'registry', 'for simulations'): main text 3,000 words (+18 in headings; compiled PDF 3,033), at the limit. 2026-12-15: the author's edit of the AWG sentence (Results) brings it to 3,006; author decision: the 3,000 words need not be kept as a hard limit.
-- Response: Done. The main text (Introduction, Results and Discussion, counted without headings, figure legends and citations) now has 3,001 words, down from 3,414 in the accepted manuscript. We shortened it by tightening the wording throughout and removing repeated statements; one technical detail (the reason for the choice of the focusing lens) moved to the Methods. No results or conclusions changed.
+- Response: Done. The main text now has 3,001 words (3,414 in the accepted version), shortened by tighter wording; no results or conclusions changed.
 
 ### C5. Section order of the main file (docx rows 26-27)
 
@@ -150,7 +150,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: Current order: ... Competing Interests, References, Data Availability, Code Availability, Extended Data figures and tables, Methods. Funding is inside the Acknowledgements (see H2). Done 2026-12-05 by review_materials/final_revision/tools/build_submission.py, which generates submission/main.tex from the working vipa_paper/main.tex (the working file keeps its layout). No tables in the main text.
-- Response: The main manuscript file now follows the required order: title, author list, affiliations, abstract, main text, Acknowledgements, Funding, Author Contributions, Competing Interests, figure legends (Figs. 1-4), references, Methods (ending with Data Availability and Code Availability) and the Methods-only references.
+- Response: Done. The main file follows the required section order.
 
 ### C6. Source Data for all graphs (docx row 28)
 
@@ -158,7 +158,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: Built 2026-12-05 in the data repository (source_data/, generators source_data/scripts/, tools/make_source_data.py): the numbers are captured from the plotting scripts at draw time; each zip independently re-verified against the published panels; byte-reproducible. Open figure questions found while building them are listed under 'Open author questions (Source Data checks)' at the end of this file.
-- Response: Source Data are supplied for every figure that shows data in graphs: Figs. 2-4 and Extended Data Figs. 4-7 (Fig. 1 and Extended Data Figs. 1-3 are schematics). Each Source Data file is a .zip of .csv files with a README that gives, for every file, the panel, content, columns and units; all are listed in the Inventory of Supporting Information.
+- Response: Done. Source Data (.csv files in a .zip) for every figure with graphs: Figs. 2-4 and Extended Data Figs. 4-7.
 
 ### C7. Raw data as source data (docx row 29)
 
@@ -166,14 +166,14 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `needs author`
 - Notes: Depends on the Zenodo DOI (F1/F2). 2026-12-07: raw-data-on-request sentence dropped to match the Data Availability statement (author).
-- Response: Source Data files (.zip archives of .csv files) are provided for every figure with graphs (Figs. 2-4 and Extended Data Figs. 4-7). In addition, the data plotted in all figures, the plotting scripts and the figure source files will be deposited at Zenodo (reserved DOI: [Zenodo DOI]) and become public on publication; we will add the DOI to the Data Availability statement at the proof stage.
+- Response: Source Data are provided; the data plotted in all figures, the scripts and the figure files will be public on Zenodo at publication (reserved DOI: [Zenodo DOI]).
 
 ### C8. Source Data format (docx row 30)
 
 > Notes on Source Data format: - Numerical source data files may be supplied in .xls(x), .csv, .txt or .zip format - Image source data files may be supplied in .tif, .jpg, .pdf or .zip format. - Separate files should be supplied for each Figure. - Source Data files must be listed in the Inventory of Supporting Information - Source Data files may be provided for Figures and Extended Data only. For Supplementary Information items, please supply source data as Supplementary Data files (or for image data such as uncropped, unprocessed scans of blots and gels, at the end of the Supplementary Information file).
 
 - Type: `format` · Status: `done`
-- Response: The Source Data files are .zip archives of .csv files, one per figure, and are listed in the Inventory of Supporting Information. No Source Data are supplied for Supplementary Information items.
+- Response: Done. One .zip of .csv files per figure, listed in the Inventory.
 
 ## D. Main text
 
@@ -183,7 +183,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: 17 generic "Supplementary Information" mentions in `main.tex`. Done 2026-12-04: 16 references in main.tex mapped (crosstalk -> Section 5/Fig. 7; carrier leakage -> Section 5; lens-free -> Section 12/Fig. 15; multi-FSR and stacked EOMs -> Section 11; alignment -> Section 1; RF calibration -> Fig. 4; square grid -> Section 6/Fig. 9; side peaks -> Fig. 3; pattern concept -> Fig. 5; Gaussian approximation -> Section 2; lensing -> Section 7; MMA -> Section 12). SI: \thesection Arabic, 'Supp. Fig.' -> 'Supplementary Fig.' (31x), 'outlook section' -> 'Discussion'. Numbers are hard-coded; re-check if SI sections/figures move.
-- Response: Done. All generic references to the Supplementary Information now point to specific items (e.g. 'Supplementary Section 5 and Supplementary Fig. 7'). The Supplementary Information sections are numbered 1-14 and its figures are labelled 'Supplementary Fig. 1-18'.
+- Response: Done. Every reference to the Supplementary Information names a specific section or figure (Sections 1-14, Supplementary Figs. 1-18).
 
 ### D2. Extended Data out of the main file (docx row 35)
 
@@ -191,7 +191,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: Done 2026-12-05 (build_submission.py; tables and Inventory by make_extended_data_tables.py / make_inventory.py). References cited only in Extended Data Table 1 (three datasheets) are kept at the end of the Methods reference list.
-- Response: The Extended Data figures and tables and their legends have been removed from the main article file. Extended Data Figs. 1-7 are supplied as separate PDF files and Extended Data Tables 1 and 2 as .docx files; their legends are given in the Inventory of Supporting Information.
+- Response: Done. Extended Data are supplied as separate files, with their legends in the Inventory.
 
 ### D3. "significant" (docx row 36)
 
@@ -199,7 +199,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Done 2026-12-04: main.tex Methods (SLM phase correction, crosstalk tails, local Gaussian approximation, power-efficiency tradeoff; the last one also fixed the ungrammatical 'without significantly interference pattern degradation'); supplement.tex (Gaussian approximation, RF-EOM amplitude response, lensing effect, polarization). Two remaining hits are in LaTeX comments.
-- Response: Done. 'Significant(ly)' was used only in its non-statistical sense; all eight instances (four in the Methods, four in the Supplementary Information) were replaced by 'substantially', 'pronounced', 'appreciable/appreciably', 'noticeably' or 'much', without change of meaning.
+- Response: Done. All eight non-statistical uses of 'significant(ly)' were replaced.
 
 ## E. Figures and Tables
 
@@ -211,7 +211,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: 2026-12-05: artwork typo 'Dichoric' fixed. Verification found: Extended Data Fig. 7 is 188 mm wide (max 183 mm); Extended Data Fig. 1 uses 10.5-14 pt text; Extended Data Fig. 2 has text below 5 pt (2.9 pt glyph, 4.5 pt atom numbers in panel c); Extended Data Figs. 6 and 7 (raw Matplotlib PDFs) give a pdffonts font-type mismatch warning. See Q14. 2026-12-07: Extended Data Fig. 7 now 182.9 x 60.0 mm (fige6_0.py saves the tight box without the 0.1 in white margin; the plot itself is unchanged, checked pixel by pixel). Extended Data Fig. 1 text size: left as is (author). Extended Data Fig. 2: all text raised to >= 5 pt without moving anything (tools/ed_fig2_min5pt.py: 11 atom numbers 4.5 -> 5 pt, kets 4.3-4.8 -> 5-5.6 pt, subscripts 4.9 -> 5 pt, exponent of e^{i Delta_ac t} 2.9/4.5 -> 5 pt with |e><e| moved 0.9 mm right); candidate file awaiting author approval. Installed 2026-12-07 (author approval): Extended Data Fig. 2 with all text >= 5 pt (vipa_paper/figs/fige6.pdf and data repo ed_fig2.pdf). 2026-12-07 verification (independent agents): Extended Data Fig. 2 exponent redone - the first version made the sub-subscript 'ac' as large as the exponent, so e^{i Delta_ac t} read 'i Delta a c t'; now exponent 6 pt, 'ac' 5 pt dropped 1.8 pt, expression re-centred (|e><e| net shift ~1.0 mm right, base 'e' 0.7 mm left; 'shelving' title fixed). Fonts: 10 figure PDFs (Fig. 3, Fig. 4, Extended Data Figs. 5-7, Supplementary Figs. 3, 4, 7, 9, 16) had Matplotlib's CFF-in-FontFile2 embedding of Myriad Pro (pdffonts 'Mismatch between font type and embedded font file'; Adobe software may reject it) -> converted to TrueType outlines with tools/fix_cff_fonts.py; text glyphs and positions identical, renders differ only at glyph edges (MuPDF max 43/255, poppler <0.06 % of pixels). Open (author): now that the Fig. 3 panels are vector, their text can be measured: colourbar-label subscripts in Fig. 3f-h are 3.7 pt (label base 5.25 pt), tick exponents 4.55 pt, legend subscripts 4.9 pt; Fig. 1 has 4.3-4.9 pt scripts and two 3.4 pt '4f' labels on the foreshortened RIPA face; Figs. 2 and 4 have one 4.87 pt subscript each (question Q15). Third round: the enlarged stacked kets |1>/|0> in Extended Data Fig. 2 (z and xOy rotation boxes) touched (bar gap 0.8 -> 0.1 pt); |1> now moves up and |0> down by 0.36 pt, gap back to 0.8 pt. Correction to the note above: |e><e| moved +0.69 mm net, the base 'e' -0.70 mm. Author 2026-12-07: small sub/superscripts in Figs. 1-4 left as they are (Q15); no sentence about them in the reply.
-- Response: The figures follow the final artwork guidelines: individual vector PDF files with embedded fonts and editable text, at most 183 mm wide. Most text is 6.5-7.5 pt, with 8 pt panel letters; Extended Data Fig. 1 (10.5-14 pt labels) and the panel letters of Extended Data Fig. 2 (12 pt) are larger.
+- Response: Done. Vector PDFs with embedded fonts, at most 183 mm wide; text mostly 6.5-7.5 pt.
 
 ### E2. Cited in numerical order (docx row 42)
 
@@ -219,7 +219,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Done 2026-12-04: floats reordered in main.tex (labels unchanged, mapping comment above the Extended Data block); verified with scratchpad cite_order.py on the rebuilt main.aux (citations inside other Extended Data captions excluded). Also: Methods equations now numbered (1), (2), ... instead of S1, S2 (clashed with the SI).
-- Response: Done. Figures 1-4, Extended Data Figs. 1-7 and Extended Data Tables 1-2 are all cited in the text in numerical order. To achieve this the Extended Data figures were renumbered by first citation (no change to their content): new Extended Data Fig. 1 = former 7 (device comparison), 2 = former 6 (RIPA-controlled quantum computer), 3 = former 1 (detailed setup schematic), 4 = former 2 (SLM calibration), 5 = former 3 (scanning photodetector), 6 = former 4 (simulations), 7 = former 5 (efficiency-linewidth tradeoff).
+- Response: Done. All display items are cited in numerical order; the Extended Data figures were renumbered by first citation.
 
 ### E3. Keys for shadings and symbols (docx row 43)
 
@@ -227,7 +227,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` (captions) + `format` (keys in the artwork) · Status: `done`
 - Notes: Captions checked 2026-12-04 (no coloured glyphs). Missing in-image keys: Fig. 2b (red measured line-cut, dashed black envelope), Fig. 3e (blue circles measured, blue curve predicted, red curve 80x80). Extended Data Fig. 6c (old 4c) already has an Experiment/Simulation key. Artwork edits wait for the data repository (format phase). Update 2026-12-04: Fig. 3e already has an in-image key (Exp / Theory / 80x80 Theory). Only Fig. 2b lacks one (red measured line-cut, dashed black Gaussian envelope): add a small key in fig2b_3.py / fig2.svg (data repo: figures/main/fig2_1d_frequency_to_position). Author 2026-12-12: no key added to Fig. 2b; its legend already defines the red measured line-cut and the dashed black Gaussian envelope in words, which meets 'defined in some fashion' (a key is only preferred).
-- Response: Shadings and symbols are defined in each graph, either by a key or label in the image (e.g. Fig. 3e) or in words in the legend (e.g. the measured line-cut and the Gaussian envelope in Fig. 2b, the unshaded first Brillouin zone in Fig. 2a, and the 10%-90% rise interval in Extended Data Fig. 6c).
+- Response: Done. Shadings and symbols are defined by keys in the graphs or in the legends.
 
 ## F. Data and Code
 
@@ -239,7 +239,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `needs author`
 - Notes: Paper figures, scripts and plotted data are being collected into `D:\Codes\Github\ripa_data_and_code` (no git yet). Repository assembled 2026-12-04 at D:\Codes\Github\ripa_data_and_code (no git yet): 30 figure/analysis folders, 133 data/code/figure files (441 MB) + README per folder, MANIFEST.csv (md5 + origin of each file), MIT (code) / CC BY 4.0 (data) licences, CITATION.cff, requirements.txt, tools/run_all.py. Paper versions identified by byte-identical final PDFs, Inkscape export targets inside the SVGs, and visual comparison of candidate panels; all 24 plotting scripts re-run from the repository and reproduce the panels. Remaining: git init + push to GitHub (Git LFS for the 140 MB data1_blink_1.npz), Zenodo release -> DOI. 2026-12-07: policy check - deposition is mandatory only for listed data types (sequences, structures, ...), not for optics data; Source Data plus a clear statement suffice. Springer Nature's code policy says code should get a permanent identifier ('a GitHub link only is not sufficient'), which the GitHub repositories in Code Availability do not have yet. Raw-data-on-request sentence dropped (author). Third round: the earlier no-Zenodo fallback overclaimed - Source Data cover only Figs. 2-4 and Extended Data Figs. 4-7, not the Supplementary figures. Without Zenodo, an on-request sentence is needed for the rest. Author 2026-12-07: Zenodo later. Response switched to the no-Zenodo wording; the Zenodo wording stays in brackets for when the DOI exists.
-- Response: Source Data are provided with the paper (Figs. 2-4 and Extended Data Figs. 4-7). The code for RIPA ray tracing, for simulating the interference pattern and for comparing AOD- and RIPA-SLM-based atom transport is available on GitHub (Code Availability); other code and data are available from the corresponding author on request. In addition, the data and code underlying every main, Extended Data and Supplementary figure (figure source files, plotting scripts and plotted data) will be deposited at Zenodo (reserved DOI: [Zenodo DOI]) and become public on publication; we will add the DOI to the Data Availability statement at the proof stage.
+- Response: Source Data are provided and code is on GitHub (Code Availability). The data and code behind every figure will be public on Zenodo at publication (reserved DOI: [Zenodo DOI]); we will add the DOI to the Data Availability statement at the proof stage.
 
 ### F2. Data Availability statement (docx row 49)
 
@@ -269,7 +269,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Done 2026-12-04 in references.bib: goodman1969introduction was a Physics Today book review (co-author 'Cox', AIP) -> @book Goodman, McGraw-Hill 1968; Tim_basler added (github.com/tim4431/Basler_Beam_Profiler, 2025; fixes the long-standing undefined citation); Tim_optable/vipa_focus_simulation/aod_vs_ripa/atom_classical_mc got year (repository creation year) + howpublished GitHub; cite key Chen2026Transversal -> chen2026transversal (case mismatch). Both builds now free of citation warnings. Open (authors): opencv_library lacks volume/pages (Dr. Dobb's J. 2000); arXiv-only entries dudinets2025all, zhao2025integrated, decruyenaere2026fast, sahay2025fold (and the bytyqi/deters preprints) to be checked for published versions. 2026-12-07: arXiv format follows Nature's preprint example ('Preprint at https://arxiv.org/abs/... (year)'); the references.bib normalization of 2026-12-05 is held uncommitted until the author approves. references.bib normalization approved and committed (2fff403). 2026-12-12: preprints checked (two independent searches per paper, Crossref/arXiv/publisher records): ten published -> @article (picard: Device 4, 101178; hail: Nat. Nanotechnol. 21, 940-947; li2025fastcontinuous: Science 393, 1213-1216, new title; zhang2025leveraging: Nat. Phys. 22, 910-916, new title; Li2025Filter: Rev. Sci. Instrum. 97, 023103; decruyenaere: Opt. Express 34, 36224-36243; sahay: PRX Quantum 7, 033006; bytyqi: Opt. Lett. 51, 3729-3732; dudinets: Phys. Rev. A 113, 062602; tara: Nat. Commun. early access 2026-12-12, new title, DOI only (no volume/article number yet; update at proof)). Still preprints: gidney2024magic, guo2025acoustoopticlens3dshuttling, zhao2025integrated, lib2026velocity, xue2026factoring2048bitrsa, deters2026ultrafast. OpenCV reference removed (author). 2026-12-12 (author): tara2026complex kept as the arXiv preprint (the Nature Communications version, doi:10.1038/s41467-026-79949-w, appeared only as early access on 2026-12-12, under the new title 'Complex wavefront engineering via a dual-plane architecture').
-- Response: All references are cited in numerical order (order of first citation) and contain the required information. We corrected an incomplete/incorrect entry (Goodman, Introduction to Fourier Optics), added the missing reference to our beam-profiling software (in the Supplementary Information), added years and repository details to the cited code repositories, and removed an incomplete software reference (OpenCV). Nine references cited as arXiv preprints have since been published in journals and now cite the published versions; the others are cited as preprints with their arXiv links.
+- Response: Done. References are complete and numbered by first citation; nine preprints now cite their published versions.
 
 ### G2. Single .tex file (docx row 55)
 
@@ -277,7 +277,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: Done 2026-12-05: submission/main.tex compiles alone (pdflatex x3) with 0 warnings. For the upload file only, the float, placeins and hyperref packages are dropped (revtex4-1 warns about them); url.sty is loaded instead. Main-text references 1-64, Methods/Extended Data references 65-86 in a second list with continued numbering.
-- Response: The manuscript is supplied as a single LaTeX file with the reference list pasted from the .bbl file (the bibliography and bibliography-style commands were removed). It compiles on its own without errors or warnings.
+- Response: Done. A single LaTeX file with the reference list pasted from the .bbl; it compiles on its own without errors or warnings.
 
 ## H. End matter
 
@@ -293,7 +293,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` + `author` (patent number, identical text in the tracking system) · Status: `done`
 - Notes: Initials fixed and 'A.L.S. declares no competing interests.' added 2026-12-04. Authors to (i) confirm the A.L.S. sentence, (ii) give the patent or application number, (iii) paste the identical text into the tracking system. 2026-12-07: patent details from the author (PCT/US2025/048283, filed 26 Sep 2025, 'Multi-pass optical phased array and associated methods', Stanford ref. S24-365); 'hold a patent' -> 'are inventors on international patent application ... (pending)'. Inventor initials kept as before (they match the inventors copied on the attorney's e-mail; M. Juergensen is also copied but is not an author). Open: confirm the A.L.S. sentence; paste the text into the tracking system. 2026-12-07 (second round): author confirmed the inventor list and the A.L.S. sentence; wording shortened at the author's request (filing date and 'international' dropped; applicant, inventors, number, status and covered aspect kept, as Nature's competing-interests policy lists them). Only open step: paste the identical text into the tracking system. Author confirmed the statement 2026-12-08 (identical to main.tex). To do at upload: paste the same text into the tracking system.
-- Response: J.S. acts as a consultant to and holds stock options from Atom Computing. X.W., Z.L., A.V.K., D.I.S. and J.S. are inventors on a pending patent application (PCT/US2025/048283) filed by Stanford University that covers the phased array geometry described in this work. A.L.S. declares no competing interests. The identical statement has been entered in the manuscript tracking system.
+- Response: J.S. acts as a consultant to and holds stock options from Atom Computing. X.W., Z.L., A.V.K., D.I.S. and J.S. are inventors on a pending patent application (PCT/US2025/048283) filed by Stanford University that covers the phased array geometry described in this work. A.L.S. declares no competing interests. The same statement is in the submission system.
 
 ### H2. Funding statement (docx row 61)
 
@@ -301,7 +301,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Done 2026-12-04: grant sentences moved verbatim; section renamed 'Acknowledgements'. Author Contributions initials punctuation made consistent (X.W., Z.L., ...).
-- Response: Done. Funding is now declared in a separate 'Funding' section after the Acknowledgements (Office of Naval Research grant N000142512291; National Science Foundation QLCI-HQAN grant 2016136; individual fellowships of Z.L. and A.L.S.). The Acknowledgements contain no funding information; they thank individuals and credit the optics-symbol library used in our schematics.
+- Response: Done. Funding is now in its own section after the Acknowledgements.
 
 ## I. Additional Revisions
 
@@ -316,7 +316,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Checked 2026-12-04 (artwork rendered). Caption fixes: acronyms defined in Supplementary Figs. 2, 4, 8, 11, 12, 13, 15, 16, 17; 'Figure:' removed from the Supplementary Fig. 18 title; grammar in Supplementary Fig. 13 ('a PBS separate ... apply' -> 'separates ... applies'). Open (authors): give the exact n (number of Monte Carlo trajectories/speeds) behind the +-1 sigma error bars in Supplementary Fig. 8c,d. 2026-12-08: n found in atom_classical_mc commit d418f3c (panel c re-run reproduces the published markers and caps to 1 px): each point is the mean over n = 100 trap speeds (log-spaced, 8-128 mm/s), each speed a 100-atom ensemble (same initial atoms at every speed); the error bar is the s.d. over the 100 speeds (spread with speed, not sampling noise). Panel d has the same settings in that commit (PNG made one day earlier from the working copy). Proposed caption sentence awaits the author's approval; the response draft must say 'n = 100 trap speeds', not 'trajectories'. Author 2026-12-08: caption sentence approved; supplement.tex changed (shown to the author before commit). 2026-12-12 (author): the closing abbreviation lists of Supplementary Figs. 2, 4, 5, 14, 15, 16 and 17 removed (not required for the SI); reply no longer says that acronyms are defined in the captions.
-- Response: We checked all Supplementary Figures: there are no bar charts and no statistical tests; all chart axes, colour scales and symbols are labelled in the figures or defined in the captions. Error bars appear only in Supplementary Fig. 8 (Monte Carlo simulations), where they denote one standard deviation; the caption now gives n = 100 (simulated trap speeds, each with an ensemble of 100 atoms).
+- Response: Checked. No bar charts or statistical tests; all axes, colour scales and symbols are labelled or defined in the captions; the error bars in Supplementary Fig. 8c,d are one s.d. over n = 100 simulated trap speeds.
 
 ## J. Preparing your manuscript files
 
@@ -326,14 +326,14 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: 2026-12-08: Supplementary Video 1 is now the 8 ns render (3.6 MB).
-- Response: All files are below 30 MB, and each Extended Data figure is below 10 MB (largest: Supplementary Information, 8.0 MB; Fig. 1, 6.1 MB; Extended Data Fig. 5, 5.7 MB).
+- Response: Done. All files are below 30 MB (largest 8.0 MB).
 
 ### J2. Main file format (docx row 70)
 
 > Please supply the main manuscript file in either Microsoft Word or LaTeX format
 
 - Type: `format` · Status: `done`
-- Response: The main manuscript file is supplied in LaTeX format.
+- Response: LaTeX.
 
 ### J3. Vector figures (docx row 71)
 
@@ -341,14 +341,14 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: Verification 2026-12-05: the axis/tick/legend text of Fig. 3b,c,e-h, Fig. 4b-e and Extended Data Fig. 5b,c is part of 600-ppi PNG panels embedded in the Inkscape figures, so it is not editable text. Fix = re-export those panels from the data-repo scripts as vector (pdf.fonttype 42) and re-place them in the SVGs (question Q14). 2026-12-07: candidate vector versions of Fig. 3, Fig. 4 and Extended Data Fig. 5 made with tools/vector_panels/make_vector_figures.py: the 11 plot panels are re-exported from the data-repo scripts as vector PDFs (same extent and layout as the 600-dpi PNGs; text metrics and math layout taken from the PNG renderer) and swapped in place of the PNGs inside the paper PDFs; schematics and photos untouched. 9 of 11 panel PNGs are reproduced pixel-identically by the scripts, the two waterfall panels (Fig. 4b,e) to 99.4-99.6 % (antialiasing at polygon edges). Old vs new at 600 dpi: no displacement (after a 0.13 mm blur <= 0.6 % of pixels differ by > 32 levels, all at glyph/line edges). Awaiting author approval before replacing the paper files. Installed 2026-12-07 (author approval): vector-panel versions of Fig. 3, Fig. 4 and Extended Data Fig. 5 (vipa_paper/figs/fig3.pdf, fig4.pdf, fige3.pdf and the data-repo copies; data-repo READMEs and MANIFEST updated, export/swap tools copied to the data repo tools/vector_panels/).
-- Response: All figures are supplied as individual vector PDF files with embedded fonts and editable text. Photographs, renderings, camera images and dense data plots are embedded as images at 550 ppi or more; two soft-shading effects in the schematics (the blurred spots in Fig. 1c and the fading beams in Fig. 2a) are embedded at lower resolution by the drawing software.
+- Response: Done. Individual vector PDF files with embedded fonts and editable text.
 
 ### J4. Extended Data figure files (docx row 72)
 
 > Please provide Extended Data figures as individual files in .tiff, .jpg, .pdf, .png, or .eps format, and provide legends/captions for each in the Inventory of Supporting Information. Please also ensure that each Extended Data figure is cited within the main manuscript text.
 
 - Type: `format` · Status: `done`
-- Response: Extended Data Figs. 1-7 are supplied as individual PDF files, their legends are in the Inventory of Supporting Information, and each is cited in the manuscript in numerical order (Extended Data Figs. 1 and 2 in the main text, Extended Data Figs. 3-7 in the Methods).
+- Response: Done. Separate PDF files, with legends in the Inventory, cited in order.
 
 ### J5. Extended Data table files (docx row 73)
 
@@ -356,7 +356,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: Table 1 citation numbers follow the upload file's reference numbering (from the final .aux).
-- Response: Extended Data Tables 1 and 2 are supplied as individual .docx files, their legends are in the Inventory of Supporting Information, and both are cited in the main text.
+- Response: Done. Separate .docx files, with legends in the Inventory; both are cited in the main text.
 
 ### J6. Supplementary Information front page (docx row 74)
 
@@ -364,7 +364,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `style` · Status: `done`
 - Notes: Done 2026-12-04: \maketitle replaced by a two-line heading + \tableofcontents + \clearpage; link boxes hidden (hypersetup hidelinks). The heading repeats the title: update it if the title changes (A3).
-- Response: Done. The Supplementary Information no longer has a title page with authors; page 1 is a table of contents (Supplementary Sections 1-14).
+- Response: Done. The Supplementary Information starts with a table of contents; no title page.
 
 ### J7. Third-party rights (docx rows 75-78)
 
@@ -380,7 +380,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `author` · Status: `done`
 - Notes: Editor's 'Extended Data 1, 3, 7' refer to the OLD numbering = setup schematic (now ED Fig. 3), scanning PD (now ED Fig. 5), device comparison (now ED Fig. 1). The setup schematic may use optics icons from Alexander Franzen's ComponentLibrary (CC BY-NC 3.0; drawing folder has ComponentLibrary-master): to be confirmed while tracing the figure sources for the data repository. Checked 2026-12-04 by comparing SVG path geometry with the ComponentLibrary files in the drawing folder: shared paths in ED Fig. 3 (old ED1, setup) 45/77, ED Fig. 2 7/56, SFig. 1 2/11, SFig. 2 25/47, SFig. 13 7/18, SFig. 14 12/83. No library geometry in ED Fig. 1 (device comparison, old ED7) or ED Fig. 5 (scanning PD, old ED3); the editor may be reacting to the device/stage drawings there; their origin must be confirmed by the authors. NC licence vs a commercial journal: decide between attribution + Third Party Rights Table, asking the licensor, or redrawing. 2026-12-07: gwoptics.org/ComponentLibrary states 'ComponentLibrary by Alexander Franzen is licensed under a Creative Commons Attribution-NonCommercial 3.0 Unported License', waives attribution 'when the library is used to create a small number of illustrations for a new work, such as a research paper', and offers permissions beyond the licence via its contact page; nothing on commercial publishers. Extended Data Fig. 5a (old ED 3) shows a CAD render of the translation stage and a photodetector with a visible Thorlabs logo: origin to be confirmed (probably the reason the editor flagged it). Suggested: list the ComponentLibrary symbols (and the CAD render, if it comes from manufacturer models) in the Third Party Rights Table, add a one-line credit, and ask gwoptics for permission to cover the NC term. 2026-12-07, author: credit gwoptics, no permission e-mail ('everybody uses this'); the Extended Data Fig. 5a render comes from the authors' Fusion CAD file. Credit sentence added to the Acknowledgements (names Vianello's library too, because the symbols in the drawing folder come from his CC BY-NC 4.0 derivative of the gwoptics library). No Third Party Rights Table sent unless the editor asks. 2026-12-07 verification: the editor's text requires the Third Party Rights Table when any item is not owned 'in whole or part' -> draft filled from Nature's template: review_materials/final_revision/Third_Party_Rights_Table_DRAFT.docx (6 rows, tools/make_third_party_table.py); send it with the upload if the author agrees. Vianello's README carries the same attribution waiver as gwoptics. Credit sentence now uses full names (Alvise Vianello, Alexander Franzen). Third round: table wording fixed (the library authors, not the licences, waive attribution); file renamed Third_Party_Rights_Table.docx and added to the package by build_submission.py. Data repo LICENSE-DATA.md now names the affected .svg and .pdf files (it had granted CC BY 4.0 for the PDFs that contain the NC symbols). Author 2026-12-07: the photodetector in Extended Data Fig. 5a comes with the manufacturer's CAD model (Thorlabs APD130A2; the THORLABS logo is visible on the housing and on the lens tube). This corrects the earlier note: the render is the authors' Fusion file, but the detector geometry and logo are Thorlabs' -> third-party 'in part'. This is the most likely reason the editor named old Extended Data 3. Decision pending: list it in the rights table (and request Thorlabs' permission) or re-render without the logo decals. Author 2026-12-07: remove the brand instead of listing it -> tools/ed_fig5_hide_brand.py painted over the four Thorlabs marks in the render (label-plate logo and www.thorlabs.com, pinhole-cap logo, rim engraving) with the flat colour of each face; 7726 pixels of the embedded render change, nothing else (render diff confined to the four regions; text, fonts and page size unchanged). Model numbers stay (the Methods name the parts). Same change in both copies of the render inside the data-repo ed_fig5.svg. No rights-table row for it. Acknowledgement shortened at the author's request: 'Optics symbols are adapted from the gwoptics ComponentLibrary (A. Franzen) and its extension by A. Vianello.' Author 2026-12-07 (second request): the part numbers go as well -> APD130A2 (label plate), P5K (cap face, below the pinhole) and SM1M05 (engraved on the right of the rim) removed by the same tool; the right rim band is shaded, so it is rebuilt from the clean rows above and below instead of painted flat. 11801 pixels of the render change in total (4075 more than the logo pass); the remaining label text (detector type, 'UV Enhanced', '200 - 1000 nm'), the CE mark, the pinhole size '5 um' and the '8-32' thread marks stay. Author 2026-12-08: Extended Data Fig. 1 is their own artwork ('except some from ComponentLibrary'). A tolerant re-check (scale/rotation-invariant shape matching of all 371 figure items against both library copies in the drawing folder, D:/OneDrive/OneDrive - Stanford/Physics/Simon/vipa/paper/drawing; positive control on Extended Data Fig. 2 finds its lens symbols) found no library geometry in Extended Data Fig. 1: its artworks come from the author's poster assets (slm.svg, aod_phase.svg, ripa_phase_01-05.svg, ...), PowerPoint shapes and the Fig. 1a bars. The library symbols are in Extended Data Figs. 2, 3 and Supplementary Figs. 1, 2, 13, 14, as the response says; the rights table needs no Extended Data Fig. 1 row.
-- Response: We checked Extended Data Figs. 1, 3 and 7 of the reviewed version (now Extended Data Figs. 3, 5 and 1). The optics symbols in our schematics (Extended Data Figs. 2 and 3, Supplementary Figs. 1, 2, 13 and 14) are adapted from the freely available ComponentLibrary (Alvise Vianello, based on the gwoptics ComponentLibrary by Alexander Franzen; CC BY-NC 4.0 / CC BY-NC 3.0), whose authors waive the attribution requirement for illustrations in research papers; we credit it in the Acknowledgements and list it in the enclosed Third Party Rights Table. Extended Data Fig. 5a is our rendering of the CAD model of our setup, which includes manufacturers' models of the photodetector, the pinhole and the translation stage (the photodetector and pinhole are named in the Methods); we removed the manufacturers' logos, part numbers and product markings from the render. The drawings in Extended Data Fig. 1 are our own artwork.
+- Response: Checked. Extended Data 1, 3 and 7 of the reviewed version are now Extended Data Figs. 3, 5 and 1. The optics symbols are adapted from the ComponentLibrary (A. Vianello; A. Franzen), credited in the Acknowledgements and listed in the enclosed Third Party Rights Table. Extended Data Fig. 5a is our rendering of our setup, with the manufacturers' logos and markings removed; Extended Data Fig. 1 is our own artwork.
 
 ## K. Forms to complete
 
@@ -392,7 +392,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `done`
 - Notes: Generated 2026-12-05 from Nature's 2021 template by make_inventory.py (rerun after caption/title changes).
-- Response: The Inventory of Supporting Information lists the Supplementary Information PDF, Supplementary Video 1, Extended Data Figs. 1-7 and Tables 1-2 with their legends, and all Source Data files.
+- Response: Done. The Inventory lists the Supplementary Information, Supplementary Video 1, the Extended Data legends and the Source Data files.
 
 ### K2. Upload list (docx rows 90-99)
 
@@ -400,7 +400,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 
 - Type: `format` · Status: `todo`
 - Notes: Supplementary Video 1 is rendered (see CLAUDE.md open items) and still has to be added to the package. Third round: build_submission.py now also copies review_materials/final_revision/Third_Party_Rights_Table.docx into upload/ (the video was already in the package; the note above is stale). Still to add by hand: the completed checklist .docx.
-- Response: Uploaded: main.tex (LaTeX), Fig1-4.pdf, Extended_Data_Fig1-7.pdf, Extended_Data_Table1-2.docx, Source_Data_*.zip (7), Supplementary_Information.pdf, Supplementary_Video_1.mp4, Inventory_of_Supporting_Information.docx, Third_Party_Rights_Table.docx, this checklist (.docx) and a cover letter.
+- Response: Uploaded: manuscript (LaTeX), figures, Extended Data, Source Data, Supplementary Information and Video, Inventory, Third Party Rights Table, this checklist and a cover letter.
 
 ---
 
@@ -499,6 +499,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | 2026-12-15 | C2 | main.tex | Author request: acronyms defined where they first appear in each legend; closing 'RIPA, \ripa' lines removed from Figs. 1, 4 and Extended Data Fig. 1 (the RIPA-SLM full name, given first, spells out RIPA and SLM; author). Extended Data Fig. 2 title 'A RIPA-controlled quantum computer' -> 'A quantum computer controlled by a \ripa~spatial light modulator (RIPA-SLM)', its closing line keeps only the artwork-only EOM, FSR1, PBS. Legend-by-legend check (3 agents, artwork text included) found and fixed: 2D undefined in Figs. 3a and 4c (now 'two-dimensional'); Extended Data Fig. 3 title used RIPA before its definition (now defined in the title); PID in the Extended Data Fig. 3 artwork (closing line added). 'AC-Stark' (Extended Data Fig. 2) left as a standard term. Author edits in the same round: AWG sentence (+6 words), second 'simultaneously' restored, 'row by row' in Fig. 3a: main text 3,007 words. |
 | 2026-12-15 | K2, all | editor_letter/Letter_to_Editor.tex/.pdf, tools/fill_checklist_docx.py, Author_Checklist_NPHOT-2026-07-01753A.docx, main.tex, tools/make_inventory.py | Editor material: cover letter (3 pages; checklist changes, corrections beyond the checklist, third-party material, data/code plan, manuscript statistics) and the editor's checklist .docx filled from this file (35 responses, 10 pt). Fact-checked by four agents against the files; fixes: accepted-manuscript count is 3,414 (52aae5a), not 3,441 (that was 2026-12-12); C1, C2 (AC Stark shift), C4, C7, D3, E1, E3, F1, G1, H2, J1, J3, J4, J7 ('25 SERIES' stage model), K2 responses corrected; Extended Data Fig. 6c legend: '; the shaded band marks the 10%-90% rise interval' (E3); Inventory Fig. 3 text 'peak intensity' -> 'integrated spot intensity' (Q1). Open: Zenodo DOI ([Zenodo DOI] in C7/F1, \fillin in the letter); the H1 statement must be entered in the tracking system before sending. |
 | 2026-12-15 | J7 | figs/fige3.pdf, data repo ed_fig5.pdf/.svg/README, MANIFEST.csv, tools/ed_fig5_hide_brand.py, data_repo_make_readmes.py | Extended Data Fig. 5a: the '(2)5 SERIES' marking engraved on the translation stage painted over (author request): plane fit of the shaded face (within 1.9 levels), 1,424 pixels, nothing else changed; both SVG render copies patched; MANIFEST md5/bytes refreshed; READMEs regenerated (the Fig. 3 README also caught up with the generator: s08.npy listed as not used for the published figure). Backups in ripa_revision_backups/datarepo_before_stage_engraving_2026-12-15. J7 response and the letter: 'logos, part numbers and product markings'. |
+| 2026-12-15 | all | author_checklist.md, Author_Checklist_NPHOT-2026-07-01753A.docx, Letter_to_Editor | Checklist responses shortened (author request): one short sentence each, statements (H1, F2) kept verbatim; checked against the files and the editor's requests by an agent, which restored the old-to-new Extended Data mapping (J7), 'without errors or warnings' (G2), the axes/colour-scale confirmation (I1), the proof-stage DOI clause (F1) and the main-text citation of the tables (J5). Letter statistics: Extended Data legends added. |
 
 ## Open author questions (Source Data and package checks, 2026-12-05)
 
