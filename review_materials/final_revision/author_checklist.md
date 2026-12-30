@@ -363,7 +363,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 > Please note that we automatically add a cover sheet to your Supplementary Information PDF that includes the title of your paper, as well as a hyperlink to it, so you do not need to include a title page with author names and affiliations for this file. Instead, please include a table-of-contents as page 1 of your Supplementary Information PDF.
 
 - Type: `style` · Status: `done`
-- Notes: Done 2026-12-04: \maketitle replaced by a two-line heading + \tableofcontents + \clearpage; link boxes hidden (hypersetup hidelinks). The heading repeats the title: update it if the title changes (A3).
+- Notes: On 2026-12-04 the authors replaced \maketitle with a heading above the contents. Following the 2026-12-21 quality check for revision B, page 1 starts directly with \tableofcontents. The journal supplies the cover sheet. Keep the article title and author list out of the SI.
 - Response: Done. The Supplementary Information starts with a table of contents; no title page.
 
 ### J7. Third-party rights (docx rows 75-78)
@@ -502,6 +502,7 @@ table). Each item below gives `docx row N` = the 0-based row index in that table
 | 2026-12-15 | all | author_checklist.md, Author_Checklist_NPHOT-2026-07-01753A.docx, Letter_to_Editor | Checklist responses shortened (author request): one short sentence each, statements (H1, F2) kept verbatim; checked against the files and the editor's requests by an agent, which restored the old-to-new Extended Data mapping (J7), 'without errors or warnings' (G2), the axes/colour-scale confirmation (I1), the proof-stage DOI clause (F1) and the main-text citation of the tables (J5). Letter statistics: Extended Data legends added. |
 | 2026-12-15 | C4 | main.tex | Results (crosstalk): 'tails predicted to be ... at large distances (Supplementary Section 5 ...)' -> without 'at large distances' (author: P19 suggestion): main text 2,998 words; C4 response and the letter updated. |
 | 2026-12-15 | C7, F1, F2, A1 | main.tex, references.bib, letter, data repo README.md + CITATION.cff | Zenodo DOI 10.5281/zenodo.25269975 reserved by the author (record public on publication): Data Availability now cites the deposit (the drafted Zenodo sentence; 'Other data ... upon request' kept) with the new reference wei2026ripadata (Methods list; references 64 + 22); C7/F1/F2 done; letter updated. Methods 'Power handling': clipping loss '0.005%, which is negligible' -> '~0.5%, small compared with the round-trip loss above' (author: 0.5% is correct). Author: the acceptance e-mail came with no marked-up manuscript file (checklist row 4). |
+| 2026-12-21 | J6 | supplement.tex | Removed the article heading above the contents and the PDF title metadata. The SI had no author list. Verified all 14 contents links and identical rendering of pages 2–20 against the 2026-12-15 upload package. |
 
 ## Open author questions (Source Data and package checks, 2026-12-05)
 
